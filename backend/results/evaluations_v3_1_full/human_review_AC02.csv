@@ -1,0 +1,185 @@
+﻿model,repetition,question_id,category,evaluation_type,question_text,question_key_points,response,reference_answer,answer_candidate,answer_extraction_method,automated_score,automated_match,manual_review_reasons,criterion_results,reviewer_decision,verified_score,reviewer_notes
+gemma2:9b,1,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","Overfitting in machine learning occurs when a model learns the training data too well.  
+
+**Here's a breakdown:**
+
+* **The Problem:** The model becomes so specialized in recognizing patterns within the specific training data that it fails to generalize to new, unseen data. It essentially ""memorizes"" the training examples instead of learning the underlying relationships.
+
+* **Consequences:**  An overfitted model will have excellent performance on the training data but will perform poorly on new data. This is because it hasn't learned the generalizable patterns that apply to a broader range of examples.
+
+**Reducing Overfitting:**
+
+Several techniques can help mitigate overfitting:
+
+1. **More Data:**  The most effective way is to provide the model with a larger, more diverse dataset. This allows it to learn more generalizable patterns.
+
+2. **Regularization:** Techniques like L1 and L2 regularization add penalties to the model's complexity during training. This discourages the model from learning overly complex patterns that are specific to the training data.
+
+3. **Cross-Validation:** This involves splitting the data into multiple subsets. The model is trained on some subsets and tested on others. This helps evaluate how well the model generalizes to unseen data.
+
+4. **Dropout:** Randomly ""dropping out"" (ignoring) a percentage of neurons during each training step. This prevents the model from relying too heavily on any single neuron and encourages the learning of more robust features.
+
+5. **Early Stopping:** Monitoring the model's performance on a validation set (separate from the training data) and stopping training when performance on the validation set starts to decrease.
+
+
+Let me know if you'd like more detail on any of these techniques!","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.",Overfitting in machine learning occurs when a model learns the training data too well.,short_initial_answer,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+gemma2:9b,2,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and outliers as patterns. This results in excellent performance on the training data but poor generalization to unseen data. 
+
+Here's why it happens:
+
+* **Complexity:** Models with too many parameters (e.g., deep neural networks) can easily memorize the training data instead of learning generalizable patterns.
+* **Insufficient Data:**  If the training dataset is too small, the model might overfit simply because it hasn't encountered enough diverse examples to learn robust patterns.
+
+**Here are some ways to reduce overfitting:**
+
+* **Regularization:** Techniques like L1 and L2 regularization add penalties to the model's complexity during training, discouraging it from learning overly specific patterns.
+* **Cross-Validation:** Split the data into multiple folds. Train the model on some folds and evaluate it on the remaining fold(s). This helps assess how well the model generalizes to unseen data.
+* **Early Stopping:** Monitor the model's performance on a validation set (separate from the training set) during training. Stop training when performance on the validation set starts to decrease.
+* **Dropout:** Randomly ""drop out"" (ignore) a percentage of neurons during each training step. This prevents the model from relying too heavily on any single neuron and encourages learning more robust features.
+* **Data Augmentation:**  Artificially increase the size and diversity of the training data by applying transformations (e.g., rotations, flips, crops) to existing examples.
+
+
+By implementing these techniques, you can help your machine learning models learn generalizable patterns and avoid the pitfalls of overfitting. 
+","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.","Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and outliers as patterns.",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""poor generalization""]}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+gemma2:9b,3,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and outliers as patterns. This results in excellent performance on the training data but poor generalization to unseen data. 
+
+Here's why it happens:
+
+* **Complexity:** Models with too many parameters (e.g., deep neural networks) can easily memorize the training data instead of learning generalizable patterns.
+* **Insufficient Data:**  If the training dataset is too small, the model might overfit simply because it hasn't encountered enough diverse examples to learn robust patterns.
+
+**Here are some ways to reduce overfitting:**
+
+* **Regularization:** Techniques like L1 and L2 regularization add penalties to the model's complexity during training, discouraging it from learning overly complex patterns.
+* **Cross-Validation:** Split the data into multiple folds. Train the model on some folds and evaluate it on the held-out folds. This helps assess how well the model generalizes to unseen data.
+* **Early Stopping:** Monitor the model's performance on a validation set (separate from the training set) during training. Stop training when performance on the validation set starts to decrease.
+* **Dropout:** Randomly ""drop out"" (ignore) a percentage of neurons during each training step. This prevents the model from relying too heavily on any single neuron and encourages learning more robust features.
+* **Data Augmentation:**  Artificially increase the size and diversity of the training data by applying transformations (e.g., rotations, flips, crops) to existing examples.
+
+
+By employing these techniques, you can help your machine learning model learn generalizable patterns and avoid overfitting.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.","Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and outliers as patterns.",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""poor generalization""]}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+mistral:7b,1,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]"," Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (such as validation or test data). This occurs when the model is too complex relative to the amount or complexity of the training data, causing it to fit the noise in the training data instead of the underlying pattern.
+
+Reducing overfitting can be achieved through several methods:
+
+1. **Simplifying the Model**: By reducing the complexity of the model, such as reducing the number of layers in a neural network or the number of features in a linear regression model, we can prevent the model from fitting the noise in the training data.
+
+2. **Regularization**: Regularization techniques, such as L1 and L2 regularization, add a penalty term to the loss function to discourage the model from assigning too much importance to any single feature, thus preventing overfitting.
+
+3. **Cross-Validation**: Cross-validation is a technique used to assess how well a model will generalize to unseen data by splitting the data into training, validation, and testing sets. This helps to ensure that the model is not just memorizing the training data.
+
+4. **Early Stopping**: Early stopping is a technique where training is stopped before the model starts to overfit. This is done by monitoring the performance on a validation set during training and stopping when the performance on the validation set starts to degrade.
+
+5. **Data Augmentation**: Data augmentation involves artificially increasing the size of the training data by applying transformations such as rotation, scaling, or flipping to the existing data. This can help the model to learn more robust features that are less prone to overfitting.
+
+6. **Dropout**: In neural networks, dropout is a regularization technique where randomly selected neurons are ignored during training, forcing the network to learn more robust features that can handle variations in the input data.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.","Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (such as validation or test data).",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""performs poorly on unseen data""]}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+mistral:7b,2,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]"," Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (test data or validation data). This happens when the model becomes too complex and starts to fit the noise in the training data instead of the underlying pattern.
+
+Reducing overfitting can be achieved through several methods:
+
+1. **Simplifying the Model**: By reducing the complexity of the model, such as reducing the number of layers in a neural network or the number of features in a linear regression model, we can prevent it from learning the noise in the training data.
+
+2. **Regularization**: Regularization techniques, like L1 and L2 regularization, add a penalty to the loss function to discourage the model from assigning too much importance to any single feature. This helps to prevent overfitting.
+
+3. **Cross-Validation**: Cross-validation is a technique used to assess how well a model will generalize to an independent dataset. It involves dividing the dataset into training and validation sets, and evaluating the model's performance on the validation set during the training process.
+
+4. **Early Stopping**: Early stopping is a technique where training is stopped before the model starts to overfit. This is done by monitoring the performance on a validation set during training and stopping when the performance on the validation set starts to degrade.
+
+5. **Data Augmentation**: Data augmentation involves artificially increasing the size of the training dataset by applying transformations like rotation, scaling, or flipping to the existing data. This can help the model to learn more robust features that are less likely to overfit.
+
+6. **Dropout**: Dropout is a regularization technique used in neural networks where randomly selected neurons are ignored during training. This helps to prevent overfitting by forcing the model to learn redundant representations of the data.
+
+By implementing these strategies, we can help ensure that our machine learning models generalize well to unseen data.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.","Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (test data or validation data).",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""performs poorly on unseen data""]}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+mistral:7b,3,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]"," Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (like validation or test sets). This happens when the model becomes too complex and starts to capture noise or outliers in the training data, rather than the underlying patterns that generalize well to new data.
+
+To reduce overfitting, several strategies can be employed:
+
+1. **Simplify the Model**: By reducing the complexity of the model, such as decreasing the number of layers in a neural network or reducing the degree of a polynomial regression model, we can prevent it from learning the noise in the training data.
+
+2. **Regularization**: Regularization techniques, like L1 and L2 regularization, add a penalty term to the loss function, encouraging the model to have smaller weights and thus reducing complexity.
+
+3. **Cross-Validation**: Cross-validation techniques help to avoid overfitting by evaluating the model's performance on multiple subsets of the data. This allows us to get a more robust estimate of the model's performance on unseen data.
+
+4. **Early Stopping**: Early stopping is a technique where we stop training the model when the validation loss starts increasing, even though the training loss is still decreasing. This helps to prevent the model from overfitting to the noise in the training data.
+
+5. **Data Augmentation**: Data augmentation techniques, like rotation, scaling, or flipping images, can help to increase the size of the training dataset and reduce overfitting.
+
+6. **Dropout**: Dropout is a regularization technique used in neural networks where randomly selected neurons are ignored during training, forcing the network to learn more robust features that are less sensitive to the noise in the training data.
+
+By implementing these strategies, we can help ensure that our machine learning models generalize well to new, unseen data.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.","Overfitting in machine learning refers to a situation where a model learns the training data too well, to the point where it performs poorly on unseen data (like validation or test sets).",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""performs poorly on unseen data""]}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+phi3:mini,1,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","
+Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data. This means the model has learned to fit the training data too well, capturing random fluct endpoints instead of the underlying distribution.
+
+
+To reduce overfitting, one can employ several strategies:
+
+
+1. Cross-validation: Using techniques like k-fold cross-validation helps in assessing how the model will generalize to an independent dataset.
+
+2. Regularization: Techniques like L1 and L2 regularization add a penalty for larger coefficients in the model, which can discourage complexity and thus overfitting.
+
+3. Pruning: In decision trees, pruning can remove branches that have little power in predicting the target variable, simplifying the model.
+
+4. Early stopping: During training, one can stop the training process before the model has a chance to overfit.
+
+5. Simplifying the model: Using a simpler model with fewer parameters can often reduce overfitting.
+
+6. Gathering more data: More data can help the model generalize better and reduce overfitting.
+
+7. Dropout: In neural networks, dropout layers can randomly set a fraction of input units to 0 at each update during training time, which helps in preventing overfitting.
+
+
+Each of these methods works by either simplifying the model, adding noise to the training process, or using a portion of the data to validate the model's ability to generalize. The goal is to find a balance where the model is complex enough to capture the true underlying patterns but not so complex that it learns the noise.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.",Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data.,first_sentence_fallback,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+phi3:mini,2,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","
+Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data. This means the model has learned to fit the training data too well, capturing random fluct endpoints that do not generalize to unseen data.
+
+
+To reduce overfitting, several strategies can be employed:
+
+
+1. Cross-validation: Using techniques like k-fold cross-validation helps in assessing how the model's predictions generalize to an independent data set.
+
+
+2. Regularization: Techniques such as L1 and L2 regularization add a penalty to the loss function to discourage complex models and thus prevent the model from fitting the noise.
+
+
+3. Pruning: In decision trees, pruning can remove branches that have little significance and are likely to be caused by noise in the data.
+
+
+4. Early stopping: During training, monitor the model's performance on a validation set and stop training when performance on the validation set starts to degrade.
+
+
+5. Simplifying the model: Reducing the complexity of the model by using fewer features or a simpler model architecture can help in reducing overfitting.
+
+
+6. Gathering more data: More data can help the model generalize better, as it has more examples to learn from.
+
+
+7. Dropout: In neural networks, dropout layers can be used to randomly ignore a subset of neurons during training, which helps in preventing the model from becoming too dependent on any one neuron.
+
+
+8. Ensemble methods: Combining the predictions of multiple models can reduce overfitting, as it's less likely that all models will overfit in the same way.
+
+
+By implementing these strategies, one can reduce the likelihood of overfitting and improve the model's ability to generalize to new, unseen data.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.",Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data.,first_sentence_fallback,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""l2 regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."
+phi3:mini,3,AC02,academic_concepts,rubric,What is overfitting in machine learning and how can it be reduced?,"[""Learns training noise"", ""Poor generalization"", ""Regularization"", ""Cross-validation or early stopping""]","
+Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data. This means the model has learned the training data too well, capturing random flucttermist instead of the underlying distribution.
+
+
+To reduce overfitting, one can:
+
+
+1. Simplify the model by reducing the number of features or using techniques like feature selection or dimensionality reduction.
+
+2. Use regularization techniques such as L1 (Lasso) or L2 (Ridge) regularization, which penalize the complexity of the model.
+
+3. Increase the amount of training data, if possible, to provide a more comprehensive learning experience for the model.
+
+4. Implement cross-validation techniques to ensure that the model performs well on unseen data.
+
+5. Use dropout in neural networks, which randomly ignores a subset of neurons during training to prevent them from co-adapting too much.
+
+6. Employ early stopping, where training is halted once the performance on a validation set starts to deteriorate.
+
+
+Each of these methods helps to ensure that the model generalizes well to new, unseen data rather than memorizing the training data.","Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.",Overfitting in machine learning occurs when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data.,first_sentence_fallback,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Overfitting means learning training data too closely"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Overfitting causes poor generalization"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Regularization is a valid prevention method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""regularization"", ""dropout""]}, {""criterion"": ""Cross-validation or early stopping is a valid method"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""cross-validation"", ""cross validation"", ""early stopping"", ""validation set""]}]",Correct,100,"All four criteria satisfied: training-data overfitting, poor generalization, regularization, and cross-validation or early stopping. Semantic equivalence verified."

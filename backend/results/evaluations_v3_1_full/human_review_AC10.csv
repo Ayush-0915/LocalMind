@@ -1,0 +1,156 @@
+﻿model,repetition,question_id,category,evaluation_type,question_text,question_key_points,response,reference_answer,answer_candidate,answer_extraction_method,automated_score,automated_match,manual_review_reasons,criterion_results,reviewer_decision,verified_score,reviewer_notes
+gemma2:9b,1,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","Precision and recall are two metrics used to evaluate the performance of a classification model. They answer different questions about the model's accuracy.
+
+**Precision** focuses on the accuracy of positive predictions. It answers the question: ""Of all the instances predicted as positive, how many were actually positive?""
+
+* **Formula:** Precision = True Positives / (True Positives + False Positives)
+
+**Recall** focuses on capturing all actual positive instances. It answers the question: ""Of all the actual positive instances, how many were correctly predicted?""
+
+* **Formula:** Recall = True Positives / (True Positives + False Negatives)
+
+**In essence:**
+
+* **Precision** is about avoiding false positives.
+* **Recall** is about avoiding false negatives.
+
+**Example:**
+
+Imagine a model that identifies spam emails.
+
+* **High Precision:** The model rarely flags legitimate emails as spam (few False Positives).
+* **High Recall:** The model catches most spam emails (few False Negatives).
+
+
+Choosing between prioritizing precision or recall depends on the specific application. 
+
+* If minimizing false positives is crucial (e.g., medical diagnosis), prioritize precision.
+* If capturing all positive instances is essential (e.g., fraud detection), prioritize recall.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two metrics used to evaluate the performance of a classification model.,first_sentence_fallback,25.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+gemma2:9b,2,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","Precision and recall are two metrics used to evaluate the performance of a classification model. 
+
+**Precision** measures the proportion of **correctly predicted positive instances** out of all instances **predicted as positive**.  
+
+* **Formula:** Precision = True Positives / (True Positives + False Positives)
+
+**Recall** measures the proportion of **actual positive instances** that are **correctly predicted**.
+
+* **Formula:** Recall = True Positives / (True Positives + False Negatives)
+
+**In simpler terms:**
+
+* **Precision:**  Out of all the things the model said were positive, how many were actually positive?
+* **Recall:** Out of all the actual positive things, how many did the model correctly identify?
+
+**Reasoning:**
+
+These metrics are often used together because they provide a balanced view of a model's performance. A model with high precision is good at avoiding false positives, while a model with high recall is good at finding all the actual positive instances. The best balance between precision and recall depends on the specific application.
+
+
+For example, in spam detection, high precision is desirable because we want to minimize the number of legitimate emails that are flagged as spam. In cancer screening, high recall is more important because we want to identify as many cases of cancer as possible, even if it means some false positives.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two metrics used to evaluate the performance of a classification model.,first_sentence_fallback,0.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+gemma2:9b,3,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","Precision and recall are two metrics used to evaluate the performance of a classification model. They answer different questions about the model's accuracy:
+
+**Precision:** 
+* **Definition:** Out of all the instances predicted as positive by the model, what proportion are actually positive?
+* **Formula:**  Precision = True Positives / (True Positives + False Positives)
+* **Focus:**  Minimizes false positives.
+
+**Recall:**
+* **Definition:** Out of all the actual positive instances, what proportion did the model correctly identify?
+* **Formula:** Recall = True Positives / (True Positives + False Negatives)
+* **Focus:** Minimizes false negatives.
+
+**In simpler terms:**
+
+* **Precision** is about being **accurate** when making positive predictions.
+* **Recall** is about **capturing** as many actual positive instances as possible.
+
+
+**Example:**
+
+Imagine a model that identifies spam emails.
+
+* **High Precision:** The model rarely flags legitimate emails as spam (few false positives).
+* **High Recall:** The model catches most spam emails (few false negatives).
+
+
+The ideal scenario is to have both high precision and high recall. However, there can be a trade-off between the two.  Sometimes, increasing precision might decrease recall, and vice versa. The choice of which metric to prioritize depends on the specific application. 
+",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two metrics used to evaluate the performance of a classification model.,first_sentence_fallback,25.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+mistral:7b,1,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]"," Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.
+
+1. Precision: Precision measures the proportion of true positive predictions (relevant items) among all positive predictions made by the classifier. In other words, it is a measure of the model's ability to avoid false positives. A high precision indicates that the classifier has a low rate of false positives.
+
+   Formula: Precision = TP / (TP + FP)
+
+   Where TP (True Positives) are the correctly predicted positive instances, and FP (False Positives) are the incorrectly predicted positive instances.
+
+2. Recall: Recall, also known as sensitivity, measures the proportion of true positive predictions among all actual positive instances in the data. It is a measure of the model's ability to find all relevant instances. A high recall indicates that the classifier has a low rate of false negatives.
+
+   Formula: Recall = TP / (TP + FN)
+
+   Where FN (False Negatives) are the incorrectly predicted negative instances.
+
+In summary, precision focuses on minimizing false positives, while recall focuses on minimizing false negatives. A good classifier should have both high precision and high recall. However, it is important to note that these metrics may conflict with each other, and the optimal balance between precision and recall depends on the specific application and the cost of false positives and false negatives.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,"Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.",first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fp)"", ""tp / (tp + fp)""]}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fn)"", ""tp / (tp + fn)""]}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+mistral:7b,2,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]"," Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.
+
+1. Precision: Precision measures the proportion of true positive predictions (relevant instances) among all positive predictions made by the classifier. In other words, it is a measure of the model's ability to avoid false positives. A high precision indicates that the model has a low rate of false positives.
+
+   Precision = True Positives / (True Positives + False Positives)
+
+2. Recall (Sensitivity): Recall measures the proportion of true positive predictions among all actual positive instances in the data. It is a measure of the model's ability to find all relevant instances. A high recall indicates that the model has a low rate of false negatives.
+
+   Recall = True Positives / (True Positives + False Negatives)
+
+The difference between precision and recall lies in their focus: precision focuses on minimizing false positives, while recall focuses on minimizing false negatives. A classifier that aims to maximize precision will tend to be more conservative, accepting fewer instances as positive, while a classifier that aims to maximize recall will tend to be more liberal, accepting more instances as positive.
+
+Balancing precision and recall is often important in practical applications, as a classifier that excels in one but not the other may not be suitable for the task at hand. For example, in a medical diagnosis application, a classifier with high precision would minimize the number of false positives (i.e., incorrectly diagnosing a healthy person as sick), while a classifier with high recall would minimize the number of false negatives (i.e., missing a sick person in the diagnosis).",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,"Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.",first_sentence_fallback,25.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+mistral:7b,3,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]"," Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.
+
+1. Precision: Precision is the ratio of true positives (relevant instances that are correctly identified as such) to the sum of true positives and false positives (irrelevant instances incorrectly identified as relevant). In other words, precision measures the proportion of retrieved instances that are actually relevant. A high precision indicates a low false positive rate.
+
+   Precision = TP / (TP + FP)
+
+2. Recall: Recall, also known as sensitivity, is the ratio of true positives to the sum of true positives and false negatives (relevant instances incorrectly identified as irrelevant). Recall measures the proportion of relevant instances that are correctly identified. A high recall indicates a low false negative rate.
+
+   Recall = TP / (TP + FN)
+
+The main difference between precision and recall lies in their focus. Precision focuses on minimizing false positives, while recall focuses on minimizing false negatives. A good classifier should ideally have both high precision and high recall, but in some cases, a trade-off between the two may be necessary, depending on the specific application and the cost of false positives versus false negatives.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,"Precision and recall are two important performance metrics used in the evaluation of classification algorithms, particularly in information retrieval and machine learning.",first_sentence_fallback,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fp)"", ""tp / (tp + fp)""]}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fn)"", ""tp / (tp + fn)""]}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+phi3:mini,1,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","
+Precision and recall are two metrics used to evaluate the performance of a classification model. Precision, also known as positive predictive value, measures the proportion of true positive predictions among all positive predictions made by the model. In other words, it quantifies the accuracy of the positive predictions. For example, if a model predicts that 100 emails are spam and 90 of them are actually spam, the precision is 90%.
+
+Recall, also known as sensitivity or true positive rate, measures the proportion of actual positive cases that were correctly identified by the model. Using the same example, if there are 120 spam emails in total and the model correctly identified 90 of them, the recall is 75%.
+
+The key difference between precision and recall lies in their focus. Precision is concerned with the accuracy of positive predictions, while recall is concerned with the ability of the model to identify all actual positive cases. In some cases, it may be more important to have a high precision (i.g., in a situation where false positives have serious consequences) while in other cases, a high recall (i.e., a high true positive rate) may be more important (e.g., in a situation where missing a positive case has serious consequences).
+
+In summary, precision and recall are both important metrics for evaluating the performance of a classification model, but they focus on different aspects of the model's predictions. Precision measures the accuracy of positive predictions, while recall measures the ability of the model to identify all actual positive cases. The choice between precision and recall depends on the specific context and the consequences of false positives and false negatives.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two metrics used to evaluate the performance of a classification model.,first_sentence_fallback,50.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""actual positive cases""]}]",Partially correct,50,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+phi3:mini,2,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","
+Precision and recall are two fundamental metrics used to evaluate the performance of a classification model. They measure different aspects of the model' end ability to correctly identify positive instances.
+
+Precision, also known as positive predictive value, is the proportion of positive identifications that were actually correct. In other words, it is the ratio of true positive predictions to the total number of positive predictions (true positives + false positives). Mathematically, it can be expressed as:
+
+Precision = TP / (TP + FP)
+
+where TP represents the number of true positives and FP represents the number of false positives.
+
+Recall, also known as sensitivity or true positive rate, is the proportion of actual positive instances that were correctly identified by the model. It is the ratio of true positive predictions to the total number of actual positive instances (true positives + false negatives). Mathematically, it can be expressed as:
+
+Recall = TP / (TP + FN)
+
+where FN represents the number of false negatives.
+
+The main difference between precision and recall is that precision focuses on the correctness of positive predictions, while recall focuses on the ability of the model to identify all positive instances. In other words, precision is more concerned with the quality of positive predictions, while recall is more concerned with the quantity of positive predictions.
+
+For example, consider a medical diagnosis model that predicts whether a patient has a certain disease. If the model has high precision, it means that when it predicts a patient has the disease, it is highly likely to be correct. However, if the model has low recall, it means that there are many actual cases of the disease that the model fails to identify.
+
+In summary, precision and recall are complementary metrics that provide different perspectives on the performance of a classification model. A model with high precision and low recall may be very accurate in identifying positive instances but may miss a significant number of actual positive instances. Conversely, a model with high recall and low precision may identify a large number of positive instances but may also produce many false positive predictions. Depending on the specific application and the consequences of false predictions, one metric may be more important than the other. In some cases, the F1-score, which is the harmonic mean of precision and recall, may be used to balance the two metrics and find an optimal trade-off between",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two fundamental metrics used to evaluate the performance of a classification model.,first_sentence_fallback,75.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fp)"", ""tp / (tp + fp)""]}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""tp/(tp+fn)"", ""tp / (tp + fn)""]}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Correct,100,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."
+phi3:mini,3,AC10,academic_concepts,rubric,What is the difference between precision and recall in classification?,"[""Precision = TP/(TP+FP)"", ""Recall = TP/(TP+FN)"", ""Predicted positives"", ""Actual positives""]","
+Precision and recall are two metrics used to evaluate the performance of a classification model. 
+
+Precision, also known as positive predictive value, is the proportion of true positive predictions among all positive predictions made by the model. In other words, it measures the accuracy of the positive predictions made by the model. A high precision indicates that when the model predicts an instance as positive, it is likely to be correct.
+
+Recall, also known as sensitivity or true positive rate, is the proportion of true positive predictions among all actual positive instances in the dataset. It measures the ability of the model to identify all positive instances. A high recall indicates that the model is able to identify most of the positive instances.
+
+The main difference between precision and recall is that precision focuses on the accuracy of positive predictions, while recall focuses on the ability to identify all positive instances. In some cases, it may be more important to have a high precision, while in other cases, a high recall may be more critical. The choice between precision and recall depends on the specific application and the consequences of false positives and false negatives.
+
+For example, in a medical diagnosis application, a false negative (failing to identify a positive instance) could have serious consequences, so a high recall may be more important. On the other hand, in a spam detection application, a false positive (identifying a legitimate email as spam) may be less harmful, so a high precision may be more important.
+
+In summary, precision and recall are two complementary metrics that provide different perspectin on the performance of a classification model. The choice between precision and recall depends on the specific application and the consequences of false positives and false negatives.",Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.,Precision and recall are two metrics used to evaluate the performance of a classification model.,first_sentence_fallback,25.0,,"[""Weighted phrase matching requires human verification.""]","[{""criterion"": ""Correct precision formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Correct recall formula"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}, {""criterion"": ""Precision relates to predicted positives"", ""possible_points"": 25, ""earned_points"": 25, ""matched"": true, ""matched_phrases"": [""positive predictions""]}, {""criterion"": ""Recall relates to actual positives"", ""possible_points"": 25, ""earned_points"": 0, ""matched"": false, ""matched_phrases"": []}]",Partially correct,50,"Rubric criteria: correct precision formula (25), correct recall formula (25), precision relates to predicted positives (25), recall relates to actual positives (25). Correct conceptual definitions do not substitute for an omitted explicit formula."

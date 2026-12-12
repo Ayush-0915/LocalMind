@@ -1,0 +1,239 @@
+{
+  "source_evaluation_file": "20261212_135111_evaluations_v3_1.json",
+  "method": "Human-reviewed decisions override automated decisions for reviewed records. Original automated_match is retained for unflagged objective records.",
+  "objective_record_count": 306,
+  "human_reviewed_count": 87,
+  "automated_unflagged_count": 219,
+  "manual_review_files": {
+    "human_review_numeric_batch1.csv": 25,
+    "human_review_numeric_batch2.csv": 25,
+    "human_review_numeric_batch3.csv": 21,
+    "human_review_code_output_15.csv": 15,
+    "human_review_exact_1.csv": 1
+  },
+  "overall": {
+    "responses": 306,
+    "correct": 280,
+    "incorrect": 26,
+    "accuracy_percent": 91.5,
+    "human_reviewed": 87,
+    "automated_unflagged": 219
+  },
+  "by_model": {
+    "gemma2:9b": {
+      "responses": 102,
+      "correct": 98,
+      "incorrect": 4,
+      "accuracy_percent": 96.08,
+      "human_reviewed": 16,
+      "automated_unflagged": 86
+    },
+    "mistral:7b": {
+      "responses": 102,
+      "correct": 88,
+      "incorrect": 14,
+      "accuracy_percent": 86.27,
+      "human_reviewed": 38,
+      "automated_unflagged": 64
+    },
+    "phi3:mini": {
+      "responses": 102,
+      "correct": 94,
+      "incorrect": 8,
+      "accuracy_percent": 92.16,
+      "human_reviewed": 33,
+      "automated_unflagged": 69
+    }
+  },
+  "by_evaluation_type": {
+    "code_output": {
+      "responses": 90,
+      "correct": 75,
+      "incorrect": 15,
+      "accuracy_percent": 83.33,
+      "human_reviewed": 15,
+      "automated_unflagged": 75
+    },
+    "exact": {
+      "responses": 108,
+      "correct": 108,
+      "incorrect": 0,
+      "accuracy_percent": 100.0,
+      "human_reviewed": 1,
+      "automated_unflagged": 107
+    },
+    "numeric": {
+      "responses": 108,
+      "correct": 97,
+      "incorrect": 11,
+      "accuracy_percent": 89.81,
+      "human_reviewed": 71,
+      "automated_unflagged": 37
+    }
+  },
+  "by_model_and_evaluation_type": {
+    "gemma2:9b": {
+      "code_output": {
+        "responses": 30,
+        "correct": 29,
+        "incorrect": 1,
+        "accuracy_percent": 96.67,
+        "human_reviewed": 1,
+        "automated_unflagged": 29
+      },
+      "exact": {
+        "responses": 36,
+        "correct": 36,
+        "incorrect": 0,
+        "accuracy_percent": 100.0,
+        "human_reviewed": 0,
+        "automated_unflagged": 36
+      },
+      "numeric": {
+        "responses": 36,
+        "correct": 33,
+        "incorrect": 3,
+        "accuracy_percent": 91.67,
+        "human_reviewed": 15,
+        "automated_unflagged": 21
+      }
+    },
+    "mistral:7b": {
+      "code_output": {
+        "responses": 30,
+        "correct": 21,
+        "incorrect": 9,
+        "accuracy_percent": 70.0,
+        "human_reviewed": 9,
+        "automated_unflagged": 21
+      },
+      "exact": {
+        "responses": 36,
+        "correct": 36,
+        "incorrect": 0,
+        "accuracy_percent": 100.0,
+        "human_reviewed": 0,
+        "automated_unflagged": 36
+      },
+      "numeric": {
+        "responses": 36,
+        "correct": 31,
+        "incorrect": 5,
+        "accuracy_percent": 86.11,
+        "human_reviewed": 29,
+        "automated_unflagged": 7
+      }
+    },
+    "phi3:mini": {
+      "code_output": {
+        "responses": 30,
+        "correct": 25,
+        "incorrect": 5,
+        "accuracy_percent": 83.33,
+        "human_reviewed": 5,
+        "automated_unflagged": 25
+      },
+      "exact": {
+        "responses": 36,
+        "correct": 36,
+        "incorrect": 0,
+        "accuracy_percent": 100.0,
+        "human_reviewed": 1,
+        "automated_unflagged": 35
+      },
+      "numeric": {
+        "responses": 36,
+        "correct": 33,
+        "incorrect": 3,
+        "accuracy_percent": 91.67,
+        "human_reviewed": 27,
+        "automated_unflagged": 9
+      }
+    }
+  },
+  "by_model_and_repetition": {
+    "gemma2:9b": {
+      "1": {
+        "responses": 34,
+        "correct": 32,
+        "incorrect": 2,
+        "accuracy_percent": 94.12,
+        "human_reviewed": 6,
+        "automated_unflagged": 28
+      },
+      "2": {
+        "responses": 34,
+        "correct": 33,
+        "incorrect": 1,
+        "accuracy_percent": 97.06,
+        "human_reviewed": 5,
+        "automated_unflagged": 29
+      },
+      "3": {
+        "responses": 34,
+        "correct": 33,
+        "incorrect": 1,
+        "accuracy_percent": 97.06,
+        "human_reviewed": 5,
+        "automated_unflagged": 29
+      }
+    },
+    "mistral:7b": {
+      "1": {
+        "responses": 34,
+        "correct": 30,
+        "incorrect": 4,
+        "accuracy_percent": 88.24,
+        "human_reviewed": 13,
+        "automated_unflagged": 21
+      },
+      "2": {
+        "responses": 34,
+        "correct": 29,
+        "incorrect": 5,
+        "accuracy_percent": 85.29,
+        "human_reviewed": 12,
+        "automated_unflagged": 22
+      },
+      "3": {
+        "responses": 34,
+        "correct": 29,
+        "incorrect": 5,
+        "accuracy_percent": 85.29,
+        "human_reviewed": 13,
+        "automated_unflagged": 21
+      }
+    },
+    "phi3:mini": {
+      "1": {
+        "responses": 34,
+        "correct": 31,
+        "incorrect": 3,
+        "accuracy_percent": 91.18,
+        "human_reviewed": 11,
+        "automated_unflagged": 23
+      },
+      "2": {
+        "responses": 34,
+        "correct": 31,
+        "incorrect": 3,
+        "accuracy_percent": 91.18,
+        "human_reviewed": 10,
+        "automated_unflagged": 24
+      },
+      "3": {
+        "responses": 34,
+        "correct": 32,
+        "incorrect": 2,
+        "accuracy_percent": 94.12,
+        "human_reviewed": 12,
+        "automated_unflagged": 22
+      }
+    }
+  },
+  "limitations": [
+    "The 219 unflagged records retain automated decisions and have not been individually human-verified.",
+    "The resulting accuracy is a reconciled benchmark estimate, not a fully human-verified accuracy score.",
+    "The 87 manually reviewed records were selected by the original evaluator's review flags."
+  ]
+}
