@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "queries": 30,
+  "chunks": 26,
+  "models": [
+    {
+      "model": "bge-m3",
+      "dimensions": 1024,
+      "queries_embedded": 30,
+      "chunks_ranked_per_query": 26,
+      "top_k": 10,
+      "queries_with_any_approved_candidate_in_top10": 30
+    },
+    {
+      "model": "qwen3-embedding-0.6b",
+      "dimensions": 1024,
+      "queries_embedded": 30,
+      "chunks_ranked_per_query": 26,
+      "top_k": 10,
+      "queries_with_any_approved_candidate_in_top10": 30
+    },
+    {
+      "model": "nomic-embed-text-v2-moe",
+      "dimensions": 768,
+      "queries_embedded": 30,
+      "chunks_ranked_per_query": 26,
+      "top_k": 10,
+      "queries_with_any_approved_candidate_in_top10": 30
+    },
+    {
+      "model": "embeddinggemma",
+      "dimensions": 768,
+      "queries_embedded": 30,
+      "chunks_ranked_per_query": 26,
+      "top_k": 10,
+      "queries_with_any_approved_candidate_in_top10": 30
+    }
+  ],
+  "ranking_records": 1200,
+  "unique_query_chunk_pairs_in_pool": 420,
+  "pool_pending_review": 380,
+  "note": "Pilot rankings only. Do not calculate official retrieval metrics until pooled relevance judgments have been reviewed."
+}

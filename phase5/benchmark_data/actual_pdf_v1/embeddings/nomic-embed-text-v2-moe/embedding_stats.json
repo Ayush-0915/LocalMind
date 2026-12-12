@@ -1,0 +1,12 @@
+{
+  "model": "nomic-embed-text-v2-moe:latest",
+  "dimensions": 768,
+  "chunk_count": 26,
+  "elapsed_seconds": 4.4289,
+  "chunks_per_second": 5.8705,
+  "average_vector_norm": 1.0,
+  "minimum_vector_norm": 1.0,
+  "maximum_vector_norm": 1.0,
+  "status": "PASS",
+  "output": "phase5\\benchmark_data\\actual_pdf_v1\\embeddings\\nomic-embed-text-v2-moe\\embeddings.jsonl"
+}

@@ -1,0 +1,337 @@
+{
+  "dataset_name": "LocalMind Bilingual Retrieval Benchmark",
+  "version": "1.0",
+  "description": "English academic passages queried in English, Hindi and Hinglish.",
+  "document_language": "english",
+  "query_languages": [
+    "english",
+    "hindi",
+    "hinglish"
+  ],
+  "document_count": 10,
+  "query_count": 30,
+  "documents": [
+    {
+      "id": "DOC001",
+      "title": "Supervised Learning",
+      "text": "Supervised learning is a machine learning approach in which a model is trained using labeled examples. Each training example contains input features and a known target output. Classification and regression are common supervised learning tasks."
+    },
+    {
+      "id": "DOC002",
+      "title": "Unsupervised Learning",
+      "text": "Unsupervised learning discovers patterns in data without predefined target labels. Clustering groups similar data points, while dimensionality reduction transforms data into a smaller set of informative features. K-means is a common clustering algorithm."
+    },
+    {
+      "id": "DOC003",
+      "title": "Overfitting and Underfitting",
+      "text": "Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. Underfitting occurs when a model is too simple to capture important patterns. A separate validation set helps identify both problems."
+    },
+    {
+      "id": "DOC004",
+      "title": "Regularization",
+      "text": "Regularization reduces overfitting by adding a penalty for model complexity to the training objective. L1 regularization can encourage sparse coefficients, while L2 regularization discourages excessively large coefficients. The regularization strength controls the penalty."
+    },
+    {
+      "id": "DOC005",
+      "title": "Gradient Descent",
+      "text": "Gradient descent is an optimization algorithm that minimizes a loss function by iteratively updating model parameters in the direction opposite to the gradient. The learning rate determines the size of each update and strongly influences convergence."
+    },
+    {
+      "id": "DOC006",
+      "title": "Backpropagation",
+      "text": "Backpropagation computes gradients of a neural network loss with respect to its parameters using the chain rule of calculus. Gradients are propagated backward from the output layer toward earlier layers. An optimizer such as gradient descent uses these gradients to update weights."
+    },
+    {
+      "id": "DOC007",
+      "title": "Convolutional Neural Networks",
+      "text": "Convolutional neural networks are designed to process grid-like data such as images. Convolutional filters detect local patterns including edges and textures. Pooling operations can reduce spatial dimensions, while deeper layers learn increasingly complex visual features."
+    },
+    {
+      "id": "DOC008",
+      "title": "Recurrent Neural Networks",
+      "text": "Recurrent neural networks process sequential data by maintaining a hidden state that carries information from earlier time steps. They have been used for text, speech and time-series tasks. LSTM and GRU architectures help address limitations of basic recurrent networks."
+    },
+    {
+      "id": "DOC009",
+      "title": "Precision, Recall and F1 Score",
+      "text": "Precision is the proportion of predicted positive cases that are actually positive. Recall is the proportion of actual positive cases correctly identified. The F1 score is the harmonic mean of precision and recall and is useful when both metrics matter."
+    },
+    {
+      "id": "DOC010",
+      "title": "Database Normalization",
+      "text": "Database normalization organizes relational tables to reduce data redundancy and prevent insertion, update and deletion anomalies. First Normal Form requires atomic values, while Second Normal Form removes partial dependencies and Third Normal Form removes transitive dependencies."
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01_EN",
+      "language": "english",
+      "query": "What is supervised learning?",
+      "reference_english": "What is supervised learning?",
+      "relevant_doc_ids": [
+        "DOC001"
+      ]
+    },
+    {
+      "id": "Q01_HI",
+      "language": "hindi",
+      "query": "सुपरवाइज्ड लर्निंग क्या होती है?",
+      "reference_english": "What is supervised learning?",
+      "relevant_doc_ids": [
+        "DOC001"
+      ]
+    },
+    {
+      "id": "Q01_HINGLISH",
+      "language": "hinglish",
+      "query": "Supervised learning kya hoti hai?",
+      "reference_english": "What is supervised learning?",
+      "relevant_doc_ids": [
+        "DOC001"
+      ]
+    },
+    {
+      "id": "Q02_EN",
+      "language": "english",
+      "query": "How does unsupervised learning find patterns?",
+      "reference_english": "How does unsupervised learning find patterns?",
+      "relevant_doc_ids": [
+        "DOC002"
+      ]
+    },
+    {
+      "id": "Q02_HI",
+      "language": "hindi",
+      "query": "अनसुपरवाइज्ड लर्निंग डेटा में पैटर्न कैसे खोजती है?",
+      "reference_english": "How does unsupervised learning find patterns in data?",
+      "relevant_doc_ids": [
+        "DOC002"
+      ]
+    },
+    {
+      "id": "Q02_HINGLISH",
+      "language": "hinglish",
+      "query": "Unsupervised learning data mein patterns kaise find karti hai?",
+      "reference_english": "How does unsupervised learning find patterns in data?",
+      "relevant_doc_ids": [
+        "DOC002"
+      ]
+    },
+    {
+      "id": "Q03_EN",
+      "language": "english",
+      "query": "Why does overfitting reduce performance on new data?",
+      "reference_english": "Why does overfitting reduce performance on new data?",
+      "relevant_doc_ids": [
+        "DOC003"
+      ]
+    },
+    {
+      "id": "Q03_HI",
+      "language": "hindi",
+      "query": "ओवरफिटिंग से नए डेटा पर मॉडल का प्रदर्शन क्यों खराब होता है?",
+      "reference_english": "Why does overfitting reduce a model's performance on unseen data?",
+      "relevant_doc_ids": [
+        "DOC003"
+      ]
+    },
+    {
+      "id": "Q03_HINGLISH",
+      "language": "hinglish",
+      "query": "Overfitting ki wajah se new data par model ki performance kam kyun hoti hai?",
+      "reference_english": "Why does overfitting reduce a model's performance on unseen data?",
+      "relevant_doc_ids": [
+        "DOC003"
+      ]
+    },
+    {
+      "id": "Q04_EN",
+      "language": "english",
+      "query": "How does regularization prevent overfitting?",
+      "reference_english": "How does regularization prevent overfitting?",
+      "relevant_doc_ids": [
+        "DOC004"
+      ]
+    },
+    {
+      "id": "Q04_HI",
+      "language": "hindi",
+      "query": "रेगुलराइजेशन ओवरफिटिंग को कैसे कम करता है?",
+      "reference_english": "How does regularization reduce overfitting?",
+      "relevant_doc_ids": [
+        "DOC004"
+      ]
+    },
+    {
+      "id": "Q04_HINGLISH",
+      "language": "hinglish",
+      "query": "Regularization overfitting ko kaise reduce karta hai?",
+      "reference_english": "How does regularization reduce overfitting?",
+      "relevant_doc_ids": [
+        "DOC004"
+      ]
+    },
+    {
+      "id": "Q05_EN",
+      "language": "english",
+      "query": "What is the role of the learning rate in gradient descent?",
+      "reference_english": "What is the role of the learning rate in gradient descent?",
+      "relevant_doc_ids": [
+        "DOC005"
+      ]
+    },
+    {
+      "id": "Q05_HI",
+      "language": "hindi",
+      "query": "ग्रेडिएंट डिसेंट में लर्निंग रेट की क्या भूमिका है?",
+      "reference_english": "What role does the learning rate play in gradient descent?",
+      "relevant_doc_ids": [
+        "DOC005"
+      ]
+    },
+    {
+      "id": "Q05_HINGLISH",
+      "language": "hinglish",
+      "query": "Gradient descent mein learning rate ka kya role hai?",
+      "reference_english": "What role does the learning rate play in gradient descent?",
+      "relevant_doc_ids": [
+        "DOC005"
+      ]
+    },
+    {
+      "id": "Q06_EN",
+      "language": "english",
+      "query": "How does backpropagation calculate neural network gradients?",
+      "reference_english": "How does backpropagation calculate neural network gradients?",
+      "relevant_doc_ids": [
+        "DOC006"
+      ]
+    },
+    {
+      "id": "Q06_HI",
+      "language": "hindi",
+      "query": "बैकप्रोपेगेशन न्यूरल नेटवर्क में ग्रेडिएंट कैसे निकालता है?",
+      "reference_english": "How does backpropagation calculate gradients in a neural network?",
+      "relevant_doc_ids": [
+        "DOC006"
+      ]
+    },
+    {
+      "id": "Q06_HINGLISH",
+      "language": "hinglish",
+      "query": "Backpropagation neural network mein gradients kaise calculate karta hai?",
+      "reference_english": "How does backpropagation calculate gradients in a neural network?",
+      "relevant_doc_ids": [
+        "DOC006"
+      ]
+    },
+    {
+      "id": "Q07_EN",
+      "language": "english",
+      "query": "Why are convolutional neural networks useful for images?",
+      "reference_english": "Why are convolutional neural networks useful for images?",
+      "relevant_doc_ids": [
+        "DOC007"
+      ]
+    },
+    {
+      "id": "Q07_HI",
+      "language": "hindi",
+      "query": "इमेज प्रोसेसिंग के लिए CNN उपयोगी क्यों होते हैं?",
+      "reference_english": "Why are CNNs useful for image processing?",
+      "relevant_doc_ids": [
+        "DOC007"
+      ]
+    },
+    {
+      "id": "Q07_HINGLISH",
+      "language": "hinglish",
+      "query": "Image processing ke liye CNN useful kyun hote hain?",
+      "reference_english": "Why are CNNs useful for image processing?",
+      "relevant_doc_ids": [
+        "DOC007"
+      ]
+    },
+    {
+      "id": "Q08_EN",
+      "language": "english",
+      "query": "How do recurrent neural networks process sequences?",
+      "reference_english": "How do recurrent neural networks process sequences?",
+      "relevant_doc_ids": [
+        "DOC008"
+      ]
+    },
+    {
+      "id": "Q08_HI",
+      "language": "hindi",
+      "query": "रिकरेंट न्यूरल नेटवर्क सीक्वेंस डेटा को कैसे प्रोसेस करते हैं?",
+      "reference_english": "How do recurrent neural networks process sequential data?",
+      "relevant_doc_ids": [
+        "DOC008"
+      ]
+    },
+    {
+      "id": "Q08_HINGLISH",
+      "language": "hinglish",
+      "query": "RNN sequence data ko kaise process karta hai?",
+      "reference_english": "How do recurrent neural networks process sequential data?",
+      "relevant_doc_ids": [
+        "DOC008"
+      ]
+    },
+    {
+      "id": "Q09_EN",
+      "language": "english",
+      "query": "What is the difference between precision and recall?",
+      "reference_english": "What is the difference between precision and recall?",
+      "relevant_doc_ids": [
+        "DOC009"
+      ]
+    },
+    {
+      "id": "Q09_HI",
+      "language": "hindi",
+      "query": "प्रिसीजन और रिकॉल में क्या अंतर है?",
+      "reference_english": "What is the difference between precision and recall?",
+      "relevant_doc_ids": [
+        "DOC009"
+      ]
+    },
+    {
+      "id": "Q09_HINGLISH",
+      "language": "hinglish",
+      "query": "Precision aur recall mein kya difference hai?",
+      "reference_english": "What is the difference between precision and recall?",
+      "relevant_doc_ids": [
+        "DOC009"
+      ]
+    },
+    {
+      "id": "Q10_EN",
+      "language": "english",
+      "query": "Why is database normalization used?",
+      "reference_english": "Why is database normalization used?",
+      "relevant_doc_ids": [
+        "DOC010"
+      ]
+    },
+    {
+      "id": "Q10_HI",
+      "language": "hindi",
+      "query": "डेटाबेस नॉर्मलाइजेशन का उपयोग क्यों किया जाता है?",
+      "reference_english": "Why do we use database normalization?",
+      "relevant_doc_ids": [
+        "DOC010"
+      ]
+    },
+    {
+      "id": "Q10_HINGLISH",
+      "language": "hinglish",
+      "query": "Database normalization use kyun karte hain?",
+      "reference_english": "Why do we use database normalization?",
+      "relevant_doc_ids": [
+        "DOC010"
+      ]
+    }
+  ]
+}

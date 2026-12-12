@@ -1,0 +1,12 @@
+{
+  "model": "embeddinggemma:latest",
+  "dimensions": 768,
+  "chunk_count": 26,
+  "elapsed_seconds": 7.0642,
+  "chunks_per_second": 3.6805,
+  "average_vector_norm": 1.0,
+  "minimum_vector_norm": 1.0,
+  "maximum_vector_norm": 1.0,
+  "status": "PASS",
+  "output": "phase5\\benchmark_data\\actual_pdf_v1\\embeddings\\embeddinggemma\\embeddings.jsonl"
+}

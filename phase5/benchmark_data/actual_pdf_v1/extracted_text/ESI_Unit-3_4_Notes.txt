@@ -1,0 +1,577 @@
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 1
+METHOD: native_text
+=========================
+
+UNIT-3 
+Sentiment Lexicon Generation 
+A sentiment lexicon is a list of semantic features for words and phrases. Use lexicons for creating 
+machine learning-based sentiment and intent analysis models.  
+ 
+ 
+ 
+Lexicons determine whether particular word or phrase carries any emotional load, that is, belongs to 
+the SW (sentiment word) category. If so, the lexicon provides the sentiment (polarity) value for that 
+word or phrase. Additionally, the lexicon determines which words are filtered out before processing 
+of text ( IGNORE ) and which words are used in negations ( NEGATIVE ). Applying semantic features 
+on lexicon items that are identified in the training data enhances the model’s prediction accuracy. 
+A sentiment lexicon contains the following properties: 
+  pyWords 
+   A word or a phrase. 
+  pySentiment 
+    The associated sentiment value. The available values are highly negative, negative, mildly 
+negative, neutral, mildly positive, positive, highly positive, and positive, negative. 
+    pyLanguage 
+    The language of the word or phrase. 
+    pyWordType 
+       The type of word or phrase that, in correlation with the value of the pySentiment property, 
+determines the overall sentiment of the analyzed phrase or document. For example, the number of 
+features whose pyWordType property is NEGATIVE ( for example, no, not, isn't, cannot ) can be 
+indicative of the overall negative sentiment of the document since more negations can be found in 
+negative phrases or documents. 
+Sentiment Analysis (SA), or opinion mining (OM), is in essence a natural language processing (NLP) 
+task that involves the detection of user sentiment, attitude, emotion and opinion in natural 
+language text. The (unsupervised) lexicon-based approach involves making use of a sentiment 
+lexicon to compute the global sentiment polarity of a text document, based on the aggregation of 
+the polarity of the individual words embedded within the document.  
+ 
+ 
+There are two types of approach:- 
+dictionary based approach 
+corpus based approach 
+ 
+Remember 
+A lexicon is a list of words that are used in a certain language, profession, or hobby, while  
+A dictionary is a list of words commonly used in a lexicon and their definitions.
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 2
+METHOD: native_text
+=========================
+
+Dictionary Based Approach 
+ 
+Dictionary based approach (based on dictionary words i.e. WordNet or other entries) 
+ 
+These approaches are often most useful when a high-quality dictionary is available that is of interest 
+to the researcher or analyst. One popular type of dictionary is a sentiment dictionary which can be 
+used to assess the valence of a given text by searching for words that describe affect or opinion. 
+ 
+A dictionary-based (also known as lexicon-based) sentiment analysis uses lists of words called 
+lexicons. In these lists, the words have been pre-scored for sentiment (e.g., positivity/negativity) as 
+well as the strength of the sentiment. Language usage varies from one domain to another. 
+When choosing a lexicon-based approach to sentiment analysis, it is important to consider how the 
+lexicon was created and whether this particular lexicon is a good match for your project. 
+Corpus Based Approach 
+ 
+Corpus based approach (using corpus data, can further be divided into Statistical and Semantic 
+approaches). 
+ 
+The recent related literature comprises numerous works that have been devoted to the automatic 
+generation of sentiment lexicons using text corpora. The underlying intuition is that the semantic 
+distance between a word and a set of positive and negative seed words can be used as a metric to 
+estimate the sentiment polarity of the target word. This approach relies on co-occurrence statistics 
+or syntactic patterns in text corpora and a set of predefined positive and negative seed words. The 
+information in the context surrounding the target term may be exploited to aid in polarity 
+assignment. This approach is also commonly used to adapt a domain independent sentiment lexicon 
+into a new domain-specific lexicon, using a corpus in the target domain  
+ 
+Another important aspect to mention is the dimensions of the sentiment lexicon itself. Typically, a 
+sentiment lexicon comprises a set of words, where each is labeled with a polarity and a strength of 
+the polarity. Other dimensions can include the affective features or emotions underlying the word. 
+This final lexicon is useful and has implications in many domains, such as the product reviews 
+domain.  
+ 
+ 
+This new lexicon can then be incorporated into SA models that are designed specifically for 
+sentiment classification tasks on text from that particular target domain. Moreover, unlike the 
+dictionary-based approach, which is confined to the formal vocabulary entries in the dictionary or 
+lexical resource used, this approach may pick up informal terms and internet slang commonly used in 
+social media text. 
+KEY STEPS IN CORPUS BASED APPROACH ARE: - 
+ 
+1. DATA COLLECTION 
+2. PREPROCESSING 
+3. FEATURE EXTRACTION 
+4. SENTIMENT CLASSIFICATION
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 3
+METHOD: native_text
+=========================
+
+Sentiment Word Embedding 
+  
+ Embedding is a way to extract the meaning of a word. In the embedding process, each word (or 
+more precisely, each integer corresponding to a word) is translated to a vector in N-dimensional 
+space.  
+ Word Embedding is essential in natural language processing with deep learning. This technique 
+allows the network to learn about the meaning of the words. 
+Word Embeddings are computed differently. Each word is positioned into a multi-dimensional space. 
+The number of dimensions in this space is chosen by the data scientist. You can experiment with 
+different dimensions and see what provides the best result. 
+Comparision 
+Comparisons are one of the most convincing ways of evaluation. Extracting comparative sentences 
+from text is useful for many applications.  
+ 
+For example, in the business environment, whenever a new product comes into market, the product 
+manufacturer wants to know consumer opinions on the product, and how the product compares 
+with those of its competitors. Much of such information is now readily available on the Web in the 
+form of customer reviews, forum discussions, blogs, etc. Extracting such information can significantly 
+help businesses in their marketing and product benchmarking efforts. 
+ 
+ 
+Comparative Analysis  
+ 
+ Comparative Analysis is the process of comparing items to one another and distinguishing their 
+similarities and differences. When a business wants to analyze an idea, problem, theory or question, 
+conducting a comparative analysis allows it to better understand the issue and form strategies in 
+response.  
+ 
+A comparative sentence is a sentence that expresses a relation based on similarities or differences of 
+more than one object. 
+ 
+In general Comparative Sentence are of three types:- 
+ Comparative, Superlative, and Equality 
+ 
+Comparative Sentences is quite different from sentiment/opinion sentence identification or 
+classification.  
+ 
+Sentiment classification studies the problem of classifying a document or a sentence based on the 
+subjective opinion of the author.  
+ 
+An important application area of sentiment/opinion identification is business intelligence as a
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 4
+METHOD: native_text
+=========================
+
+product manufacturer always wants to know consumers’ opinions on its products. 
+ 
+ Comparisons on the other hand can be subjective or objective. Furthermore, a comparison is not 
+concerned with an object in isolation. Instead, it compares the object with others.  
+ 
+An example opinion sentence is “the sound quality of CD player X is poor”.  
+An example comparative sentence is “the sound quality of CD player X is not as good as that of CD 
+player Y”.  
+ 
+Clearly, these two sentences give different information. Their language constructs are quite different 
+too. Identifying comparative sentences is also useful in practice because direct comparisons are 
+perhaps one of the most convincing ways of evaluation, which may even be more important than 
+opinions on each individual object.   
+The two broad types of comparatives:- 
+ 
+1) Metalinguistic Comparatives: Those which compare the extent to which an entity has one property 
+to a greater or lesser extent than another property. For example, “Ronaldo is angrier than upset.”  
+2) Propositional Comparatives: Those that make a comparison between two propositions. This 
+category has subcategories:  
+a. Nominal Comparatives: They compare the cardinality of two sets of entities denoted by nominal 
+phrases. Ex: “Paul ate more grapes than bananas”  
+ 
+b. Adjectival Comparatives: They usually have words that end with –er, more, less, etc. (occurring 
+with the conjugate than) and equative as (ex: as good as). Ex: “Ford is cheaper than Volvo.”  
+ 
+c. Adverbial Comparatives: They are like nominal and adjectival ones except that they generally occur 
+after a verb phrase. Ex: “Tom ate more quickly than Jane.”  
+Then there are superlatives which are a form of adjectives or adverbs that express the highest or a 
+very high degree of quality of what is being described. 
+ 
+They have two categories:  
+1) Adjectival Superlatives: Such a superlative is used to say what thing or person has the most of a 
+particular quality within a group or of its kind. Ex: “John is the tallest person.”  
+ 
+2) Adverbial Superlatives: The superlative is used to say what thing or person does something to the 
+greater degree within a group or of its kind. Ex: “Jill did her homework most frequently”   
+ 
+Definition (objects and their features): An object is an entity that can be a person, a product, an 
+action, etc, under comparison in a comparative sentence. Each object has a set of features, which are 
+used to compare objects. A comparison can be between two or more objects, groups of objects, one 
+object and the rest of the objects. It can also be between an object and its previous or future 
+versions. 
+  
+ 
+Types of comparatives: We group comparatives into four types. The first three of which are gradable
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 5
+METHOD: native_text
+=========================
+
+comparatives and the fourth one is non-gradable comparative. The gradable types are defined based 
+on the relationships of greater or less than, equal to, and greater or less than all others. 
+ 
+1) Non-Equal Gradable: Relations of the type greater or less than that express an ordering of some 
+objects with regard to certain features. This type includes user preferences, and also those 
+comparatives that do not use JJR and RBR words. 
+  
+2) Equative: Relations of the type equal to that state two objects as equal with respect to some 
+features.  
+ 
+3) Superlative: Relations of the type greater or less than all others that rank one object over all 
+others.  
+ 
+4) Non-Gradable: Sentences which compare features of two or more objects, but do not grade them. 
+Sentences which imply: 
+ 1. Object A is similar to or different from Object B with regard to some features.  
+ 2. Object A has feature F1, Object B has feature F2 (F1 and F2 are usually substitutable).  
+Special types of comparison 
+ 
+Adjectives with two syllables can form the comparative either by adding -er or by preceding the 
+adjective with more.   
+ 
+Normal Comparison are:- 
+comparisons: equal, comparative and superlative type 
+Opinion Summarization 
+Opinion summarization aims to generate concise summaries that present popular opinions of a large 
+group of reviews.  
+ 
+the number of reviews on an object can be large, an opinion summary should be produced and its 
+task are:-  
+Desirable to be a structured summary. 
+Easy to visualize and to compare.  
+Analogous to but different from multi-document summarization 
+ 
+Different review formats:-  
+ Format 1 - Pros, Cons and detailed review:  
+The reviewer is asked to describe Pros and Cons separately and also write a detailed review.  
+Epinions.com uses this format. 
+ Format 2 - Pros and Cons:
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 6
+METHOD: native_text
+=========================
+
+The reviewer is asked to describe Pros and Cons separately. 
+ Cnet.com used to use this format.  
+Format 3 - free format:  
+The reviewer can write freely, i.e., no separation of Pros and Cons.  
+Amazon.com uses this format. 
+Example of above format on an camera reviews. 
+ 
+These all are simple examples of different format to describe any opinion on any subject. The task of 
+opinion summarization is to frame and summarize different format data into a simple 
+understandable content for everyone. 
+Aspect based Opinion Summarization 
+Aspect-based opinion summarization is a structured method for summarizing opinions about 
+a product or entity. It's also known as feature-based summary.  
+some other approaches to aspect-based opinion summarization are as follows:- 
+ Using multiple information sources 
+Some approaches use a combination of information sources, such as customer reviews, 
+product descriptions, and question-answers, to generate summaries.  
+ Using an integrated framework
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 7
+METHOD: native_text
+=========================
+
+Some frameworks use an aspect identifier to determine aspects, a sentiment polarity 
+detector to compute sentiment polarity, and a summary generator to create the summary.  
+ Using a synthetic training dataset 
+Some approaches create a synthetic training dataset of review and summary pairs to fine-
+tune a pretrained model. This allows for the generation of customized summaries based on 
+aspect queries.  
+ Using autoencoders 
+Some approaches use autoencoders to automatically identify aspects.  
+ Using an unsupervised approach 
+Some approaches use an unsupervised approach to extract aspects from user-generated 
+text. This allows readers to control attributes of the summary, such as the length and aspects 
+of interest. 
+Enhancements to aspect based summaries 
+Fine-grained sentiment analysis commonly referred to as aspect-based sentiment analysis (ABSA), 
+has garnered substantial attention in both academic and industrial circles. ABSA focuses on unveiling 
+the sentiment orientation associated with specific entities or attributes within textual data, resulting 
+in a more precise depiction of intricate emotional nuances. However, due to the extensive range of 
+applications for ABSA, certain domains face challenges such as constrained dataset sizes and the 
+absence of exhaustive, high-quality corpora, leading to issues like few-shot learning and resource 
+scarcity scenarios. To address the issue of limited training dataset sizes, one viable approach involves 
+the utilization of text-based context generation to expand the dataset. Here uses amalgamate Bert-
+based text generation with text filtering algorithms to formulate the new model. This model fully 
+leverages contextual information using the Bert model, with a particular emphasis on 
+the interrelationships between sentences. This approach effectively integrates the relationships 
+between sentences and labels, resulting in the creation of an initial data augmentation corpus. 
+Subsequently, filtering algorithms have been devised to enhance the quality of the initial 
+augmentation corpus by eliminating low-quality generated data, ultimately yielding the final text-
+enhanced dataset. Experimental findings on the Semeval-2014 Laptop and Restaurant datasets 
+demonstrate that the enhanced dataset enhances text quality and markedly boosts the performance 
+of models for aspect-level sentiment classification. 
+Traditional summarization 
+ This is a method of creating a short, accurate summary of a longer text document by 
+extracting important sentences or parts of the original text. It's based on rule-based or 
+statistical approaches, such as: keyword extraction, sentence ranking, and topic modelling.
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 8
+METHOD: native_text
+=========================
+
+The goal of summarization is to communicate the main meaning of the original text in a 
+simplified way without sacrificing the integrity of the information.  
+There are two broad approaches to text summarization: 
+ Extractive summarization 
+Selects and isolates essential information from the original text to create a summary. 
+ Abstractive summarization 
+Generates a new, unique summary that captures the main ideas of the original text using 
+Natural Language Generation (NLG).
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 9
+METHOD: native_text
+=========================
+
+UNIT-4 
+ 
+Debate 
+A debate can be defined as a generally formal and often public discussion of a topic, during 
+which persuasive arguments from differing sides of an issue are presented. This definition of 
+what a debate is entails understanding debate as an organized discipline that is often 
+competitive. Debating is the act of engaging in debate, meaning either competing to win in 
+an intellectual contest of debate, or, in colloquial terms, having a reasoned discussion about 
+a topic. 
+four types of debate: empirical, comparative, abstract, and model. 
+1. Empirical Topics 
+Empirical topics are often called ‘Simple’ topics because they are the simplest form of 
+debate. They present a statement that can either be true or false, with each side presenting 
+evidence. Debates are always controversial; the central argument is one of opinion, not 
+known fact. While the simplest to debate, empirical topics are often the hardest to set, 
+because neither side should have a clear advantage. It is easy to find topics on which people 
+disagree about the facts, but it is quite difficult to find topics for neither side has the 
+preponderance of evidence. 
+ 
+Today, the statement that smoking causes cancer is a fact, not an opinion. The science is in. 
+In the 1920s, however, when the science was emerging and the issue was one of social 
+controversy and relevance, this would have made a great empirical topic. In real life, 
+empirical topics are most useful for determining what is true, and have close analogies to 
+establishing guilt or innocence in a court of law. 
+The other staple of empirical debates are questions of ethics and morality, which cannot be 
+determined by fact. Is universal health care a human right? Is euthanasia murder? Does God 
+exist? These topics tend to be controversial and emotionally charged; a ‘simple’ topic does 
+not necessarily indicate simple subject matter! While these types of topics are common at 
+high school levels, they are often inappropriate for junior-school debaters.  
+2. Comparative Topics  
+Comparative topics present two conceptually linked things and ask debaters to rank them: 
+one thing is better or worse, more or less important, than the other. Sometimes the 
+comparison may be hidden, with wording like ‘the best’ or ‘the most important’, where the 
+thing it is being compared to is inferred rather than specified. The key to these debates is 
+that both concepts must be discussed. You cannot prove a thing is the best only by 
+discussing that thing, because no matter how wonderful it is there remains the possibility
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 10
+METHOD: native_text
+=========================
+
+that something else is better. In order to prove a thing is the best you must compare it to the 
+other possibilities and demonstrate how they fall short.  
+Using our smoking example, a good comparative topic would be that vaping is less 
+dangerous than smoking. In order to argue this topic, the dangers of vaping must be 
+compared with the dangers of smoking. The affirmative would try to demonstrate that 
+vaping is less dangerous than smoking; the negative would try to demonstrate that vaping is 
+equally or more dangerous than smoking.  
+3. Model Topics  
+Model debates propose some kind of change, usually indicated by the word ‘should’. It is a 
+more advanced debating technique which brings debating out of the purely theoretical and 
+into parliament, the business place, and/or the home. The affirmative must not only 
+demonstrate that the change is desirable, but also present a plan for how that change might 
+be enacted. The negative may argue that the change is not desirable, or they might instead 
+agree that the change is desirable in theory but would be impractical and/or harmful in real 
+life.  
+Continuing with our smoking example, a good model topic might be that smoking should be 
+illegal. Both teams might agree that in a perfect world, nobody would smoke. The 
+affirmative team needs to demonstrate not that smoking is bad (which is accepted to be 
+fact), but that society would be better off if it were illegal, and present a plan for how we get 
+from here to there. Do we make an addictive substance illegal overnight? Do we raise the 
+age requirement to purchase cigarettes by one year each year, attempting to age smokers 
+out of the population? What penalties or punishments enforce this law, and why would they 
+be effective?  
+The negative might argue we should not make smoking illegal for some fundamental, 
+intrinsic flaw with the concept – the ‘free will’ argument is a staple in model debates! The 
+right of the government to legislate against personal autonomy and what people choose to 
+do with their own bodies is fertile ground for a debater. The brunt of their argument, 
+however, should be focused on demonstrating that the affirmative’s plan is impractical, 
+unachievable, nonviable, or will create consequences more negative than the status quo. 
+In order to enact change in real life, those championing an idea must be able to navigate this 
+style of argument, taking constructive criticism from the objections raised and refining the 
+plan, but avoiding the all-too-common gap of good intentions never practical enough to be 
+implemented. Similarly, insufficient input from the real-life equivalent of the negative team 
+often results in change that is too expensive for the benefits it brings, is unsustainable, or 
+does not achieve the actual goals. While more difficult for the debaters, and consequently 
+more appropriate for those with some debating experience, the real-life application of skills 
+for model debates more than justifies the added complexity.  
+4. Abstract Topics  
+Abstract debates are the hardest for the debater, usually taking the form of a saying or 
+aphorism, in which a direct definition of the topic’s wording has little to do with what it
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 11
+METHOD: native_text
+=========================
+
+means. Abstract debates are rarely the topics of serious debates or debating competitions, 
+but frequently the topics for comedy or performance debates.  
+That an apple a day keeps the doctor away is a good example of an abstract debate. A literal 
+translation would impart upon apples some temporary doctor-repelling qualities, or imply 
+that apples are a miracle food. Either definition would be ridiculous. Treated this way, the 
+negative team would win every time, and there would be nothing to actually debate. 
+Instead, this topic could legitimately be taken to mean that healthy eating keeps a person in 
+good health; or that specifically eating fresh fruit keeps a person in good health; or that 
+regular daily health maintenance prevents more serious health complications. The danger of 
+an abstract debate is that, as all these interpretations are equally legitimate, it diminishes 
+the likelihood that the teams will define it the same way – and therefore be debating the 
+same topic.  
+Let’s revisit all four types of debate with a different subject matter – and since COVID-19 has 
+dominated all of our lives over the last year, let’s use it as inspiration for our topics.  
+Empirical: That flattening the curve justifies the freedoms we have to give up.  
+Comparative: That obesity is the highest risk factor for COVID-19.  
+Model: That a COVID-19 vaccine should be mandatory when it is released.  
+Abstract: That an ounce of prevention is better than a pound of cure. 
+ 
+Comment 
+in a comment, make a personal conclusion and restate your opinion. 
+Difference between comment and debate:-
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 12
+METHOD: tesseract_ocr
+=========================
+
+This is what the Operatorenkatalog says: comment on... / state... give your opinion, back it up with all the relevant ints discuss consider all sides of an issue by providing relevant arguments and concrete examples //km-bw.de/site/| -new/get/documents/KULTUS.Dachmandant/KULTUS/KM-Hom e/Artikelseitento20KP- KM/Schularten/Gymnasium/Servicepaket?o20Stand%20November%20201 8.pdf) What does this mean for the structure of my essay? COMMENT ON DISCUSS You give your personal opinion (= You provide arguments for both sides thesis) and then support it with of the issue. Then, as a conclusion, you arguments, facts etc. state which of the two sides you agree with. There is no need to look at the side you don't agree with!
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 13
+METHOD: native_text
+=========================
+
+Please remember:  
+ Begin a new paragraph for each new idea.  
+ Make sure you use topic sentences (= introductory sentences to a block, e.g. However, 
+there are many people who disagree with this opinion.)  
+ Make sure you use linking words to structure your ideas.  
+ Don't just list arguments. Explain them, give examples, show consequences…. your essay 
+will be a lot more convincing that way.  
+ Remember to write in formal style (no colloquialisms, no slang, use full forms (e.g. he is, 
+they are instead of he's and they're). 
+ 
+Recognizing stances in debates 
+ 
+To recognize stances in a debate, you can look for the following: 
+ 
+Opinion targets: The target of an opinion is what the opinion is about. For example, an 
+opinion about healthcare can be for or against.  
+ 
+Arguing: Arguing can be a single word or multiple words.  
+ 
+Attitude toward opponents: Analyze how the disputants feel about their key opponents.  
+ 
+Positive and negative quote rates: Measure the ratio of positive quotes between a key 
+opponent and a minor disputant.  
+ 
+Frequency of standing together: Measure how often disputants stand together.  
+ 
+Frequency of division: Measure how often disputants are divided.  
+ 
+Modeling debates/Discussions 
+ 
+A model debate is a more advanced type of debate where the goal is to propose a change and 
+present a plan for how to implement it. Model debates are used in many settings, including schools, 
+businesses, homes, and governments.  
+Here are some things to consider in a model debate: 
+ 
+The affirmative side 
+The affirmative side must show that the change is desirable and present a plan for how to implement 
+it.  
+ 
+The negative side 
+The negative side can argue that the change is not desirable or that it would be impractical or 
+harmful in real life.  
+ 
+The model
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 14
+METHOD: native_text
+=========================
+
+The model is an explanation of how the resolution works that is stated in the first minute of the 
+debate. It creates a framework for the debate to take place within, while keeping it fair for both 
+sides.  
+ 
+Details 
+It's often unnecessary to go into too much detail about the model, such as the cost, implementation 
+phases, or introduction date.  
+Modeling comments 
+The objectives of the model review(comments) is to verify that the current stage of the design meets 
+the minimum project requirements for operability, maintainability, constructability, and functionality, 
+and that it reflects every disciplines' input to the design to date. 
+ 
+Mining Intents 
+Intent mining, also known as intention mining, is a data mining technique that determines a 
+user's intent from their interactions with a computer system. For example, in a search engine, 
+intent mining can help predict a user's query intent.  
+Here are some ways intent mining can be used: 
+ 
+Conversational agents 
+Intent mining can be used to analyze chat, message, and transcript data to determine 
+customer intents. This information can be used to train intent models that recognize user 
+input.  
+ 
+Text mining 
+Intent mining can be used to identify intents within a sentence by analyzing the parts-of-
+speech (POS) and comparing them against predefined dictionaries.  
+Here are some steps for using an intent miner: 
+1. Search for a specified date range of historical conversation chat and voice transcripts  
+2. Extract the top intents and analytics  
+3. Return a list of intent utterances associated with each intent  
+4. Refine and customize the intents and utterances  
+5. Import the intents and utterances into a bot  
+ 
+ 
+ 
+Problem of Intent Mining 
+ 
+ Intention mining is the problem of determining a user's intention from logs of his/her 
+behavior in interaction with a computer system.  
+ 
+Intent classification  
+ 
+Intent Classification uses machine learning and natural language processing to automatically 
+associate words and expression with a particular intent and, in essence, an intent classifier 
+automatically analyzes user inputs and categorize them into intents in order to better 
+understand the intentions behind end-users' queries, automate processes and gain valuable 
+insights. Teneo provides the possibility to create an intent classifier where machine learning 
+algorithms allow to build a model based on the provided training data to be used for making 
+predictions.
+
+=========================
+DOCUMENT: ESI Unit-3 & 4 Notes.pdf
+PAGE: 15
+METHOD: native_text
+=========================
+
+Intent classification is a crucial process in artificial intelligence, machine learning, and 
+chatbot technology that involves identifying and categorizing a customer’s intent based on 
+the language they use. By analyzing the words and phrases in a customer’s query, the system 
+determines what the customer is trying to accomplish. 
+ 
+For example, if a customer types, “How can I find my order status?” into a chat window, 
+the system recognizes that the customer is asking for order status information. The 
+machine then classifies this intent and directs the customer to the appropriate agent or 
+automated response that can resolve the query efficiently. Intent classification ensures 
+accurate and faster responses in customer interactions (Fine grained mining of intent).
