@@ -1,0 +1,436 @@
+{
+    "version": "2.0",
+    "description": "Deterministic weighted rubrics for academic concept questions.",
+    "scoring": {
+        "maximum_score_per_question": 100,
+        "criterion_matching": "Any accepted phrase can satisfy its criterion.",
+        "partial_semantic_equivalence": "Requires manual review when phrase matching is inconclusive.",
+        "warning": "Automated rubric scores are not verified semantic accuracy."
+    },
+    "questions": [
+        {
+            "id": "AC01",
+            "criteria": [
+                {
+                    "name": "Supervised learning uses labeled data",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "labeled data",
+                        "labelled data",
+                        "known input output pairs",
+                        "input output examples with labels"
+                    ]
+                },
+                {
+                    "name": "Unsupervised learning uses unlabeled data",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "unlabeled data",
+                        "unlabelled data",
+                        "data without labels",
+                        "no predefined labels"
+                    ]
+                },
+                {
+                    "name": "Valid supervised learning example",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "spam classification",
+                        "email classification",
+                        "classifying spam emails",
+                        "spam detection"
+                    ]
+                },
+                {
+                    "name": "Valid unsupervised learning example",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "customer clustering",
+                        "clustering customers",
+                        "customer segmentation",
+                        "grouping customers",
+                        "clustering similar customers"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC02",
+            "criteria": [
+                {
+                    "name": "Overfitting means learning training data too closely",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "learns training noise",
+                        "memorizes training data",
+                        "memorises training data",
+                        "memorizes training examples",
+                        "fits the training data too closely",
+                        "learns noise in the training data"
+                    ]
+                },
+                {
+                    "name": "Overfitting causes poor generalization",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "poor generalization",
+                        "does not generalize",
+                        "performs poorly on unseen data",
+                        "poor performance on new data",
+                        "fails to generalize to unseen data"
+                    ]
+                },
+                {
+                    "name": "Regularization is a valid prevention method",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "regularization",
+                        "l1 regularization",
+                        "l2 regularization",
+                        "dropout"
+                    ]
+                },
+                {
+                    "name": "Cross-validation or early stopping is a valid method",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "cross-validation",
+                        "cross validation",
+                        "early stopping",
+                        "validation set",
+                        "monitoring validation loss"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC03",
+            "criteria": [
+                {
+                    "name": "Classification predicts discrete categories",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "discrete categories",
+                        "discrete classes",
+                        "class labels",
+                        "categorical values",
+                        "predicts categories",
+                        "predicts classes"
+                    ]
+                },
+                {
+                    "name": "Regression predicts continuous values",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "continuous values",
+                        "continuous numerical values",
+                        "continuous numeric values",
+                        "predicts numerical values",
+                        "predicts a continuous value"
+                    ]
+                },
+                {
+                    "name": "Valid classification example",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "spam detection",
+                        "spam classification",
+                        "email spam detection",
+                        "classifying spam"
+                    ]
+                },
+                {
+                    "name": "Valid regression example",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "price prediction",
+                        "house price prediction",
+                        "predicting house prices",
+                        "predicting property prices"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC04",
+            "criteria": [
+                {
+                    "name": "Gradient descent is an optimization algorithm",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "optimization algorithm",
+                        "optimization method",
+                        "optimizes model parameters",
+                        "minimization algorithm"
+                    ]
+                },
+                {
+                    "name": "It aims to reduce the loss function",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "loss function",
+                        "minimize the loss",
+                        "reduces the loss",
+                        "minimizes error",
+                        "reduces the cost function"
+                    ]
+                },
+                {
+                    "name": "It uses the gradient",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "gradient",
+                        "loss gradient",
+                        "gradient of the loss",
+                        "negative gradient"
+                    ]
+                },
+                {
+                    "name": "It updates model parameters",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "parameter updates",
+                        "updates parameters",
+                        "update the parameters",
+                        "adjusts model weights",
+                        "updates model weights"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC05",
+            "criteria": [
+                {
+                    "name": "Neural networks contain interconnected neurons",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "interconnected neurons",
+                        "connected neurons",
+                        "interconnected nodes",
+                        "nodes called neurons",
+                        "neurons connected together"
+                    ]
+                },
+                {
+                    "name": "Input layer receives features",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "input layer receives features",
+                        "receives input features",
+                        "takes input data",
+                        "accepts input data",
+                        "input layer receives input"
+                    ]
+                },
+                {
+                    "name": "Hidden layers learn or transform representations",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "learn representations",
+                        "learns representations",
+                        "extracts features",
+                        "transforms input",
+                        "processes information",
+                        "learns patterns"
+                    ]
+                },
+                {
+                    "name": "Output layer produces predictions",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "produces predictions",
+                        "generates predictions",
+                        "provides the output",
+                        "produces output",
+                        "returns the prediction"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC06",
+            "criteria": [
+                {
+                    "name": "Feature scaling brings features to comparable scales",
+                    "points": 34,
+                    "accepted_phrases": [
+                        "comparable scales",
+                        "similar scales",
+                        "same scale",
+                        "common scale",
+                        "standardizes feature scales",
+                        "normalizes feature ranges"
+                    ]
+                },
+                {
+                    "name": "It prevents large-scale features from dominating",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "prevents feature dominance",
+                        "prevents features from dominating",
+                        "large features dominating",
+                        "features with larger values dominate",
+                        "avoids scale-based dominance"
+                    ]
+                },
+                {
+                    "name": "It improves optimization",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "improves optimization",
+                        "faster convergence",
+                        "speeds up convergence",
+                        "helps gradient descent converge",
+                        "improves model training"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC07",
+            "criteria": [
+                {
+                    "name": "Primary key uniquely identifies a row",
+                    "points": 34,
+                    "accepted_phrases": [
+                        "uniquely identifies each row",
+                        "unique identification",
+                        "unique identifier",
+                        "identifies a record uniquely",
+                        "unique value for each row"
+                    ]
+                },
+                {
+                    "name": "Foreign key references another table's key",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "references another table key",
+                        "references a primary key",
+                        "links two tables",
+                        "references a key",
+                        "establishes a relationship between tables"
+                    ]
+                },
+                {
+                    "name": "Foreign keys support referential integrity",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "referential integrity",
+                        "maintains data integrity",
+                        "ensures valid relationships",
+                        "maintains relationships between tables"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC08",
+            "criteria": [
+                {
+                    "name": "Binary search has logarithmic time complexity",
+                    "points": 50,
+                    "accepted_phrases": [
+                        "o(log n)",
+                        "o(logn)",
+                        "logarithmic time complexity",
+                        "logarithmic complexity"
+                    ]
+                },
+                {
+                    "name": "Binary search requires sorted input",
+                    "points": 50,
+                    "accepted_phrases": [
+                        "sorted input",
+                        "sorted array",
+                        "sorted list",
+                        "input must be sorted",
+                        "sequence must be sorted"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC09",
+            "criteria": [
+                {
+                    "name": "Operating system manages computer resources",
+                    "points": 34,
+                    "accepted_phrases": [
+                        "resource management",
+                        "manages resources",
+                        "manages hardware resources",
+                        "manages hardware and software resources"
+                    ]
+                },
+                {
+                    "name": "Process management",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "process management",
+                        "manages processes",
+                        "scheduling processes",
+                        "process scheduling"
+                    ]
+                },
+                {
+                    "name": "At least one other major responsibility",
+                    "points": 33,
+                    "accepted_phrases": [
+                        "memory management",
+                        "manages memory",
+                        "file management",
+                        "manages files",
+                        "device management",
+                        "manages devices"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "AC10",
+            "criteria": [
+                {
+                    "name": "Correct precision formula",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "tp/(tp+fp)",
+                        "tp / (tp + fp)",
+                        "true positives divided by true positives plus false positives",
+                        "true positives over predicted positives"
+                    ]
+                },
+                {
+                    "name": "Correct recall formula",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "tp/(tp+fn)",
+                        "tp / (tp + fn)",
+                        "true positives divided by true positives plus false negatives",
+                        "true positives over actual positives"
+                    ]
+                },
+                {
+                    "name": "Precision relates to predicted positives",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "predicted positives",
+                        "positive predictions",
+                        "predicted positive cases",
+                        "how many predicted positives are correct"
+                    ]
+                },
+                {
+                    "name": "Recall relates to actual positives",
+                    "points": 25,
+                    "accepted_phrases": [
+                        "actual positives",
+                        "real positive cases",
+                        "actual positive cases",
+                        "how many actual positives are found"
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "models": [
+        {
+            "model": "gemma2:9b",
+            "total_answers": 1,
+            "average_automated_score": 100.0,
+            "successful_answers": 1,
+            "failed_answers": 0,
+            "human_review_required": 0
+        },
+        {
+            "model": "phi3:mini",
+            "total_answers": 1,
+            "average_automated_score": 100.0,
+            "successful_answers": 1,
+            "failed_answers": 0,
+            "human_review_required": 0
+        },
+        {
+            "model": "mistral:7b",
+            "total_answers": 1,
+            "average_automated_score": 100.0,
+            "successful_answers": 1,
+            "failed_answers": 0,
+            "human_review_required": 0
+        }
+    ],
+    "categories": [
+        {
+            "model": "gemma2:9b",
+            "category": "general_knowledge",
+            "question_count": 1,
+            "average_score": 100.0
+        },
+        {
+            "model": "phi3:mini",
+            "category": "general_knowledge",
+            "question_count": 1,
+            "average_score": 100.0
+        },
+        {
+            "model": "mistral:7b",
+            "category": "general_knowledge",
+            "question_count": 1,
+            "average_score": 100.0
+        }
+    ]
+}

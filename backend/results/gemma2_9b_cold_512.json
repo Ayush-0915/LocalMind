@@ -1,0 +1,26 @@
+{
+    "timestamp": "2026-12-12T05:46:25.878333+00:00",
+    "model": "gemma2:9b",
+    "prompt": "Explain the difference between supervised and unsupervised\nmachine learning. Give one practical example of each.",
+    "settings": {
+        "temperature": 0.2,
+        "num_predict": 512,
+        "num_ctx": 4096
+    },
+    "response": "Here's a breakdown of supervised and unsupervised machine learning, along with practical examples:\n\n**Supervised Learning**\n\n* **Concept:** Imagine a teacher guiding a student. In supervised learning, the algorithm is \"taught\" by a dataset with labeled examples. Each data point has both an input (features) and a desired output (label). The algorithm learns the relationship between these inputs and outputs to predict the output for new, unseen inputs.\n\n* **Example:**  **Spam Detection**\n\n   * **Data:** Emails are labeled as \"spam\" or \"not spam\" by humans.\n   * **Algorithm:** A supervised learning algorithm (like a Naive Bayes classifier) is trained on this labeled data.\n   * **Prediction:** When a new email arrives, the algorithm uses the learned patterns to predict whether it's spam or not.\n\n**Unsupervised Learning**\n\n* **Concept:** Think of a student exploring a dataset without explicit instructions. In unsupervised learning, the algorithm is given unlabeled data and must find patterns, structures, or relationships within the data on its own.\n\n* **Example:** **Customer Segmentation**\n\n   * **Data:** A dataset of customer information (e.g., age, purchase history, browsing behavior).\n   * **Algorithm:** An unsupervised learning algorithm (like k-means clustering) groups customers into segments based on similarities in their data.\n   * **Outcome:** Businesses can use these segments to tailor marketing campaigns, product recommendations, or customer service strategies.\n\n**Key Differences**\n\n| Feature        | Supervised Learning | Unsupervised Learning |\n|----------------|----------------------|------------------------|\n| Data           | Labeled             | Unlabeled              |\n| Goal           | Predict output      | Discover patterns      |\n| Algorithm Types| Classification, Regression | Clustering, Dimensionality Reduction |\n| Example        | Spam detection      | Customer segmentation   |\n\n\n\nLet me know if you'd like more details or examples of specific algorithms!",
+    "metrics": {
+        "ttft_ms": 8452.08,
+        "total_latency_seconds": 21.85,
+        "generated_tokens": 408,
+        "prompt_tokens": 28,
+        "tokens_per_second": 30.46,
+        "ollama_total_duration_ms": 19626.23,
+        "model_load_duration_ms": 6025.35,
+        "process_ram_peak_mb": 57.12,
+        "process_ram_average_mb": 57.06,
+        "gpu_vram_peak_mb": 6338.62,
+        "gpu_vram_average_mb": 4473.19,
+        "gpu_monitoring_available": true,
+        "resource_sample_count": 218
+    }
+}

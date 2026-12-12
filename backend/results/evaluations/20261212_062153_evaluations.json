@@ -1,0 +1,2379 @@
+[
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK01",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Tokyo"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK02",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Mars"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK03",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Au"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK04",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "William Shakespeare"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK05",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Pacific Ocean"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK06",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Seven"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK07",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Carbon dioxide"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK08",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Newton"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK09",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Jupiter"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "GK10",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Evaporation"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC01",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Labeled data",
+            "Unlabeled data"
+        ],
+        "missing_points": [
+            "Spam classification",
+            "Customer clustering"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC02",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Regularization"
+        ],
+        "missing_points": [
+            "Learns training noise",
+            "Poor generalization",
+            "Cross-validation or early stopping"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC03",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Discrete categories",
+            "Spam detection"
+        ],
+        "missing_points": [
+            "Continuous values",
+            "Price prediction"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC04",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 75.0,
+        "matched_points": [
+            "Optimization",
+            "Loss function",
+            "Gradient"
+        ],
+        "missing_points": [
+            "Parameter updates"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC05",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Interconnected neurons",
+            "Input receives features",
+            "Hidden layers learn representations",
+            "Output produces predictions"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC06",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Comparable scales",
+            "Prevents feature dominance",
+            "Improves optimization"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC07",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Unique identification",
+            "References another table key",
+            "Referential integrity"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC08",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "O(log n)"
+        ],
+        "missing_points": [
+            "Sorted input"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC09",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Resource management",
+            "Process management",
+            "Memory or file or device management"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "AC10",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Precision = TP/(TP+FP)",
+            "Recall = TP/(TP+FN)",
+            "Predicted positives",
+            "Actual positives"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR01",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "No"
+        ],
+        "missing_points": [
+            "Some flowers only",
+            "Conclusion does not follow"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR02",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "64"
+        ],
+        "missing_points": [
+            "Multiply by 2"
+        ],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR03",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "C"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR04",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "9"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR05",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Squares are rectangles"
+        ],
+        "missing_points": [
+            "It is a rectangle"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR06",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "38"
+        ],
+        "missing_points": [
+            "Increasing odd-number differences"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR07",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Thursday"
+        ],
+        "missing_points": [],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR08",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "7.5 degrees"
+        ],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR09",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Pick Mixed box",
+            "It contains one fruit type only",
+            "Use incorrect-label constraint to identify remaining boxes"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "LR10",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Walking person"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA01",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "36"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA02",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA03",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA04",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "30"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA05",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "720"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA06",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "60"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA07",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "7"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA08",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "0.5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA09",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "100"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "MA10",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "50"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR01",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 0,
+        "matched_points": [],
+        "missing_points": [
+            "512"
+        ],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR02",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "3"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR03",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "9"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR04",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "6"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR05",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "float"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR06",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "AIML"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR07",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR08",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "15"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR09",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "False"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "gemma2:9b",
+        "question_id": "PR10",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "LocalMind"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK01",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Tokyo"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK02",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Mars"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK03",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Au"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK04",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "William Shakespeare"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK05",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Pacific Ocean"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK06",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Seven"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK07",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Carbon dioxide"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK08",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Newton"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK09",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Jupiter"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "GK10",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Evaporation"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC01",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Labeled data",
+            "Unlabeled data"
+        ],
+        "missing_points": [
+            "Spam classification",
+            "Customer clustering"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC02",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Regularization"
+        ],
+        "missing_points": [
+            "Learns training noise",
+            "Poor generalization",
+            "Cross-validation or early stopping"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC03",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Discrete categories"
+        ],
+        "missing_points": [
+            "Continuous values",
+            "Spam detection",
+            "Price prediction"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC04",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Optimization",
+            "Gradient"
+        ],
+        "missing_points": [
+            "Loss function",
+            "Parameter updates"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC05",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Interconnected neurons"
+        ],
+        "missing_points": [
+            "Input receives features",
+            "Hidden layers learn representations",
+            "Output produces predictions"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC06",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Comparable scales",
+            "Prevents feature dominance",
+            "Improves optimization"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC07",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Unique identification",
+            "References another table key",
+            "Referential integrity"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC08",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "O(log n)"
+        ],
+        "missing_points": [
+            "Sorted input"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC09",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "Resource management"
+        ],
+        "missing_points": [
+            "Process management",
+            "Memory or file or device management"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "AC10",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Precision = TP/(TP+FP)",
+            "Recall = TP/(TP+FN)",
+            "Predicted positives",
+            "Actual positives"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR01",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "No"
+        ],
+        "missing_points": [
+            "Some flowers only",
+            "Conclusion does not follow"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR02",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "64"
+        ],
+        "missing_points": [
+            "Multiply by 2"
+        ],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR03",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "C"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR04",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "9"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR05",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Squares are rectangles"
+        ],
+        "missing_points": [
+            "It is a rectangle"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR06",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "38"
+        ],
+        "missing_points": [
+            "Increasing odd-number differences"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR07",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Thursday"
+        ],
+        "missing_points": [],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR08",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "7.5 degrees"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR09",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Pick Mixed box",
+            "It contains one fruit type only",
+            "Use incorrect-label constraint to identify remaining boxes"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "LR10",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Walking person"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA01",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "36"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA02",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA03",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA04",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "30"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA05",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "720"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA06",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "60"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA07",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "7"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA08",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "0.5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA09",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "100"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "MA10",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "50"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR01",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "512"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR02",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "3"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR03",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 0,
+        "matched_points": [],
+        "missing_points": [
+            "9"
+        ],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR04",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "6"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR05",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "float"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR06",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 0,
+        "matched_points": [],
+        "missing_points": [
+            "AIML"
+        ],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR07",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR08",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "15"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR09",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "False"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "phi3:mini",
+        "question_id": "PR10",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "LocalMind"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK01",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Tokyo"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK02",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Mars"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK03",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Au"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK04",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "William Shakespeare"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK05",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Pacific Ocean"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK06",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Seven"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK07",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Carbon dioxide"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK08",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Newton"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK09",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Jupiter"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "GK10",
+        "category": "general_knowledge",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Evaporation"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC01",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Labeled data",
+            "Unlabeled data"
+        ],
+        "missing_points": [
+            "Spam classification",
+            "Customer clustering"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC02",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Regularization"
+        ],
+        "missing_points": [
+            "Learns training noise",
+            "Poor generalization",
+            "Cross-validation or early stopping"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC03",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Discrete categories",
+            "Continuous values",
+            "Spam detection",
+            "Price prediction"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC04",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 75.0,
+        "matched_points": [
+            "Optimization",
+            "Loss function",
+            "Gradient"
+        ],
+        "missing_points": [
+            "Parameter updates"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC05",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 25.0,
+        "matched_points": [
+            "Interconnected neurons"
+        ],
+        "missing_points": [
+            "Input receives features",
+            "Hidden layers learn representations",
+            "Output produces predictions"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC06",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Comparable scales",
+            "Prevents feature dominance",
+            "Improves optimization"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC07",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "Referential integrity"
+        ],
+        "missing_points": [
+            "Unique identification",
+            "References another table key"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC08",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "O(log n)"
+        ],
+        "missing_points": [
+            "Sorted input"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC09",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "Process management"
+        ],
+        "missing_points": [
+            "Resource management",
+            "Memory or file or device management"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "AC10",
+        "category": "academic_concepts",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Precision = TP/(TP+FP)",
+            "Recall = TP/(TP+FN)"
+        ],
+        "missing_points": [
+            "Predicted positives",
+            "Actual positives"
+        ],
+        "evaluation_type": "rubric",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR01",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 33.33,
+        "matched_points": [
+            "No"
+        ],
+        "missing_points": [
+            "Some flowers only",
+            "Conclusion does not follow"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR02",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "64"
+        ],
+        "missing_points": [
+            "Multiply by 2"
+        ],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR03",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "C"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR04",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "9"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR05",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 50.0,
+        "matched_points": [
+            "Squares are rectangles"
+        ],
+        "missing_points": [
+            "It is a rectangle"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR06",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "38",
+            "Increasing odd-number differences"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR07",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Thursday"
+        ],
+        "missing_points": [],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR08",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "7.5 degrees"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR09",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 0.0,
+        "matched_points": [],
+        "missing_points": [
+            "Pick Mixed box",
+            "It contains one fruit type only",
+            "Use incorrect-label constraint to identify remaining boxes"
+        ],
+        "evaluation_type": "reasoning",
+        "manual_review_required": true,
+        "evaluation_status": "requires_human_review"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "LR10",
+        "category": "logical_reasoning",
+        "repetition": 1,
+        "success": true,
+        "score": 100.0,
+        "matched_points": [
+            "Walking person"
+        ],
+        "missing_points": [],
+        "evaluation_type": "exact",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA01",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "36"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA02",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA03",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA04",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "30"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA05",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "720"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA06",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "60"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA07",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "7"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA08",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "0.5"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA09",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "100"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "MA10",
+        "category": "mathematics",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "50"
+        ],
+        "missing_points": [],
+        "evaluation_type": "numeric",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR01",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "512"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR02",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "3"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR03",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 0,
+        "matched_points": [],
+        "missing_points": [
+            "9"
+        ],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR04",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 0,
+        "matched_points": [],
+        "missing_points": [
+            "6"
+        ],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR05",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "float"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR06",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "AIML"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR07",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "12"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR08",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "15"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR09",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "False"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    },
+    {
+        "model": "mistral:7b",
+        "question_id": "PR10",
+        "category": "programming",
+        "repetition": 1,
+        "success": true,
+        "score": 100,
+        "matched_points": [
+            "LocalMind"
+        ],
+        "missing_points": [],
+        "evaluation_type": "code_output",
+        "manual_review_required": false,
+        "evaluation_status": "automated_provisional"
+    }
+]

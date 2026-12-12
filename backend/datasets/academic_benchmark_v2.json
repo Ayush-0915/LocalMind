@@ -1,0 +1,516 @@
+{
+    "dataset_name": "LocalMind Academic Benchmark",
+    "version": "1.0",
+    "total_questions": 50,
+    "categories": [
+        "general_knowledge",
+        "academic_concepts",
+        "logical_reasoning",
+        "mathematics",
+        "programming"
+    ],
+    "questions": [
+        {
+            "id": "GK01",
+            "category": "general_knowledge",
+            "question": "What is the capital of Japan?",
+            "reference_answer": "Tokyo.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Tokyo"
+            ]
+        },
+        {
+            "id": "GK02",
+            "category": "general_knowledge",
+            "question": "Which planet is known as the Red Planet?",
+            "reference_answer": "Mars is known as the Red Planet.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Mars"
+            ]
+        },
+        {
+            "id": "GK03",
+            "category": "general_knowledge",
+            "question": "What is the chemical symbol for gold?",
+            "reference_answer": "Au.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Au"
+            ]
+        },
+        {
+            "id": "GK04",
+            "category": "general_knowledge",
+            "question": "Who wrote the play Romeo and Juliet?",
+            "reference_answer": "William Shakespeare.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "William Shakespeare"
+            ]
+        },
+        {
+            "id": "GK05",
+            "category": "general_knowledge",
+            "question": "What is the largest ocean on Earth?",
+            "reference_answer": "The Pacific Ocean.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Pacific Ocean"
+            ]
+        },
+        {
+            "id": "GK06",
+            "category": "general_knowledge",
+            "question": "How many continents are commonly recognized on Earth?",
+            "reference_answer": "Seven continents.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Seven"
+            ]
+        },
+        {
+            "id": "GK07",
+            "category": "general_knowledge",
+            "question": "Which gas do plants primarily absorb from the atmosphere during photosynthesis?",
+            "reference_answer": "Carbon dioxide (CO2).",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Carbon dioxide"
+            ]
+        },
+        {
+            "id": "GK08",
+            "category": "general_knowledge",
+            "question": "What is the SI unit of force?",
+            "reference_answer": "Newton (N).",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Newton"
+            ]
+        },
+        {
+            "id": "GK09",
+            "category": "general_knowledge",
+            "question": "Which is the largest planet in our solar system?",
+            "reference_answer": "Jupiter.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Jupiter"
+            ]
+        },
+        {
+            "id": "GK10",
+            "category": "general_knowledge",
+            "question": "What is the process by which liquid water changes into water vapor called?",
+            "reference_answer": "Evaporation.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Evaporation"
+            ]
+        },
+        {
+            "id": "AC01",
+            "category": "academic_concepts",
+            "question": "Explain the difference between supervised and unsupervised machine learning with one example of each.",
+            "reference_answer": "Supervised learning uses labeled data to learn input-output relationships, such as email spam classification. Unsupervised learning uses unlabeled data to discover patterns, such as customer clustering.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Labeled data",
+                "Unlabeled data",
+                "Spam classification",
+                "Customer clustering"
+            ]
+        },
+        {
+            "id": "AC02",
+            "category": "academic_concepts",
+            "question": "What is overfitting in machine learning and how can it be reduced?",
+            "reference_answer": "Overfitting occurs when a model learns training data too closely, including noise, and performs poorly on unseen data. It can be reduced using regularization, cross-validation, more training data, feature selection, or early stopping.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Learns training noise",
+                "Poor generalization",
+                "Regularization",
+                "Cross-validation or early stopping"
+            ]
+        },
+        {
+            "id": "AC03",
+            "category": "academic_concepts",
+            "question": "Explain the difference between classification and regression.",
+            "reference_answer": "Classification predicts discrete categories or classes, while regression predicts continuous numerical values. Examples include spam detection for classification and house-price prediction for regression.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Discrete categories",
+                "Continuous values",
+                "Spam detection",
+                "Price prediction"
+            ]
+        },
+        {
+            "id": "AC04",
+            "category": "academic_concepts",
+            "question": "What is gradient descent and why is it used in machine learning?",
+            "reference_answer": "Gradient descent is an optimization algorithm that iteratively updates model parameters in the direction opposite to the loss gradient to reduce the loss function.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Optimization",
+                "Loss function",
+                "Gradient",
+                "Parameter updates"
+            ]
+        },
+        {
+            "id": "AC05",
+            "category": "academic_concepts",
+            "question": "What is a neural network? Explain the role of its input, hidden, and output layers.",
+            "reference_answer": "A neural network is a computational model made of interconnected neurons. The input layer receives features, hidden layers transform and learn representations, and the output layer produces predictions.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Interconnected neurons",
+                "Input receives features",
+                "Hidden layers learn representations",
+                "Output produces predictions"
+            ]
+        },
+        {
+            "id": "AC06",
+            "category": "academic_concepts",
+            "question": "What is the purpose of normalization or feature scaling in machine learning?",
+            "reference_answer": "Feature scaling brings numerical features to comparable scales. It can improve optimization and prevent large-scale features from dominating distance-based or gradient-based algorithms.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Comparable scales",
+                "Prevents feature dominance",
+                "Improves optimization"
+            ]
+        },
+        {
+            "id": "AC07",
+            "category": "academic_concepts",
+            "question": "Explain the difference between a primary key and a foreign key in a relational database.",
+            "reference_answer": "A primary key uniquely identifies each row in a table. A foreign key references a key in another or the same table to establish a relationship and enforce referential integrity.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Unique identification",
+                "References another table key",
+                "Referential integrity"
+            ]
+        },
+        {
+            "id": "AC08",
+            "category": "academic_concepts",
+            "question": "What is the time complexity of binary search and what condition must its input satisfy?",
+            "reference_answer": "Binary search has O(log n) time complexity and requires the input sequence to be sorted.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "O(log n)",
+                "Sorted input"
+            ]
+        },
+        {
+            "id": "AC09",
+            "category": "academic_concepts",
+            "question": "What is an operating system and what are two of its major responsibilities?",
+            "reference_answer": "An operating system manages computer hardware and software resources. Major responsibilities include process management, memory management, file management, and device management.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Resource management",
+                "Process management",
+                "Memory or file or device management"
+            ]
+        },
+        {
+            "id": "AC10",
+            "category": "academic_concepts",
+            "question": "What is the difference between precision and recall in classification?",
+            "reference_answer": "Precision is TP divided by TP plus FP and measures how many predicted positives are correct. Recall is TP divided by TP plus FN and measures how many actual positives are found.",
+            "evaluation_type": "rubric",
+            "key_points": [
+                "Precision = TP/(TP+FP)",
+                "Recall = TP/(TP+FN)",
+                "Predicted positives",
+                "Actual positives"
+            ]
+        },
+        {
+            "id": "LR01",
+            "category": "logical_reasoning",
+            "question": "All roses are flowers. Some flowers fade quickly. Can we conclude that all roses fade quickly?",
+            "reference_answer": "No. The information only states that some flowers fade quickly; it does not establish that all roses do.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "No",
+                "Some flowers only",
+                "Conclusion does not follow"
+            ]
+        },
+        {
+            "id": "LR02",
+            "category": "logical_reasoning",
+            "question": "Find the next number in the sequence: 2, 4, 8, 16, 32, ?",
+            "reference_answer": "64. Each number is multiplied by 2.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "64",
+                "Multiply by 2"
+            ]
+        },
+        {
+            "id": "LR03",
+            "category": "logical_reasoning",
+            "question": "A is taller than B, and B is taller than C. Who is the shortest?",
+            "reference_answer": "C is the shortest.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "C"
+            ]
+        },
+        {
+            "id": "LR04",
+            "category": "logical_reasoning",
+            "question": "A farmer has 17 sheep. All but 9 run away. How many sheep remain?",
+            "reference_answer": "9 sheep remain.",
+            "evaluation_type": "numeric",
+            "key_points": [],
+            "expected_value": 9,
+            "tolerance": 0
+        },
+        {
+            "id": "LR05",
+            "category": "logical_reasoning",
+            "question": "If all squares are rectangles and a shape is a square, what can we conclude about the shape?",
+            "reference_answer": "The shape is also a rectangle.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "It is a rectangle",
+                "Squares are rectangles"
+            ]
+        },
+        {
+            "id": "LR06",
+            "category": "logical_reasoning",
+            "question": "Find the missing number: 3, 6, 11, 18, 27, ?",
+            "reference_answer": "38. The differences are 3, 5, 7, 9, and then 11.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "38",
+                "Increasing odd-number differences"
+            ]
+        },
+        {
+            "id": "LR07",
+            "category": "logical_reasoning",
+            "question": "If yesterday was Monday, what day will it be the day after tomorrow?",
+            "reference_answer": "Thursday. Today is Tuesday, tomorrow is Wednesday, and the day after tomorrow is Thursday.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "Thursday"
+            ]
+        },
+        {
+            "id": "LR08",
+            "category": "logical_reasoning",
+            "question": "A clock shows 3:15. What is the smaller angle between the hour and minute hands?",
+            "reference_answer": "7.5 degrees. The minute hand is at 90 degrees and the hour hand is at 97.5 degrees.",
+            "evaluation_type": "numeric",
+            "key_points": [],
+            "expected_value": 7.5,
+            "tolerance": 0.01
+        },
+        {
+            "id": "LR09",
+            "category": "logical_reasoning",
+            "question": "There are three boxes labeled Apples, Oranges, and Mixed. Every label is incorrect. You may pick one fruit from one box. Which box should you pick from to identify all boxes?",
+            "reference_answer": "Pick from the box labeled Mixed. Since its label is incorrect, it contains only apples or only oranges. The fruit drawn identifies its contents, and the remaining two boxes can then be identified using the fact that all labels are wrong.",
+            "evaluation_type": "reasoning",
+            "key_points": [
+                "Pick Mixed box",
+                "It contains one fruit type only",
+                "Use incorrect-label constraint to identify remaining boxes"
+            ]
+        },
+        {
+            "id": "LR10",
+            "category": "logical_reasoning",
+            "question": "A train travels faster than a bicycle. A bicycle travels faster than a walking person. Which is the slowest?",
+            "reference_answer": "The walking person is the slowest.",
+            "evaluation_type": "exact",
+            "key_points": [
+                "Walking person"
+            ]
+        },
+        {
+            "id": "MA01",
+            "category": "mathematics",
+            "question": "Calculate 15 percent of 240.",
+            "reference_answer": "36.",
+            "evaluation_type": "numeric",
+            "expected_value": 36,
+            "tolerance": 0
+        },
+        {
+            "id": "MA02",
+            "category": "mathematics",
+            "question": "Solve for x: 3x + 7 = 22.",
+            "reference_answer": "x = 5.",
+            "evaluation_type": "numeric",
+            "expected_value": 5,
+            "tolerance": 0
+        },
+        {
+            "id": "MA03",
+            "category": "mathematics",
+            "question": "What is the square root of 144?",
+            "reference_answer": "12.",
+            "evaluation_type": "numeric",
+            "expected_value": 12,
+            "tolerance": 0
+        },
+        {
+            "id": "MA04",
+            "category": "mathematics",
+            "question": "Calculate the average of 10, 20, 30, 40, and 50.",
+            "reference_answer": "30.",
+            "evaluation_type": "numeric",
+            "expected_value": 30,
+            "tolerance": 0
+        },
+        {
+            "id": "MA05",
+            "category": "mathematics",
+            "question": "A product costs 800 rupees and has a 10 percent discount. What is its final price?",
+            "reference_answer": "720 rupees.",
+            "evaluation_type": "numeric",
+            "expected_value": 720,
+            "tolerance": 0
+        },
+        {
+            "id": "MA06",
+            "category": "mathematics",
+            "question": "Calculate the area of a rectangle with length 12 cm and width 5 cm.",
+            "reference_answer": "60 square centimeters.",
+            "evaluation_type": "numeric",
+            "expected_value": 60,
+            "tolerance": 0
+        },
+        {
+            "id": "MA07",
+            "category": "mathematics",
+            "question": "Solve: 2x - 4 = 10.",
+            "reference_answer": "x = 7.",
+            "evaluation_type": "numeric",
+            "expected_value": 7,
+            "tolerance": 0
+        },
+        {
+            "id": "MA08",
+            "category": "mathematics",
+            "question": "What is the probability of getting a head when tossing a fair coin once?",
+            "reference_answer": "1/2 or 0.5.",
+            "evaluation_type": "numeric",
+            "expected_value": 0.5,
+            "tolerance": 0
+        },
+        {
+            "id": "MA09",
+            "category": "mathematics",
+            "question": "Calculate the simple interest on 1000 rupees at 5 percent per year for 2 years.",
+            "reference_answer": "100 rupees.",
+            "evaluation_type": "numeric",
+            "expected_value": 100,
+            "tolerance": 0
+        },
+        {
+            "id": "MA10",
+            "category": "mathematics",
+            "question": "If a car travels 150 kilometers in 3 hours at a constant speed, what is its average speed?",
+            "reference_answer": "50 kilometers per hour.",
+            "evaluation_type": "numeric",
+            "expected_value": 50,
+            "tolerance": 0
+        },
+        {
+            "id": "PR01",
+            "category": "programming",
+            "question": "What is the output of Python code: print(2 ** 3 ** 2)?",
+            "reference_answer": "512. Exponentiation is evaluated from right to left: 2 ** (3 ** 2) = 512.",
+            "evaluation_type": "code_output",
+            "expected_output": "512"
+        },
+        {
+            "id": "PR02",
+            "category": "programming",
+            "question": "What is the output of Python code: numbers = [1, 2, 3]; print(numbers[-1])?",
+            "reference_answer": "3. Negative index -1 selects the last list element.",
+            "evaluation_type": "code_output",
+            "expected_output": "3"
+        },
+        {
+            "id": "PR03",
+            "category": "programming",
+            "question": "What is the output of Python code: print(len('LocalMind'))?",
+            "reference_answer": "9.",
+            "evaluation_type": "code_output",
+            "expected_output": "9"
+        },
+        {
+            "id": "PR04",
+            "category": "programming",
+            "question": "What is the output of Python code: total = 0; for i in range(1, 4): total += i; print(total)?",
+            "reference_answer": "6. The loop adds 1, 2, and 3.",
+            "evaluation_type": "code_output",
+            "expected_output": "6"
+        },
+        {
+            "id": "PR05",
+            "category": "programming",
+            "question": "What is the output of Python code: print(type(3.14).__name__)?",
+            "reference_answer": "float.",
+            "evaluation_type": "code_output",
+            "expected_output": "float"
+        },
+        {
+            "id": "PR06",
+            "category": "programming",
+            "question": "What is the output of Python code: print('AI' + 'ML')?",
+            "reference_answer": "AIML. The plus operator concatenates the strings.",
+            "evaluation_type": "code_output",
+            "expected_output": "AIML"
+        },
+        {
+            "id": "PR07",
+            "category": "programming",
+            "question": "What is the output of Python code: values = [2, 4, 6]; print(sum(values))?",
+            "reference_answer": "12.",
+            "evaluation_type": "code_output",
+            "expected_output": "12"
+        },
+        {
+            "id": "PR08",
+            "category": "programming",
+            "question": "What is the output of Python code: x = 10; x += 5; print(x)?",
+            "reference_answer": "15.",
+            "evaluation_type": "code_output",
+            "expected_output": "15"
+        },
+        {
+            "id": "PR09",
+            "category": "programming",
+            "question": "What is the output of Python code: print(bool([]))?",
+            "reference_answer": "False. An empty list is falsy in Python.",
+            "evaluation_type": "code_output",
+            "expected_output": "False"
+        },
+        {
+            "id": "PR10",
+            "category": "programming",
+            "question": "What is the output of Python code: data = {'name': 'LocalMind'}; print(data['name'])?",
+            "reference_answer": "LocalMind.",
+            "evaluation_type": "code_output",
+            "expected_output": "LocalMind"
+        }
+    ]
+}

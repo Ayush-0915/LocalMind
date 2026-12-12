@@ -1,0 +1,26 @@
+{
+    "timestamp": "2026-12-12T05:52:38.085119+00:00",
+    "model": "phi3:mini",
+    "prompt": "Explain the difference between supervised and unsupervised\nmachine learning. Give one practical example of each.",
+    "settings": {
+        "temperature": 0.2,
+        "num_predict": 512,
+        "num_ctx": 4096
+    },
+    "response": "\nSupervised and unsupervised machine learning are two fundamental approaches to teaching computers to learn from data.\n\n\nSupervised learning involves training a model on a labeled dataset, which means that each training example is paired with the correct output. The model learns to predict the output from the input data. Once trained, the model can be used to predict the output for new data. A practical example of supervised learning is a spam detection system. Here, an algorithm is trained on a dataset of emails that have been labeled as \"spam\" or \"not spam.\" The model learns to classify new emails based on the features of the text, such as the frequency of certain words or phrases that are commonly found in spam emails.\n\n\nUnsupervised learning, on theth other hand, involves training a model on data that does not have labeled outcomes. The model tries to learn the underlying patterns and structure from the data without any guidance on what to predict. A practical example of unsupervised learning is customer segmentation in marketing. Here, an algorithm analyzes customer data (like purchase history, demographics, and behavior) to identify distinct groups of customers with similar characteristics without any predefined labels. This can help a business tailor its marketing strategies to different customer segments.\n\n\nBoth approaches have their own set of algorithms and applications, and the choice between them depends on the nature of the problem and the data available.",
+    "metrics": {
+        "ttft_ms": 22176.44,
+        "total_latency_seconds": 25.314,
+        "generated_tokens": 308,
+        "prompt_tokens": 33,
+        "tokens_per_second": 98.26,
+        "ollama_total_duration_ms": 23112.09,
+        "model_load_duration_ms": 12735.73,
+        "process_ram_peak_mb": 56.95,
+        "process_ram_average_mb": 56.88,
+        "gpu_vram_peak_mb": 3966.62,
+        "gpu_vram_average_mb": 3167.85,
+        "gpu_monitoring_available": true,
+        "resource_sample_count": 253
+    }
+}

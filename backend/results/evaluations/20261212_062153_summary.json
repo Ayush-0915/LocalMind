@@ -1,0 +1,120 @@
+{
+    "models": [
+        {
+            "model": "gemma2:9b",
+            "total_answers": 50,
+            "average_automated_score": 74.67,
+            "successful_answers": 50,
+            "failed_answers": 0,
+            "human_review_required": 15
+        },
+        {
+            "model": "phi3:mini",
+            "total_answers": 50,
+            "average_automated_score": 74.83,
+            "successful_answers": 50,
+            "failed_answers": 0,
+            "human_review_required": 15
+        },
+        {
+            "model": "mistral:7b",
+            "total_answers": 50,
+            "average_automated_score": 75.5,
+            "successful_answers": 50,
+            "failed_answers": 0,
+            "human_review_required": 15
+        }
+    ],
+    "categories": [
+        {
+            "model": "gemma2:9b",
+            "category": "general_knowledge",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "gemma2:9b",
+            "category": "academic_concepts",
+            "question_count": 10,
+            "average_score": 25.0
+        },
+        {
+            "model": "gemma2:9b",
+            "category": "logical_reasoning",
+            "question_count": 10,
+            "average_score": 58.33
+        },
+        {
+            "model": "gemma2:9b",
+            "category": "mathematics",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "gemma2:9b",
+            "category": "programming",
+            "question_count": 10,
+            "average_score": 90.0
+        },
+        {
+            "model": "phi3:mini",
+            "category": "general_knowledge",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "phi3:mini",
+            "category": "academic_concepts",
+            "question_count": 10,
+            "average_score": 25.83
+        },
+        {
+            "model": "phi3:mini",
+            "category": "logical_reasoning",
+            "question_count": 10,
+            "average_score": 68.33
+        },
+        {
+            "model": "phi3:mini",
+            "category": "mathematics",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "phi3:mini",
+            "category": "programming",
+            "question_count": 10,
+            "average_score": 80.0
+        },
+        {
+            "model": "mistral:7b",
+            "category": "general_knowledge",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "mistral:7b",
+            "category": "academic_concepts",
+            "question_count": 10,
+            "average_score": 34.17
+        },
+        {
+            "model": "mistral:7b",
+            "category": "logical_reasoning",
+            "question_count": 10,
+            "average_score": 63.33
+        },
+        {
+            "model": "mistral:7b",
+            "category": "mathematics",
+            "question_count": 10,
+            "average_score": 100.0
+        },
+        {
+            "model": "mistral:7b",
+            "category": "programming",
+            "question_count": 10,
+            "average_score": 80.0
+        }
+    ]
+}

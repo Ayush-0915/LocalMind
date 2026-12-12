@@ -1,0 +1,305 @@
+{
+    "generated_at": "2026-12-12T07:20:51.268496+00:00",
+    "methodology": "Deterministic phrase matching and conservative answer extraction. Scores are automated evaluation signals, not verified model accuracy.",
+    "overall": {
+        "total_responses": 150,
+        "successful_evaluations": 150,
+        "manual_review_required": 78,
+        "failed_or_unscored": 0
+    },
+    "models": {
+        "gemma2:9b": {
+            "code_output": {
+                "evaluation_type": "code_output",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 90.0,
+                "objective_match_count": 9,
+                "objective_comparison_count": 10,
+                "manual_review_count": 1
+            },
+            "exact": {
+                "evaluation_type": "exact",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 100.0,
+                "objective_match_count": 12,
+                "objective_comparison_count": 12,
+                "manual_review_count": 0
+            },
+            "numeric": {
+                "evaluation_type": "numeric",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 91.67,
+                "objective_match_count": 11,
+                "objective_comparison_count": 12,
+                "manual_review_count": 5
+            },
+            "reasoning": {
+                "evaluation_type": "reasoning",
+                "response_count": 6,
+                "scored_response_count": 6,
+                "average_automated_score": 61.67,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 6
+            },
+            "rubric": {
+                "evaluation_type": "rubric",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 51.7,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 10
+            }
+        },
+        "mistral:7b": {
+            "code_output": {
+                "evaluation_type": "code_output",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 70.0,
+                "objective_match_count": 7,
+                "objective_comparison_count": 10,
+                "manual_review_count": 3
+            },
+            "exact": {
+                "evaluation_type": "exact",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 100.0,
+                "objective_match_count": 12,
+                "objective_comparison_count": 12,
+                "manual_review_count": 0
+            },
+            "numeric": {
+                "evaluation_type": "numeric",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 91.67,
+                "objective_match_count": 11,
+                "objective_comparison_count": 12,
+                "manual_review_count": 10
+            },
+            "reasoning": {
+                "evaluation_type": "reasoning",
+                "response_count": 6,
+                "scored_response_count": 6,
+                "average_automated_score": 59.17,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 6
+            },
+            "rubric": {
+                "evaluation_type": "rubric",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 53.3,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 10
+            }
+        },
+        "phi3:mini": {
+            "code_output": {
+                "evaluation_type": "code_output",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 80.0,
+                "objective_match_count": 8,
+                "objective_comparison_count": 10,
+                "manual_review_count": 2
+            },
+            "exact": {
+                "evaluation_type": "exact",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 100.0,
+                "objective_match_count": 12,
+                "objective_comparison_count": 12,
+                "manual_review_count": 0
+            },
+            "numeric": {
+                "evaluation_type": "numeric",
+                "response_count": 12,
+                "scored_response_count": 12,
+                "average_automated_score": 91.67,
+                "objective_match_count": 11,
+                "objective_comparison_count": 12,
+                "manual_review_count": 9
+            },
+            "reasoning": {
+                "evaluation_type": "reasoning",
+                "response_count": 6,
+                "scored_response_count": 6,
+                "average_automated_score": 61.67,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 6
+            },
+            "rubric": {
+                "evaluation_type": "rubric",
+                "response_count": 10,
+                "scored_response_count": 10,
+                "average_automated_score": 41.8,
+                "objective_match_count": 0,
+                "objective_comparison_count": 0,
+                "manual_review_count": 10
+            }
+        }
+    },
+    "csv_rows": [
+        {
+            "model": "gemma2:9b",
+            "evaluation_type": "code_output",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 90.0,
+            "objective_match_count": 9,
+            "objective_comparison_count": 10,
+            "manual_review_count": 1
+        },
+        {
+            "model": "gemma2:9b",
+            "evaluation_type": "exact",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 100.0,
+            "objective_match_count": 12,
+            "objective_comparison_count": 12,
+            "manual_review_count": 0
+        },
+        {
+            "model": "gemma2:9b",
+            "evaluation_type": "numeric",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 91.67,
+            "objective_match_count": 11,
+            "objective_comparison_count": 12,
+            "manual_review_count": 5
+        },
+        {
+            "model": "gemma2:9b",
+            "evaluation_type": "reasoning",
+            "response_count": 6,
+            "scored_response_count": 6,
+            "average_automated_score": 61.67,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 6
+        },
+        {
+            "model": "gemma2:9b",
+            "evaluation_type": "rubric",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 51.7,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 10
+        },
+        {
+            "model": "mistral:7b",
+            "evaluation_type": "code_output",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 70.0,
+            "objective_match_count": 7,
+            "objective_comparison_count": 10,
+            "manual_review_count": 3
+        },
+        {
+            "model": "mistral:7b",
+            "evaluation_type": "exact",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 100.0,
+            "objective_match_count": 12,
+            "objective_comparison_count": 12,
+            "manual_review_count": 0
+        },
+        {
+            "model": "mistral:7b",
+            "evaluation_type": "numeric",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 91.67,
+            "objective_match_count": 11,
+            "objective_comparison_count": 12,
+            "manual_review_count": 10
+        },
+        {
+            "model": "mistral:7b",
+            "evaluation_type": "reasoning",
+            "response_count": 6,
+            "scored_response_count": 6,
+            "average_automated_score": 59.17,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 6
+        },
+        {
+            "model": "mistral:7b",
+            "evaluation_type": "rubric",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 53.3,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 10
+        },
+        {
+            "model": "phi3:mini",
+            "evaluation_type": "code_output",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 80.0,
+            "objective_match_count": 8,
+            "objective_comparison_count": 10,
+            "manual_review_count": 2
+        },
+        {
+            "model": "phi3:mini",
+            "evaluation_type": "exact",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 100.0,
+            "objective_match_count": 12,
+            "objective_comparison_count": 12,
+            "manual_review_count": 0
+        },
+        {
+            "model": "phi3:mini",
+            "evaluation_type": "numeric",
+            "response_count": 12,
+            "scored_response_count": 12,
+            "average_automated_score": 91.67,
+            "objective_match_count": 11,
+            "objective_comparison_count": 12,
+            "manual_review_count": 9
+        },
+        {
+            "model": "phi3:mini",
+            "evaluation_type": "reasoning",
+            "response_count": 6,
+            "scored_response_count": 6,
+            "average_automated_score": 61.67,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 6
+        },
+        {
+            "model": "phi3:mini",
+            "evaluation_type": "rubric",
+            "response_count": 10,
+            "scored_response_count": 10,
+            "average_automated_score": 41.8,
+            "objective_match_count": 0,
+            "objective_comparison_count": 0,
+            "manual_review_count": 10
+        }
+    ]
+}

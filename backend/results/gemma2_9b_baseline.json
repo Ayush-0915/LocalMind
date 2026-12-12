@@ -1,0 +1,26 @@
+{
+    "timestamp": "2026-12-12T05:43:45.978353+00:00",
+    "model": "gemma2:9b",
+    "prompt": "Explain the difference between supervised and unsupervised\nmachine learning. Give one practical example of each.",
+    "settings": {
+        "temperature": 0.2,
+        "num_predict": 256,
+        "num_ctx": 4096
+    },
+    "response": "Here's a breakdown of the difference between supervised and unsupervised machine learning, along with practical examples:\n\n**Supervised Learning**\n\n* **Concept:**  Imagine a teacher guiding a student. In supervised learning, the algorithm is trained on a labeled dataset. This means each data point has a known input and a corresponding desired output (the \"label\"). The algorithm learns to map inputs to outputs, essentially trying to predict the correct label for new, unseen data.\n\n* **Example:**  **Spam Filtering**\n\n    * **Data:** Emails are labeled as \"spam\" or \"not spam.\"\n    * **Algorithm:**  A supervised learning algorithm (like a Naive Bayes classifier) is trained on this labeled dataset.\n    * **Prediction:** When a new email arrives, the algorithm analyzes its content and predicts whether it's spam or not based on the patterns it learned.\n\n**Unsupervised Learning**\n\n* **Concept:** Think of unsupervised learning as exploring a dataset without a teacher. The algorithm is given unlabeled data and must find patterns, structures, or relationships within the data on its own.\n\n* **Example:** **Customer Segmentation**\n\n    * **Data:** A dataset of customer information (e.g., purchase history, demographics,",
+    "metrics": {
+        "ttft_ms": 14130.99,
+        "total_latency_seconds": 22.502,
+        "generated_tokens": 256,
+        "prompt_tokens": 28,
+        "tokens_per_second": 30.59,
+        "ollama_total_duration_ms": 20281.14,
+        "model_load_duration_ms": 5505.58,
+        "process_ram_peak_mb": 57.24,
+        "process_ram_average_mb": 57.18,
+        "gpu_vram_peak_mb": 6338.62,
+        "gpu_vram_average_mb": 4605.49,
+        "gpu_monitoring_available": true,
+        "resource_sample_count": 224
+    }
+}

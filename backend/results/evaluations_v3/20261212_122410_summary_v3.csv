@@ -1,0 +1,16 @@
+﻿model,evaluation_type,response_count,scored_response_count,average_automated_score,objective_match_count,objective_comparison_count,manual_review_count
+gemma2:9b,code_output,10,10,80.0,8,10,9
+gemma2:9b,exact,12,12,100.0,12,12,12
+gemma2:9b,numeric,12,12,91.67,11,12,10
+gemma2:9b,reasoning,6,6,61.67,0,0,6
+gemma2:9b,rubric,10,10,51.7,0,0,10
+mistral:7b,code_output,10,10,60.0,6,10,9
+mistral:7b,exact,12,12,100.0,12,12,12
+mistral:7b,numeric,12,12,83.33,10,12,12
+mistral:7b,reasoning,6,6,59.17,0,0,6
+mistral:7b,rubric,10,10,53.3,0,0,10
+phi3:mini,code_output,10,10,60.0,6,10,9
+phi3:mini,exact,12,12,91.67,11,12,12
+phi3:mini,numeric,12,12,83.33,10,12,12
+phi3:mini,reasoning,6,6,61.67,0,0,6
+phi3:mini,rubric,10,10,41.8,0,0,10

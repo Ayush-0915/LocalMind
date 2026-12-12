@@ -1,0 +1,26 @@
+{
+    "timestamp": "2026-12-12T06:00:40.584347+00:00",
+    "model": "mistral:7b",
+    "prompt": "Explain the difference between supervised and unsupervised\nmachine learning. Give one practical example of each.",
+    "settings": {
+        "temperature": 0.2,
+        "num_predict": 512,
+        "num_ctx": 4096
+    },
+    "response": " Supervised learning and unsupervised learning are two main categories of machine learning, each with a different approach to data analysis and modeling.\n\n1. Supervised Learning: In supervised learning, the algorithm learns from labeled data, meaning that the input data is accompanied by the correct output or answer. The goal is to learn a mapping function from the input to the output based on the provided examples. The algorithm then uses this learned function to make predictions on new, unseen data.\n\nExample: A common example of supervised learning is image classification. Suppose we have a dataset of images labeled as \"cat\", \"dog\", \"car\", etc. The algorithm learns to recognize the features that distinguish a cat from a dog, for example, by analyzing the shapes, colors, and textures of the images. Once the algorithm has been trained, it can classify new images as either a cat, dog, car, etc., based on the learned features.\n\n2. Unsupervised Learning: In unsupervised learning, the algorithm learns from unlabeled data, meaning that the input data does not have any predefined labels or answers. The goal is to find patterns, structures, or relationships within the data without any prior knowledge of what to look for.\n\nExample: A common example of unsupervised learning is clustering. Suppose we have a dataset of customer profiles, including demographic information, purchasing history, and browsing behavior. The algorithm learns to group similar customers together based on their shared characteristics, without any predefined labels for the groups. This can help businesses segment their customers and tailor their marketing strategies accordingly.\n\nIn summary, supervised learning uses labeled data to learn a mapping function, while unsupervised learning finds patterns and structures in unlabeled data. Both methods are essential for building intelligent systems and solving various real-world problems.",
+    "metrics": {
+        "ttft_ms": 44348.14,
+        "total_latency_seconds": 51.571,
+        "generated_tokens": 389,
+        "prompt_tokens": 28,
+        "tokens_per_second": 53.88,
+        "ollama_total_duration_ms": 49325.27,
+        "model_load_duration_ms": 19267.8,
+        "process_ram_peak_mb": 57.23,
+        "process_ram_average_mb": 57.16,
+        "gpu_vram_peak_mb": 5514.16,
+        "gpu_vram_average_mb": 4756.83,
+        "gpu_monitoring_available": true,
+        "resource_sample_count": 514
+    }
+}

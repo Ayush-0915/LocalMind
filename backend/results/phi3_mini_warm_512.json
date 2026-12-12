@@ -1,0 +1,26 @@
+{
+    "timestamp": "2026-12-12T05:53:46.054817+00:00",
+    "model": "phi3:mini",
+    "prompt": "Explain the difference between supervised and unsupervised\nmachine learning. Give one practical example of each.",
+    "settings": {
+        "temperature": 0.2,
+        "num_predict": 512,
+        "num_ctx": 4096
+    },
+    "response": "\nSupervised and unsupervised machine learning are two fundamental approaches to teaching computers to learn from data.\n\n\n**Supervised Learning** is a type of machine learning where the model is trained on labeled data. This means that the input data is paired with the correct output. The model learns to predict the output from the input data. It'involves a supervisor or a teacher who provides the correct answers (labels) for the input data. The goal is to learn a general rule that maps inputs to outputs.\n\n\n*Example*: A common practical application of supervised learning is in email spam detection. Here, an algorithm is trained on a dataset of emails that have been labeled as 'spam' or 'not spam.' The model learns to classify new emails as spam or not spam based on the features of the emails and the labels provided during training.\n\n\n**Unsupervised Learning**, on the other hand, involves training a model on data that does not have explicit labels. The goal is to find patterns or structures within the data without any prior labeling. The model tries to understand the data and its underlying structure.\n\n\n*Example*: A practical application of unsupervised learning is in market segmentation. A company might use clustering algorithms to segment customers into different groups based on purchasing behavior without predefined labels. The algorithm identifies natural groupings within the customer data, which can then be analyzed to understand customer preferences and tailor marketing strategies.\n\n\nBoth methods have their own set of algorithms and are used based on the nature of the problem and the data available.",
+    "metrics": {
+        "ttft_ms": 2587.97,
+        "total_latency_seconds": 6.173,
+        "generated_tokens": 349,
+        "prompt_tokens": 33,
+        "tokens_per_second": 97.42,
+        "ollama_total_duration_ms": 3961.51,
+        "model_load_duration_ms": 17.91,
+        "process_ram_peak_mb": 57.06,
+        "process_ram_average_mb": 56.91,
+        "gpu_vram_peak_mb": 3966.62,
+        "gpu_vram_average_mb": 3966.62,
+        "gpu_monitoring_available": true,
+        "resource_sample_count": 62
+    }
+}
