@@ -49,7 +49,7 @@ LocalMind aims to combine a practical AI assistant with a research-oriented mode
 | GPU | NVIDIA RTX 4060 Laptop GPU |
 | GPU VRAM | 8 GB |
 | System RAM | 32 GB |
-| Operating System | Windows 10 Home Single Language |
+| Operating System | Windows 11 Home Single Language |
 | Python | 3.11.9 |
 | Node.js | v24.19.0 |
 | Ollama | Local model runtime |
