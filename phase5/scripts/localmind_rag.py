@@ -4,6 +4,11 @@ import time
 import urllib.request
 import urllib.error
 from pathlib import Path
+try:
+    from .knowledge_router import classify_question
+except ImportError:
+    from knowledge_router import classify_question
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CORPUS = PROJECT_ROOT / "phase5" / "benchmark_data" / "actual_pdf_v1"
@@ -457,4 +462,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
