@@ -1,0 +1,53 @@
+{
+  "phase": "Phase 4.2",
+  "title": "Human-Reviewed Quality Consolidation",
+  "generated_at_utc": "2026-12-12T10:15:40.512470+00:00",
+  "source_files": 16,
+  "total_reviewed_responses": 144,
+  "unique_review_records": 144,
+  "scoring_field": "verified_score",
+  "domain_summary": {
+    "academic": {
+      "responses": 90,
+      "mean_score": 94.8556
+    },
+    "reasoning": {
+      "responses": 54,
+      "mean_score": 84.537
+    }
+  },
+  "models": [
+    {
+      "model": "gemma2:9b",
+      "academic_responses": 30,
+      "academic_score": 95.6,
+      "reasoning_responses": 18,
+      "reasoning_score": 91.9444,
+      "equal_domain_average": 93.7722,
+      "response_weighted_average": 94.2292
+    },
+    {
+      "model": "mistral:7b",
+      "academic_responses": 30,
+      "academic_score": 98.9,
+      "reasoning_responses": 18,
+      "reasoning_score": 71.1111,
+      "equal_domain_average": 85.0056,
+      "response_weighted_average": 88.4792
+    },
+    {
+      "model": "phi3:mini",
+      "academic_responses": 30,
+      "academic_score": 90.0667,
+      "reasoning_responses": 18,
+      "reasoning_score": 90.5556,
+      "equal_domain_average": 90.3111,
+      "response_weighted_average": 90.25
+    }
+  ],
+  "methodology": {
+    "equal_domain_average": "50% academic + 50% reasoning",
+    "response_weighted_average": "Weighted by reviewed response count",
+    "interpretation": "Descriptive human-reviewed quality metrics; not a universal model score."
+  }
+}

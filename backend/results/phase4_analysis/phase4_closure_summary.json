@@ -1,0 +1,14 @@
+{
+  "phase": "Phase 4",
+  "status": "final_report_generated_pending_validation",
+  "generated_at_utc": "2026-12-12T10:20:02.146609+00:00",
+  "primary_model": "phi3:mini",
+  "fallback_model": "gemma2:9b",
+  "objective_records": 306,
+  "human_reviewed_objective": 132,
+  "automated_objective": 174,
+  "academic_reasoning_reviews": 144,
+  "hardware_records": 6,
+  "final_report": "PHASE4_FINAL_REPORT.md",
+  "production_selection": "provisional_pending_RAG_validation"
+}

@@ -1,0 +1,282 @@
+{
+  "phase": "Phase 4.3",
+  "title": "Unified Model Comparison",
+  "generated_at_utc": "2026-12-12T10:17:54.740993+00:00",
+  "source_validation": {
+    "objective_records": 306,
+    "objective_correct": 280,
+    "objective_hybrid_accuracy_percent": 91.5,
+    "previously_human_reviewed": 87,
+    "additional_human_sample_audit": 45,
+    "total_human_reviewed_objective": 132,
+    "remaining_automated_objective": 174,
+    "academic_and_reasoning_reviewed": 144,
+    "hardware_records": 6
+  },
+  "methodology": {
+    "objective_accuracy": "Hybrid reconciled objective decisions.",
+    "academic_and_reasoning": "Human-verified scores using verified_score.",
+    "hardware": "One cold and one warm measurement per model.",
+    "quality_aggregation": "Equal-domain and response-weighted averages are descriptive only.",
+    "gpu_memory": "System-wide measurements, not process-specific model memory.",
+    "final_selection": "No arbitrary overall weighted score is assigned."
+  },
+  "models": [
+    {
+      "model": "gemma2:9b",
+      "objective_correct": 98,
+      "objective_total": 102,
+      "objective_accuracy_percent": 96.08,
+      "academic_responses": 30,
+      "academic_score": 95.6,
+      "reasoning_responses": 18,
+      "reasoning_score": 91.9444,
+      "equal_domain_average": 93.7722,
+      "response_weighted_average": 94.2292,
+      "cold_throughput_tokens_sec": 27.19,
+      "cold_ttft_ms": 6305.14,
+      "cold_wall_time_sec": 15.724,
+      "cold_model_load_ms": 6031.48,
+      "cold_runner_ram_peak_mb": 1894.11,
+      "cold_gpu_system_peak_vram_mb": 6338.62,
+      "cold_gpu_peak_utilization_percent": 77,
+      "warm_throughput_tokens_sec": 28.41,
+      "warm_ttft_ms": 505.45,
+      "warm_wall_time_sec": 9.522,
+      "warm_model_load_ms": 22.77,
+      "warm_runner_ram_peak_mb": 1992.47,
+      "warm_gpu_system_peak_vram_mb": 6338.62,
+      "warm_gpu_peak_utilization_percent": 65,
+      "runner_ram_measurement_scope": "llama-server_process",
+      "gpu_measurement_scope": "system_wide"
+    },
+    {
+      "model": "mistral:7b",
+      "objective_correct": 88,
+      "objective_total": 102,
+      "objective_accuracy_percent": 86.27,
+      "academic_responses": 30,
+      "academic_score": 98.9,
+      "reasoning_responses": 18,
+      "reasoning_score": 71.1111,
+      "equal_domain_average": 85.0056,
+      "response_weighted_average": 88.4792,
+      "cold_throughput_tokens_sec": 44.98,
+      "cold_ttft_ms": 6145.88,
+      "cold_wall_time_sec": 11.833,
+      "cold_model_load_ms": 6011.17,
+      "cold_runner_ram_peak_mb": 511.07,
+      "cold_gpu_system_peak_vram_mb": 5066.62,
+      "cold_gpu_peak_utilization_percent": 98,
+      "warm_throughput_tokens_sec": 51.57,
+      "warm_ttft_ms": 396.48,
+      "warm_wall_time_sec": 5.364,
+      "warm_model_load_ms": 24.6,
+      "warm_runner_ram_peak_mb": 546.2,
+      "warm_gpu_system_peak_vram_mb": 5066.62,
+      "warm_gpu_peak_utilization_percent": 98,
+      "runner_ram_measurement_scope": "llama-server_process",
+      "gpu_measurement_scope": "system_wide"
+    },
+    {
+      "model": "phi3:mini",
+      "objective_correct": 94,
+      "objective_total": 102,
+      "objective_accuracy_percent": 92.16,
+      "academic_responses": 30,
+      "academic_score": 90.0667,
+      "reasoning_responses": 18,
+      "reasoning_score": 90.5556,
+      "equal_domain_average": 90.3111,
+      "response_weighted_average": 90.25,
+      "cold_throughput_tokens_sec": 84.48,
+      "cold_ttft_ms": 4951.49,
+      "cold_wall_time_sec": 7.984,
+      "cold_model_load_ms": 4845.47,
+      "cold_runner_ram_peak_mb": 477.24,
+      "cold_gpu_system_peak_vram_mb": 3966.62,
+      "cold_gpu_peak_utilization_percent": 97,
+      "warm_throughput_tokens_sec": 88.15,
+      "warm_ttft_ms": 384.16,
+      "warm_wall_time_sec": 3.293,
+      "warm_model_load_ms": 21.76,
+      "warm_runner_ram_peak_mb": 583.76,
+      "warm_gpu_system_peak_vram_mb": 3966.62,
+      "warm_gpu_peak_utilization_percent": 97,
+      "runner_ram_measurement_scope": "llama-server_process",
+      "gpu_measurement_scope": "system_wide"
+    }
+  ],
+  "independent_rankings": {
+    "objective_accuracy": [
+      {
+        "rank": 1,
+        "model": "gemma2:9b",
+        "value": 96.08
+      },
+      {
+        "rank": 2,
+        "model": "phi3:mini",
+        "value": 92.16
+      },
+      {
+        "rank": 3,
+        "model": "mistral:7b",
+        "value": 86.27
+      }
+    ],
+    "academic_score": [
+      {
+        "rank": 1,
+        "model": "mistral:7b",
+        "value": 98.9
+      },
+      {
+        "rank": 2,
+        "model": "gemma2:9b",
+        "value": 95.6
+      },
+      {
+        "rank": 3,
+        "model": "phi3:mini",
+        "value": 90.0667
+      }
+    ],
+    "reasoning_score": [
+      {
+        "rank": 1,
+        "model": "gemma2:9b",
+        "value": 91.9444
+      },
+      {
+        "rank": 2,
+        "model": "phi3:mini",
+        "value": 90.5556
+      },
+      {
+        "rank": 3,
+        "model": "mistral:7b",
+        "value": 71.1111
+      }
+    ],
+    "equal_domain_quality": [
+      {
+        "rank": 1,
+        "model": "gemma2:9b",
+        "value": 93.7722
+      },
+      {
+        "rank": 2,
+        "model": "phi3:mini",
+        "value": 90.3111
+      },
+      {
+        "rank": 3,
+        "model": "mistral:7b",
+        "value": 85.0056
+      }
+    ],
+    "warm_throughput": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 88.15
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 51.57
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 28.41
+      }
+    ],
+    "cold_throughput": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 84.48
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 44.98
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 27.19
+      }
+    ],
+    "warm_ttft": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 384.16
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 396.48
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 505.45
+      }
+    ],
+    "cold_ttft": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 4951.49
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 6145.88
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 6305.14
+      }
+    ],
+    "cold_runner_ram_peak": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 477.24
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 511.07
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 1894.11
+      }
+    ],
+    "cold_gpu_system_peak_vram": [
+      {
+        "rank": 1,
+        "model": "phi3:mini",
+        "value": 3966.62
+      },
+      {
+        "rank": 2,
+        "model": "mistral:7b",
+        "value": 5066.62
+      },
+      {
+        "rank": 3,
+        "model": "gemma2:9b",
+        "value": 6338.62
+      }
+    ]
+  }
+}

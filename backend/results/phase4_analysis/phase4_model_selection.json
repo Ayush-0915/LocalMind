@@ -1,0 +1,57 @@
+{
+  "phase": "Phase 4.4",
+  "status": "provisional_selection",
+  "generated_at_utc": "2026-12-12T10:19:29.788565+00:00",
+  "selection_criteria": [
+    "Balanced answer quality",
+    "High inference throughput",
+    "Efficient RAM consumption",
+    "Lower measured GPU memory footprint",
+    "Hardware headroom for local retrieval services"
+  ],
+  "primary_model": {
+    "name": "phi3:mini",
+    "parameters": "3.8B",
+    "quantization": "Q4_0",
+    "reason": "Best measured balance of quality, inference speed and hardware efficiency.",
+    "objective_accuracy_percent": 92.16,
+    "academic_score": 90.07,
+    "reasoning_score": 90.56,
+    "equal_domain_average": 90.31,
+    "warm_throughput_tokens_sec": 88.15,
+    "cold_throughput_tokens_sec": 84.48,
+    "peak_runner_ram_mb": 583.76,
+    "cold_system_gpu_peak_vram_mb": 3966.62
+  },
+  "fallback_model": {
+    "name": "gemma2:9b",
+    "parameters": "9.2B",
+    "quantization": "Q4_0",
+    "reason": "Higher objective accuracy and stronger combined academic and reasoning quality.",
+    "objective_accuracy_percent": 96.08,
+    "academic_score": 95.6,
+    "reasoning_score": 91.94,
+    "equal_domain_average": 93.77,
+    "warm_throughput_tokens_sec": 28.41,
+    "peak_runner_ram_mb": 1992.47,
+    "cold_system_gpu_peak_vram_mb": 6338.62
+  },
+  "not_selected_as_default": {
+    "name": "mistral:7b",
+    "reason": "Strong academic score, but weaker objective accuracy and reasoning performance in this benchmark."
+  },
+  "limitations": [
+    "Objective accuracy is a hybrid human-reviewed and automated result.",
+    "Hardware cold and warm results are single-run measurements.",
+    "GPU memory measurements are system-wide, not process-specific.",
+    "RAG retrieval quality has not yet been evaluated.",
+    "Model routing has not yet been implemented."
+  ],
+  "next_validation": [
+    "Benchmark local embedding models.",
+    "Evaluate document retrieval accuracy.",
+    "Evaluate grounded answer generation.",
+    "Measure end-to-end RAG latency and resource consumption.",
+    "Validate Phi-3 Mini as the primary model under actual LocalMind workloads."
+  ]
+}
