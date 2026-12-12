@@ -1,0 +1,38 @@
+{
+    "timestamp": "2026-12-12T15:26:19.871724",
+    "model": "gemma2:9b",
+    "configuration": {
+        "temperature": 0.2,
+        "num_ctx": 4096,
+        "num_predict": 256
+    },
+    "inference": {
+        "wall_time_seconds": 10.336,
+        "time_to_first_token_ms": 843.26,
+        "generated_tokens": 256,
+        "tokens_per_second": 26.97,
+        "ollama_total_duration_ms": 10066.56,
+        "model_load_duration_ms": 55.74,
+        "evaluation_duration_ms": 9490.53
+    },
+    "process_resources": {
+        "runner_process_count": 1,
+        "runner_ram_peak_mb": 1946.77,
+        "runner_ram_average_mb": 1946.51,
+        "runner_cpu_peak_percent": 0.0
+    },
+    "gpu_resources": {
+        "measurement_scope": "system_wide",
+        "baseline_vram_mb": 6338.62,
+        "peak_vram_mb": 6338.62,
+        "peak_vram_increase_mb": 0.0,
+        "peak_gpu_utilization_percent": 64,
+        "average_gpu_utilization_percent": 45.0
+    },
+    "monitoring": {
+        "sample_interval_seconds": 0.2,
+        "sample_count": 5,
+        "gpu_monitor_available": true
+    },
+    "response_preview": "## Supervised vs. Unsupervised Machine Learning: A Comparative Analysis\n\nMachine learning (ML) algorithms are broadly categorized into two primary paradigms: supervised and unsupervised learning. These paradigms differ fundamentally in their approach to learning from data and the types of tasks they are suited for.\n\n**Supervised Learning:**\n\nSupervised learning algorithms learn from **labeled data**, meaning each data point is associated with a known output or target value. The algorithm's objec"
+}

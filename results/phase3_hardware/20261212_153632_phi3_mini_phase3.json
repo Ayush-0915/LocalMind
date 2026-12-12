@@ -1,0 +1,479 @@
+{
+    "timestamp": "2026-12-12T15:36:32.753152",
+    "model": "phi3:mini",
+    "configuration": {
+        "temperature": 0.2,
+        "num_ctx": 4096,
+        "num_predict": 256
+    },
+    "inference": {
+        "wall_time_seconds": 7.984,
+        "time_to_first_token_ms": 4951.49,
+        "generated_tokens": 256,
+        "tokens_per_second": 84.48,
+        "ollama_total_duration_ms": 7985.87,
+        "model_load_duration_ms": 4845.47,
+        "evaluation_duration_ms": 3030.48
+    },
+    "process_resources": {
+        "measurement_scope": "llama-server_process",
+        "runner_process_count": 1,
+        "runner_ram_peak_mb": 477.24,
+        "runner_ram_average_mb": 315.32,
+        "runner_cpu_peak_percent": 130.8,
+        "runner_cpu_average_percent": 74.57
+    },
+    "gpu_resources": {
+        "measurement_scope": "system_wide",
+        "baseline_vram_mb": 232.0,
+        "peak_vram_mb": 3966.62,
+        "peak_vram_increase_mb": 3734.62,
+        "peak_gpu_utilization_percent": 97,
+        "average_gpu_utilization_percent": 34.18
+    },
+    "monitoring": {
+        "sample_interval_seconds": 0.2,
+        "sample_count": 40,
+        "gpu_monitor_available": true,
+        "resource_samples": [
+            {
+                "timestamp": "2026-12-12T15:36:24.764470",
+                "elapsed_seconds": 0.0,
+                "runner_count": 0,
+                "runner_ram_mb": 0.0,
+                "runner_cpu_percent": 0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:24.982430",
+                "elapsed_seconds": 0.218,
+                "runner_count": 1,
+                "runner_ram_mb": 9.38,
+                "runner_cpu_percent": 0.0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:25.172480",
+                "elapsed_seconds": 0.406,
+                "runner_count": 1,
+                "runner_ram_mb": 9.41,
+                "runner_cpu_percent": 99.7,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:25.373337",
+                "elapsed_seconds": 0.609,
+                "runner_count": 1,
+                "runner_ram_mb": 113.58,
+                "runner_cpu_percent": 84.7,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:25.580341",
+                "elapsed_seconds": 0.812,
+                "runner_count": 1,
+                "runner_ram_mb": 186.18,
+                "runner_cpu_percent": 130.8,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:25.782848",
+                "elapsed_seconds": 1.015,
+                "runner_count": 1,
+                "runner_ram_mb": 9.38,
+                "runner_cpu_percent": 0.0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:25.971843",
+                "elapsed_seconds": 1.218,
+                "runner_count": 1,
+                "runner_ram_mb": 9.38,
+                "runner_cpu_percent": 92.4,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:26.160185",
+                "elapsed_seconds": 1.406,
+                "runner_count": 1,
+                "runner_ram_mb": 20.24,
+                "runner_cpu_percent": 91.4,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:26.367633",
+                "elapsed_seconds": 1.609,
+                "runner_count": 1,
+                "runner_ram_mb": 150.75,
+                "runner_cpu_percent": 100.1,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:26.574739",
+                "elapsed_seconds": 1.812,
+                "runner_count": 1,
+                "runner_ram_mb": 168.77,
+                "runner_cpu_percent": 84.7,
+                "gpu": null
+            },
+            {
+                "timestamp": "2026-12-12T15:36:26.935160",
+                "elapsed_seconds": 2.172,
+                "runner_count": 1,
+                "runner_ram_mb": 171.03,
+                "runner_cpu_percent": 41.6,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:26.989558",
+                "elapsed_seconds": 2.234,
+                "runner_count": 1,
+                "runner_ram_mb": 171.12,
+                "runner_cpu_percent": 7.2,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:27.160952",
+                "elapsed_seconds": 2.406,
+                "runner_count": 1,
+                "runner_ram_mb": 80.12,
+                "runner_cpu_percent": 41.6,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:27.359290",
+                "elapsed_seconds": 2.593,
+                "runner_count": 0,
+                "runner_ram_mb": 0.0,
+                "runner_cpu_percent": 0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:27.576754",
+                "elapsed_seconds": 2.812,
+                "runner_count": 0,
+                "runner_ram_mb": 0.0,
+                "runner_cpu_percent": 0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:27.768894",
+                "elapsed_seconds": 3.015,
+                "runner_count": 0,
+                "runner_ram_mb": 0.0,
+                "runner_cpu_percent": 0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:27.966629",
+                "elapsed_seconds": 3.203,
+                "runner_count": 1,
+                "runner_ram_mb": 104.95,
+                "runner_cpu_percent": 0.0,
+                "gpu": {
+                    "vram_used_mb": 232.0,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:28.170950",
+                "elapsed_seconds": 3.406,
+                "runner_count": 1,
+                "runner_ram_mb": 361.29,
+                "runner_cpu_percent": 84.7,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:28.375575",
+                "elapsed_seconds": 3.609,
+                "runner_count": 1,
+                "runner_ram_mb": 361.3,
+                "runner_cpu_percent": 15.4,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 0
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:28.575203",
+                "elapsed_seconds": 3.812,
+                "runner_count": 1,
+                "runner_ram_mb": 361.3,
+                "runner_cpu_percent": 38.5,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 14
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:28.774384",
+                "elapsed_seconds": 4.015,
+                "runner_count": 1,
+                "runner_ram_mb": 361.31,
+                "runner_cpu_percent": 46.2,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 14
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:28.967575",
+                "elapsed_seconds": 4.203,
+                "runner_count": 1,
+                "runner_ram_mb": 361.33,
+                "runner_cpu_percent": 8.3,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 14
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:29.167932",
+                "elapsed_seconds": 4.406,
+                "runner_count": 1,
+                "runner_ram_mb": 361.34,
+                "runner_cpu_percent": 53.9,
+                "gpu": {
+                    "vram_used_mb": 2336.62,
+                    "gpu_utilization_percent": 14
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:29.368014",
+                "elapsed_seconds": 4.609,
+                "runner_count": 1,
+                "runner_ram_mb": 359.52,
+                "runner_cpu_percent": 84.7,
+                "gpu": {
+                    "vram_used_mb": 3488.62,
+                    "gpu_utilization_percent": 14
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:29.568389",
+                "elapsed_seconds": 4.812,
+                "runner_count": 1,
+                "runner_ram_mb": 462.64,
+                "runner_cpu_percent": 84.7,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 2
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:29.766019",
+                "elapsed_seconds": 5.0,
+                "runner_count": 1,
+                "runner_ram_mb": 476.95,
+                "runner_cpu_percent": 91.4,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 2
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:29.977846",
+                "elapsed_seconds": 5.218,
+                "runner_count": 1,
+                "runner_ram_mb": 477.02,
+                "runner_cpu_percent": 100.3,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 2
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:30.166346",
+                "elapsed_seconds": 5.406,
+                "runner_count": 1,
+                "runner_ram_mb": 477.11,
+                "runner_cpu_percent": 99.7,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 96
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:30.369193",
+                "elapsed_seconds": 5.609,
+                "runner_count": 1,
+                "runner_ram_mb": 477.12,
+                "runner_cpu_percent": 92.4,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 96
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:30.569676",
+                "elapsed_seconds": 5.812,
+                "runner_count": 1,
+                "runner_ram_mb": 477.12,
+                "runner_cpu_percent": 92.4,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:30.762741",
+                "elapsed_seconds": 6.0,
+                "runner_count": 1,
+                "runner_ram_mb": 477.12,
+                "runner_cpu_percent": 108.0,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:30.973362",
+                "elapsed_seconds": 6.218,
+                "runner_count": 1,
+                "runner_ram_mb": 477.19,
+                "runner_cpu_percent": 100.3,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:31.158304",
+                "elapsed_seconds": 6.39,
+                "runner_count": 1,
+                "runner_ram_mb": 477.19,
+                "runner_cpu_percent": 109.0,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 96
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:31.371550",
+                "elapsed_seconds": 6.609,
+                "runner_count": 1,
+                "runner_ram_mb": 477.2,
+                "runner_cpu_percent": 99.9,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 96
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:31.565922",
+                "elapsed_seconds": 6.812,
+                "runner_count": 1,
+                "runner_ram_mb": 477.2,
+                "runner_cpu_percent": 92.4,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:31.762167",
+                "elapsed_seconds": 7.0,
+                "runner_count": 1,
+                "runner_ram_mb": 477.2,
+                "runner_cpu_percent": 108.0,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:31.965703",
+                "elapsed_seconds": 7.203,
+                "runner_count": 1,
+                "runner_ram_mb": 477.2,
+                "runner_cpu_percent": 100.1,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:32.172078",
+                "elapsed_seconds": 7.406,
+                "runner_count": 1,
+                "runner_ram_mb": 477.21,
+                "runner_cpu_percent": 100.1,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:32.368217",
+                "elapsed_seconds": 7.609,
+                "runner_count": 1,
+                "runner_ram_mb": 477.21,
+                "runner_cpu_percent": 100.1,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            },
+            {
+                "timestamp": "2026-12-12T15:36:32.561354",
+                "elapsed_seconds": 7.797,
+                "runner_count": 1,
+                "runner_ram_mb": 477.24,
+                "runner_cpu_percent": 99.7,
+                "gpu": {
+                    "vram_used_mb": 3966.62,
+                    "gpu_utilization_percent": 97
+                }
+            }
+        ]
+    },
+    "response_preview": "\nSupervised and unsupervised machine learning are two fundamental approaches in the field of artificial intelligence. Both methods are used to analyze and interpret data, but they differ in their approach and application.\n\nSupervised Machine Learning:\n\nSupervised machine learning is a type of machine learning where the model is trained on labeled data. In other words, the input data is associated with the correct output, and the model learns to predict the output based on the input data. The goa"
+}
