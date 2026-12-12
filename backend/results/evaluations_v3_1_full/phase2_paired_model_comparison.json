@@ -1,0 +1,41 @@
+{
+  "method": "paired question-cluster bootstrap",
+  "question_clusters": 34,
+  "repetitions_per_question": 3,
+  "bootstrap_iterations": 20000,
+  "random_seed": 20261213,
+  "comparisons": [
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "mistral:7b",
+      "observed_accuracy_difference_pp": 9.8,
+      "ci_95_lower_pp": 0.98,
+      "ci_95_upper_pp": 20.59,
+      "ci_excludes_zero": true,
+      "bootstrap_iterations": 20000
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "phi3:mini",
+      "observed_accuracy_difference_pp": 3.92,
+      "ci_95_lower_pp": -1.96,
+      "ci_95_upper_pp": 11.76,
+      "ci_excludes_zero": false,
+      "bootstrap_iterations": 20000
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi3:mini",
+      "observed_accuracy_difference_pp": -5.88,
+      "ci_95_lower_pp": -17.65,
+      "ci_95_upper_pp": 3.92,
+      "ci_excludes_zero": false,
+      "bootstrap_iterations": 20000
+    }
+  ],
+  "limitations": [
+    "Confidence intervals are exploratory and based on 34 question clusters.",
+    "A confidence interval excluding zero is evidence of a paired difference, not proof of general superiority.",
+    "Three pairwise comparisons require consideration of multiple-comparison error."
+  ]
+}

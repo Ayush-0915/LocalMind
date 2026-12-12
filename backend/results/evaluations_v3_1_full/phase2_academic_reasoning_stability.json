@@ -1,0 +1,285 @@
+{
+  "method": "Human-verified scores; domain means use all question repetitions. Question-cluster bootstrap resamples questions.",
+  "completed_review_files": [
+    "human_review_AC01.csv",
+    "human_review_AC02.csv",
+    "human_review_AC03.csv",
+    "human_review_AC04.csv",
+    "human_review_AC05.csv",
+    "human_review_AC06.csv",
+    "human_review_AC07.csv",
+    "human_review_AC08.csv",
+    "human_review_AC09.csv",
+    "human_review_AC10.csv",
+    "human_review_LR01.csv",
+    "human_review_LR02.csv",
+    "human_review_LR05.csv",
+    "human_review_LR06.csv",
+    "human_review_LR07.csv",
+    "human_review_LR09.csv"
+  ],
+  "excluded_file": "human_review_AC08_AC10_pending.csv",
+  "total_records": 144,
+  "bootstrap_iterations": 10000,
+  "random_seed": 20261214,
+  "models": {
+    "gemma2:9b": {
+      "academic": {
+        "responses": 30,
+        "questions": 10,
+        "overall_mean_score": 95.6,
+        "question_mean_score": 95.6,
+        "score_std_dev_across_all_responses": 14.33,
+        "repetition_mean_score": 95.6,
+        "repetition_std_dev": 3.81,
+        "minimum_question_score": 67.0,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 89.0,
+          "upper": 100.0
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 10,
+            "mean_score": 93.4
+          },
+          {
+            "repetition": 2,
+            "responses": 10,
+            "mean_score": 100.0
+          },
+          {
+            "repetition": 3,
+            "responses": 10,
+            "mean_score": 93.4
+          }
+        ],
+        "question_scores": {
+          "AC01": 100.0,
+          "AC02": 100.0,
+          "AC03": 100.0,
+          "AC04": 100.0,
+          "AC05": 100.0,
+          "AC06": 100.0,
+          "AC07": 89.0,
+          "AC08": 100.0,
+          "AC09": 67.0,
+          "AC10": 100.0
+        }
+      },
+      "reasoning": {
+        "responses": 18,
+        "questions": 6,
+        "overall_mean_score": 91.94,
+        "question_mean_score": 91.94,
+        "score_std_dev_across_all_responses": 15.82,
+        "repetition_mean_score": 91.94,
+        "repetition_std_dev": 2.4,
+        "minimum_question_score": 60.0,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 78.61,
+          "upper": 100.0
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 6,
+            "mean_score": 93.33
+          },
+          {
+            "repetition": 2,
+            "responses": 6,
+            "mean_score": 89.17
+          },
+          {
+            "repetition": 3,
+            "responses": 6,
+            "mean_score": 93.33
+          }
+        ],
+        "question_scores": {
+          "LR01": 100.0,
+          "LR02": 100.0,
+          "LR05": 100.0,
+          "LR06": 100.0,
+          "LR07": 60.0,
+          "LR09": 91.66666666666667
+        }
+      }
+    },
+    "mistral:7b": {
+      "academic": {
+        "responses": 30,
+        "questions": 10,
+        "overall_mean_score": 98.9,
+        "question_mean_score": 98.9,
+        "score_std_dev_across_all_responses": 6.02,
+        "repetition_mean_score": 98.9,
+        "repetition_std_dev": 1.91,
+        "minimum_question_score": 89.0,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 96.7,
+          "upper": 100.0
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 10,
+            "mean_score": 100.0
+          },
+          {
+            "repetition": 2,
+            "responses": 10,
+            "mean_score": 100.0
+          },
+          {
+            "repetition": 3,
+            "responses": 10,
+            "mean_score": 96.7
+          }
+        ],
+        "question_scores": {
+          "AC01": 100.0,
+          "AC02": 100.0,
+          "AC03": 100.0,
+          "AC04": 100.0,
+          "AC05": 100.0,
+          "AC06": 100.0,
+          "AC07": 89.0,
+          "AC08": 100.0,
+          "AC09": 100.0,
+          "AC10": 100.0
+        }
+      },
+      "reasoning": {
+        "responses": 18,
+        "questions": 6,
+        "overall_mean_score": 71.11,
+        "question_mean_score": 71.11,
+        "score_std_dev_across_all_responses": 39.73,
+        "repetition_mean_score": 71.11,
+        "repetition_std_dev": 7.56,
+        "minimum_question_score": 0.0,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 40.0,
+          "upper": 96.67
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 6,
+            "mean_score": 76.67
+          },
+          {
+            "repetition": 2,
+            "responses": 6,
+            "mean_score": 74.17
+          },
+          {
+            "repetition": 3,
+            "responses": 6,
+            "mean_score": 62.5
+          }
+        ],
+        "question_scores": {
+          "LR01": 100.0,
+          "LR02": 100.0,
+          "LR05": 100.0,
+          "LR06": 0.0,
+          "LR07": 46.666666666666664,
+          "LR09": 80.0
+        }
+      }
+    },
+    "phi3:mini": {
+      "academic": {
+        "responses": 30,
+        "questions": 10,
+        "overall_mean_score": 90.07,
+        "question_mean_score": 90.07,
+        "score_std_dev_across_all_responses": 22.82,
+        "repetition_mean_score": 90.07,
+        "repetition_std_dev": 2.89,
+        "minimum_question_score": 34.0,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 76.8,
+          "upper": 100.0
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 10,
+            "mean_score": 88.4
+          },
+          {
+            "repetition": 2,
+            "responses": 10,
+            "mean_score": 93.4
+          },
+          {
+            "repetition": 3,
+            "responses": 10,
+            "mean_score": 88.4
+          }
+        ],
+        "question_scores": {
+          "AC01": 100.0,
+          "AC02": 100.0,
+          "AC03": 100.0,
+          "AC04": 100.0,
+          "AC05": 100.0,
+          "AC06": 100.0,
+          "AC07": 100.0,
+          "AC08": 100.0,
+          "AC09": 34.0,
+          "AC10": 66.66666666666667
+        }
+      },
+      "reasoning": {
+        "responses": 18,
+        "questions": 6,
+        "overall_mean_score": 90.56,
+        "question_mean_score": 90.56,
+        "score_std_dev_across_all_responses": 21.27,
+        "repetition_mean_score": 90.56,
+        "repetition_std_dev": 10.59,
+        "minimum_question_score": 66.67,
+        "maximum_question_score": 100.0,
+        "question_cluster_bootstrap_95_ci": {
+          "lower": 79.44,
+          "upper": 100.0
+        },
+        "repetitions": [
+          {
+            "repetition": 1,
+            "responses": 6,
+            "mean_score": 96.67
+          },
+          {
+            "repetition": 2,
+            "responses": 6,
+            "mean_score": 96.67
+          },
+          {
+            "repetition": 3,
+            "responses": 6,
+            "mean_score": 78.33
+          }
+        ],
+        "question_scores": {
+          "LR01": 100.0,
+          "LR02": 100.0,
+          "LR05": 100.0,
+          "LR06": 100.0,
+          "LR07": 66.66666666666667,
+          "LR09": 76.66666666666667
+        }
+      }
+    }
+  }
+}

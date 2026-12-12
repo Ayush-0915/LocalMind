@@ -1,0 +1,158 @@
+{
+  "methodology": {
+    "source": "objective_reconciliation_306.csv",
+    "bootstrap_iterations": 10000,
+    "random_seed": 20261212,
+    "confidence_level": 0.95,
+    "bootstrap_unit": "question_id cluster within each model",
+    "repetitions": 3,
+    "interpretation": "Hybrid reconciled accuracy: human decisions for reviewed records and automated decisions for unflagged records."
+  },
+  "total_records": 306,
+  "models": {
+    "gemma2:9b": {
+      "correct": 98,
+      "total": 102,
+      "accuracy_percent": 96.08,
+      "repetition_mean_percent": 96.08,
+      "repetition_std_dev_percentage_points": 1.7,
+      "cluster_bootstrap_95_ci_percent": {
+        "lower": 89.22,
+        "upper": 100.0
+      },
+      "repetitions": [
+        {
+          "repetition": 1,
+          "correct": 32,
+          "total": 34,
+          "accuracy_percent": 94.1176
+        },
+        {
+          "repetition": 2,
+          "correct": 33,
+          "total": 34,
+          "accuracy_percent": 97.0588
+        },
+        {
+          "repetition": 3,
+          "correct": 33,
+          "total": 34,
+          "accuracy_percent": 97.0588
+        }
+      ],
+      "categories": {
+        "code_output": {
+          "correct": 29,
+          "total": 30,
+          "accuracy_percent": 96.67
+        },
+        "exact": {
+          "correct": 36,
+          "total": 36,
+          "accuracy_percent": 100.0
+        },
+        "numeric": {
+          "correct": 33,
+          "total": 36,
+          "accuracy_percent": 91.67
+        }
+      }
+    },
+    "mistral:7b": {
+      "correct": 88,
+      "total": 102,
+      "accuracy_percent": 86.27,
+      "repetition_mean_percent": 86.27,
+      "repetition_std_dev_percentage_points": 1.7,
+      "cluster_bootstrap_95_ci_percent": {
+        "lower": 74.51,
+        "upper": 97.06
+      },
+      "repetitions": [
+        {
+          "repetition": 1,
+          "correct": 30,
+          "total": 34,
+          "accuracy_percent": 88.2353
+        },
+        {
+          "repetition": 2,
+          "correct": 29,
+          "total": 34,
+          "accuracy_percent": 85.2941
+        },
+        {
+          "repetition": 3,
+          "correct": 29,
+          "total": 34,
+          "accuracy_percent": 85.2941
+        }
+      ],
+      "categories": {
+        "code_output": {
+          "correct": 21,
+          "total": 30,
+          "accuracy_percent": 70.0
+        },
+        "exact": {
+          "correct": 36,
+          "total": 36,
+          "accuracy_percent": 100.0
+        },
+        "numeric": {
+          "correct": 31,
+          "total": 36,
+          "accuracy_percent": 86.11
+        }
+      }
+    },
+    "phi3:mini": {
+      "correct": 94,
+      "total": 102,
+      "accuracy_percent": 92.16,
+      "repetition_mean_percent": 92.16,
+      "repetition_std_dev_percentage_points": 1.7,
+      "cluster_bootstrap_95_ci_percent": {
+        "lower": 82.35,
+        "upper": 100.0
+      },
+      "repetitions": [
+        {
+          "repetition": 1,
+          "correct": 31,
+          "total": 34,
+          "accuracy_percent": 91.1765
+        },
+        {
+          "repetition": 2,
+          "correct": 31,
+          "total": 34,
+          "accuracy_percent": 91.1765
+        },
+        {
+          "repetition": 3,
+          "correct": 32,
+          "total": 34,
+          "accuracy_percent": 94.1176
+        }
+      ],
+      "categories": {
+        "code_output": {
+          "correct": 25,
+          "total": 30,
+          "accuracy_percent": 83.33
+        },
+        "exact": {
+          "correct": 36,
+          "total": 36,
+          "accuracy_percent": 100.0
+        },
+        "numeric": {
+          "correct": 33,
+          "total": 36,
+          "accuracy_percent": 91.67
+        }
+      }
+    }
+  }
+}

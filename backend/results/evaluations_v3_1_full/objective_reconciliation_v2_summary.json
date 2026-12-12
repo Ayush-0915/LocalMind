@@ -1,0 +1,38 @@
+{
+  "total_objective_responses": 306,
+  "correct": 280,
+  "incorrect": 26,
+  "hybrid_accuracy_percent": 91.5,
+  "human_verified": 45,
+  "human_verified_correct": 45,
+  "remaining_automated": 174,
+  "new_human_sample_records": 45,
+  "by_model": {
+    "gemma2:9b": {
+      "total": 102,
+      "correct": 98
+    },
+    "phi3:mini": {
+      "total": 102,
+      "correct": 94
+    },
+    "mistral:7b": {
+      "total": 102,
+      "correct": 88
+    }
+  },
+  "by_evaluation_type": {
+    "exact": {
+      "total": 108,
+      "correct": 108
+    },
+    "numeric": {
+      "total": 108,
+      "correct": 97
+    },
+    "code_output": {
+      "total": 90,
+      "correct": 75
+    }
+  }
+}
