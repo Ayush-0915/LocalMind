@@ -1,20 +1,20 @@
 # LocalMind — Private, Offline AI Academic Assistant & LLM Benchmarking Platform
 
-> **Project Status:** Phase 1 — Multi-Model Benchmarking Completed  
-> **Current Stage:** Statistical Validation & Hardware Benchmarking  
+> **Project Status:** Phases 1, 2 and 3 Completed  
+> **Current Stage:** Phase 4.1 — Objective Audit Validation Completed  
 > **Platform:** Windows · Python · Ollama · Local LLMs  
-> **Primary Objective:** Build a privacy-focused, fully local AI academic assistant with a reproducible multi-model evaluation and benchmarking system.
+> **Primary Objective:** Build a privacy-focused, fully local AI academic assistant supported by a reproducible multi-model evaluation and benchmarking system.
 
 ---
 
 ## 1. Project Overview
 
-LocalMind is a locally running AI platform designed to explore, evaluate, and eventually deploy local Large Language Models (LLMs) for academic assistance.
+LocalMind is a locally running AI platform designed to evaluate, compare and eventually deploy local Large Language Models (LLMs) for academic assistance and offline knowledge retrieval.
 
 The project has two major objectives:
 
-1. **Local AI Assistant:** Develop an AI assistant that can answer academic questions, explain concepts, assist with programming, and support learning without depending on cloud-based AI APIs.
-2. **LLM Benchmarking Platform:** Build a reproducible evaluation system to compare local language models based on accuracy, academic understanding, logical reasoning, inference speed, latency, consistency, and hardware resource consumption.
+1. **Local AI Assistant:** Develop an AI assistant that can answer academic questions, explain concepts, assist with programming and support learning without depending on cloud-based AI APIs.
+2. **LLM Benchmarking Platform:** Build a reproducible evaluation system to compare local models based on accuracy, academic understanding, logical reasoning, inference speed, latency, consistency and hardware resource consumption.
 
 The platform prioritizes:
 
@@ -32,12 +32,12 @@ The final goal is to develop a complete local AI ecosystem where users can:
 - Ask academic and technical questions.
 - Receive explanations and programming assistance.
 - Run local LLMs without cloud API dependencies.
-- Compare different AI models using standardized benchmarks.
-- Understand model accuracy, strengths, and limitations.
+- Compare AI models using standardized benchmarks.
+- Understand model accuracy, strengths and limitations.
 - Monitor inference performance and hardware utilization.
 - Select the most appropriate model for a particular task.
 
-LocalMind aims to combine a practical AI assistant with a research-oriented model evaluation framework.
+LocalMind aims to combine a practical offline AI assistant with a research-oriented model evaluation framework.
 
 ## 3. Hardware and Development Environment
 
@@ -49,11 +49,11 @@ LocalMind aims to combine a practical AI assistant with a research-oriented mode
 | GPU | NVIDIA RTX 4060 Laptop GPU |
 | GPU VRAM | 8 GB |
 | System RAM | 32 GB |
-| Operating System | Windows 11 Home Single Language |
+| Operating System | Windows |
 | Python | 3.11.9 |
 | Node.js | v24.19.0 |
-| Ollama | Local model runtime |
-| CUDA | NVIDIA CUDA environment |
+| Local model runtime | Ollama |
+| GPU monitoring | NVIDIA monitoring tools / NVML |
 
 ### Primary technologies
 
@@ -62,6 +62,8 @@ LocalMind aims to combine a practical AI assistant with a research-oriented mode
 | Python | Core development and evaluation |
 | Ollama | Local LLM inference |
 | NumPy / Pandas | Data processing and analysis |
+| psutil | Process and system resource monitoring |
+| NVML | GPU monitoring |
 | JSON / JSONL | Dataset and benchmark storage |
 | CSV | Evaluation reports and human-review records |
 | Git | Version control |
@@ -69,7 +71,7 @@ LocalMind aims to combine a practical AI assistant with a research-oriented mode
 
 ## 4. Local Language Models
 
-Three quantized local models are currently included in the benchmark.
+Three quantized local models are included in the benchmark.
 
 | Model | Parameters | Quantization | Context |
 |---|---:|---|---:|
@@ -77,23 +79,25 @@ Three quantized local models are currently included in the benchmark.
 | Phi-3 Mini | 3.8B | Q4_0 | 131,072 |
 | Mistral 7B | 7.2B | Q4_K_M | 32,768 |
 
-All three models were evaluated using comparable generation settings:
+The models were evaluated under comparable generation settings.
+
+Phase 3 hardware measurements used:
 
 ```python
 temperature = 0.2
-num_predict = 512
 num_ctx = 4096
+num_predict = 256
 ```
 
-The benchmark uses the same question set and repetition strategy to support a controlled comparison.
+The same generation prompt and output limit were used across all three models during the hardware experiment.
 
 ## 5. Benchmark Methodology
 
 ### Dataset and inference experiment
 
-The academic benchmark contains 50 questions divided across multiple evaluation categories.
+The academic benchmark contains 50 questions across five evaluation categories.
 
-Each of the three models answers all 50 questions three times.
+Each model answers all 50 questions three times.
 
 | Metric | Value |
 |---|---:|
@@ -104,11 +108,7 @@ Each of the three models answers all 50 questions three times.
 | Total responses | 450 |
 | Failed responses | 0 |
 
-The completed inference experiment produced 450 successful responses.
-
 ### Evaluation categories
-
-The 450 responses are divided into the following categories:
 
 | Category | Total responses | Evaluation approach |
 |---|---:|---|
@@ -121,7 +121,7 @@ The 450 responses are divided into the following categories:
 
 ### Evaluation system
 
-LocalMind uses Evaluator V3.1 as its current frozen evaluation engine.
+LocalMind uses Evaluator V3.1 as its frozen evaluation engine.
 
 It uses:
 
@@ -133,24 +133,92 @@ It uses:
 - Criterion-based scoring.
 - Manual-review flags for ambiguous or uncertain evaluations.
 
-The original V3.1 evaluation has been preserved.
+The original evaluation outputs have been preserved. Human-review and reconciliation results are maintained separately.
 
-## 6. Current Benchmark Results
+## 6. Phase 1 — Multi-Model Benchmarking and Evaluation
 
-### 6.1 Objective accuracy
+**Status: Completed**
 
-After reviewing flagged evaluations and reconciling the results:
+The initial benchmark generated 450 successful responses across three models, 50 questions and three repetitions.
 
-| Model | Correct | Total | Accuracy |
+The benchmark was evaluated using Evaluator V3.1.
+
+### 6.1 Initial evaluation coverage
+
+| Evaluation category | Responses |
+|---|---:|
+| Numeric | 108 |
+| Exact | 108 |
+| Code output | 90 |
+| Academic rubric | 90 |
+| Logical reasoning | 54 |
+| **Total** | **450** |
+
+### 6.2 Evaluation implementation
+
+Implemented:
+
+- Multi-model inference benchmark.
+- Repeated question execution.
+- JSONL response storage.
+- Automated objective evaluation.
+- Academic rubric scoring.
+- Logical reasoning rubric scoring.
+- Manual-review identification.
+- Evaluation summaries in JSON and CSV.
+
+### 6.3 Phase 1 deliverables
+
+- Complete 450-response benchmark dataset.
+- Frozen Evaluator V3.1.
+- Evaluation JSON and CSV outputs.
+- Academic and reasoning review records.
+- Objective evaluation reconciliation artifacts.
+
+## 7. Phase 2 — Statistical Validation and Human Review
+
+**Status: Completed**
+
+Phase 2 focused on evaluating model consistency, validating automated evaluation results and assessing statistical uncertainty.
+
+### 7.1 Objective evaluation reconciliation
+
+The objective evaluation contains 306 decisions:
+
+- 34 objective questions per model.
+- Three repetitions per question.
+- Three models.
+
+The reconciled results are:
+
+| Model | Correct | Total | Hybrid accuracy |
 |---|---:|---:|---:|
 | Gemma 2 9B | 98 | 102 | **96.08%** |
 | Phi-3 Mini | 94 | 102 | **92.16%** |
 | Mistral 7B | 88 | 102 | **86.27%** |
 | **Combined** | **280** | **306** | **91.50%** |
 
-Important: This is a hybrid reconciled result. Of the 306 objective responses, 87 were manually reviewed and 219 retain their original automated decisions. It is not a fully human-verified accuracy score.
+These are hybrid reconciled results, not fully human-verified accuracy scores.
 
-### 6.2 Category-wise objective results
+### 7.2 Final objective audit coverage
+
+The final reconciliation contains:
+
+| Review source | Records |
+|---|---:|
+| Previously human-verified | 87 |
+| Additional human sample audit | 45 |
+| **Total human-reviewed** | **132** |
+| Remaining automated decisions | 174 |
+| **Total** | **306** |
+
+The 45 additional records were selected through stratified sampling across three models and three objective evaluation categories.
+
+All 45 sampled responses were verified as correct.
+
+This audit provides additional evidence about automated evaluation reliability, but it does not establish that all 174 remaining automated decisions are correct.
+
+### 7.3 Objective category-wise results
 
 | Category | Correct | Total | Accuracy |
 |---|---:|---:|---:|
@@ -158,7 +226,7 @@ Important: This is a hybrid reconciled result. Of the 306 objective responses, 8
 | Numeric | 97 | 108 | 89.81% |
 | Code output | 75 | 90 | 83.33% |
 
-### 6.3 Academic understanding
+### 7.4 Academic understanding
 
 All 90 academic responses were manually reviewed.
 
@@ -177,177 +245,242 @@ All 90 academic responses were manually reviewed.
 | AC09 | 67.00 |
 | AC10 | 88.89 |
 
-### 6.4 Logical reasoning
+### 7.5 Logical reasoning
 
-All 54 logical reasoning responses were manually reviewed.
+All 54 reasoning responses were manually reviewed.
+
+**Overall reasoning score: 84.54/100**
 
 | Model | Human-reviewed score |
 |---|---:|
-| Gemma 2 9B | **85.56/100** |
-| Phi-3 Mini | **83.89/100** |
-| Mistral 7B | **77.78/100** |
+| Gemma 2 9B | **91.94/100** |
+| Phi-3 Mini | **90.56/100** |
+| Mistral 7B | **71.11/100** |
 
-Combined equal-weighted reasoning score: **82.41/100**.
+These scores are based on the current reasoning rubrics and human verification.
 
-### 6.5 Inference performance
+### 7.6 Repetition consistency
 
-The following figures are based on the three repetition-level benchmark measurements.
+Three repetitions were used to examine consistency across the objective questions.
 
-| Model | Average generation speed | Average of repetition-level median latency |
+| Model | Objective accuracy | Repetition standard deviation |
 |---|---:|---:|
-| Gemma 2 9B | 29.42 tokens/sec | 6.15 sec |
-| Phi-3 Mini | **88.65 tokens/sec** | **3.99 sec** |
-| Mistral 7B | 49.98 tokens/sec | 4.60 sec |
+| Gemma 2 9B | 96.08% | 1.70 percentage points |
+| Phi-3 Mini | 92.16% | 1.70 percentage points |
+| Mistral 7B | 86.27% | 1.70 percentage points |
 
-**Current observations:**
+Question-cluster bootstrap confidence intervals were calculated using 10,000 iterations.
 
-- Gemma 2 9B leads in objective accuracy and human-reviewed reasoning.
-- Phi-3 Mini delivers the highest generation speed and lowest reported latency.
-- Mistral 7B currently trails the other models in objective accuracy.
+| Model | 95% bootstrap confidence interval |
+|---|---:|
+| Gemma 2 9B | 89.22–100.00% |
+| Phi-3 Mini | 82.35–100.00% |
+| Mistral 7B | 74.51–97.06% |
 
-These findings do not establish a final overall winner. Further statistical and hardware validation is required.
+The intervals are broad because the evaluation contains only 34 objective question clusters per model.
 
-## 7. Human Review and Evaluation Audit
+### 7.7 Paired model comparison
 
-A total of 87 flagged objective responses were manually reviewed.
+A paired question-cluster bootstrap comparison used 20,000 iterations.
 
-| Evaluation type | Reviewed | Correct | Incorrect |
-|---|---:|---:|---:|
-| Numeric | 71 | 60 | 11 |
-| Code output | 15 | 0 | 15 |
-| Exact | 1 | 1 | 0 |
-| **Total** | **87** | **61** | **26** |
+| Comparison | Accuracy difference | 95% CI |
+|---|---:|---:|
+| Gemma vs Mistral | +9.80 pp | +0.98 to +20.59 pp |
+| Gemma vs Phi | +3.92 pp | -1.96 to +11.76 pp |
+| Phi vs Mistral | +5.88 pp | -3.92 to +17.65 pp |
 
-The manual review identified both genuine model errors and answer-extraction errors.
+The Gemma–Mistral interval excludes zero in this exploratory comparison. The other two intervals include zero.
 
-For example, the Phi-3 Mini response to the Romeo and Juliet question correctly identified William Shakespeare, but the automated evaluator extracted an unrelated explanatory phrase.
+The comparisons are unadjusted for multiple testing and should not be treated as universal model superiority claims.
 
-Human review was therefore used to override the incorrect automated decision.
+### 7.8 Phase 2 deliverables
 
-The review process preserves:
+- Objective reconciliation V1 and V2.
+- Human-reviewed objective decisions.
+- Additional unflagged response audit.
+- Academic human-review results.
+- Reasoning human-review results.
+- Repetition consistency analysis.
+- Question-cluster bootstrap confidence intervals.
+- Paired model comparison analysis.
 
-- Original model responses.
-- Reference answers.
-- Automated evaluation decisions.
-- Human-verified decisions.
-- Reviewer notes.
-- Reconciliation source files.
+## 8. Phase 3 — Hardware and Resource Benchmarking
 
-## 8. Current Project Progress
+**Status: Completed and Validated**
 
-### Phase 1 — Multi-Model Benchmarking and Evaluation
+Phase 3 evaluated the hardware performance of all three models on the LocalMind development workstation.
+
+Both cold-start and warm-inference conditions were measured.
+
+### 8.1 Benchmark methodology
+
+The hardware monitoring system used:
+
+- Ollama streaming generation API.
+- psutil for inference-runner RAM and CPU monitoring.
+- NVML for GPU VRAM and utilization monitoring.
+- Approximately 200 ms monitoring intervals.
+- The same generation prompt and inference settings across models.
+
+Each model was measured once under cold and warm conditions.
+
+### 8.2 Inference performance
+
+| Model | Condition | TTFT | Wall time | Throughput |
+|---|---|---:|---:|---:|
+| Gemma 2 9B | Cold | 6,305 ms | 15.724 s | 27.19 tok/s |
+| Gemma 2 9B | Warm | 505 ms | 9.522 s | 28.41 tok/s |
+| Mistral 7B | Cold | 6,146 ms | 11.833 s | 44.98 tok/s |
+| Mistral 7B | Warm | 396 ms | 5.364 s | 51.57 tok/s |
+| Phi-3 Mini | Cold | 4,951 ms | 7.984 s | 84.48 tok/s |
+| Phi-3 Mini | Warm | 384 ms | 3.293 s | 88.15 tok/s |
+
+### 8.3 Warm inference leaderboard
+
+| Rank | Model | Throughput |
+|---|---|---:|
+| 1 | Phi-3 Mini | **88.15 tokens/sec** |
+| 2 | Mistral 7B | **51.57 tokens/sec** |
+| 3 | Gemma 2 9B | **28.41 tokens/sec** |
+
+Phi-3 Mini delivered the highest measured generation throughput.
+
+### 8.4 Resource utilization
+
+| Model | Peak runner RAM | Peak system-wide GPU VRAM |
+|---|---:|---:|
+| Gemma 2 9B | 1,992.47 MB | 6,338.62 MB |
+| Mistral 7B | 546.20 MB | 5,066.62 MB |
+| Phi-3 Mini | 583.76 MB | 3,966.62 MB |
+
+**Monitoring interpretation:**
+
+- Runner RAM refers to the monitored `llama-server.exe` inference process.
+- GPU VRAM and utilization are system-wide measurements, not process-specific model measurements.
+- CPU utilization may exceed 100% because psutil reports utilization summed across CPU cores.
+- Peak runner RAM is more reliable than cold-start average RAM when the inference process is starting or being replaced.
+
+### 8.5 Phase 3 observations
+
+- Phi-3 Mini demonstrated the fastest cold and warm inference.
+- Mistral 7B provided intermediate generation throughput.
+- Gemma 2 9B showed the highest monitored inference-runner RAM peak.
+- Model loading contributed significantly to cold-start latency.
+- Warm inference substantially reduced time to first token.
+
+These measurements are descriptive and preliminary because only one cold and one warm run were performed per model.
+
+### 8.6 Phase 3 deliverables
+
+Location:
+
+```text
+results/
+└── phase3_hardware/
+    └── consolidated/
+        ├── phase3_hardware_consolidated.json
+        ├── phase3_hardware_comparison.csv
+        └── PHASE3_REPORT.md
+```
+
+Six selected benchmark records were successfully consolidated:
+
+- Three models.
+- Two conditions per model.
+- Six validated benchmark records.
+
+All JSON, CSV and Markdown deliverables passed validation.
+
+## 9. Phase 4 — Final Benchmark Analysis and Model Selection
+
+**Status: In Progress**
+
+Phase 4 combines the quality evaluation from Phases 1 and 2 with the hardware measurements from Phase 3.
+
+The goal is to identify the most suitable local model for LocalMind rather than simply selecting the fastest model.
+
+### 9.1 Phase 4.1 — Objective Audit Validation
 
 **Status: Completed**
 
-Implemented:
+The objective audit coverage was independently checked against the final reconciliation CSV.
 
-- Three-model inference benchmark.
-- 50-question academic benchmark.
-- Three repetitions per model.
-- 450 successful responses.
-- Evaluator V3.1.
-- Academic and reasoning rubric evaluation.
-- Human review of all 90 academic responses.
-- Human review of all 54 reasoning responses.
-- Manual audit of 87 flagged objective responses.
-- Reconciliation of all 306 objective responses.
+Verified results:
 
-### Phase 2 — Statistical Validation
+| Validation | Result |
+|---|---:|
+| Total objective decisions | 306 |
+| Human-reviewed decisions | 132 |
+| Automated decisions retained | 174 |
+| Correct decisions | 280 |
+| Incorrect decisions | 26 |
+| Hybrid accuracy | 91.50% |
 
-**Status: Pending**
+The final model-wise results were also verified:
 
-Planned activities:
+| Model | Correct | Accuracy |
+|---|---:|---:|
+| Gemma 2 9B | 98/102 | 96.08% |
+| Phi-3 Mini | 94/102 | 92.16% |
+| Mistral 7B | 88/102 | 86.27% |
 
-- Calculate model-wise standard deviation.
-- Analyze repetition consistency.
-- Calculate confidence intervals.
-- Evaluate accuracy stability.
-- Investigate extraction errors.
-- Perform representative manual audits of unflagged responses.
-- Compare model performance across question categories.
+**Phase 4.1 validation passed.**
 
-### Phase 3 — Hardware and Resource Benchmarking
+### 9.2 Remaining Phase 4 activities
 
-**Status: Pending**
+- Consolidate human-reviewed academic and reasoning scores.
+- Create a unified quality and hardware comparison.
+- Evaluate accuracy, latency, throughput and resource consumption.
+- Examine model suitability for offline academic assistance.
+- Investigate retrieval and embedding model requirements.
+- Select the preferred model or model configuration.
+- Generate the final benchmark report.
+- Export final results in JSON, CSV and Markdown.
 
-Planned measurements:
+No final overall model winner has been declared yet.
 
-- Actual GPU VRAM consumption using NVIDIA monitoring tools.
-- Process-specific RAM consumption.
-- GPU utilization.
-- GPU power consumption.
-- Cold-start model loading time.
-- Warm-start model loading time.
-- Time to first token (TTFT).
-- Generation throughput.
-- Response latency.
-- Resource consumption under comparable conditions.
+## 10. Current Model Comparison
 
-### Phase 4 — Final Benchmark Analysis and Reporting
+The following table summarizes the currently established results.
 
-**Status: Pending**
+| Metric | Gemma 2 9B | Phi-3 Mini | Mistral 7B |
+|---|---:|---:|---:|
+| Hybrid objective accuracy | **96.08%** | 92.16% | 86.27% |
+| Academic overall benchmark | \- | \- | \- |
+| Human-reviewed reasoning | **91.94** | 90.56 | 71.11 |
+| Warm throughput | 28.41 tok/s | **88.15 tok/s** | 51.57 tok/s |
+| Cold throughput | 27.19 tok/s | **84.48 tok/s** | 44.98 tok/s |
+| Peak runner RAM | 1,992.47 MB | 583.76 MB | **546.20 MB** |
+| Peak system-wide GPU VRAM | 6,338.62 MB | **3,966.62 MB** | 5,066.62 MB |
 
-Planned deliverables:
+The academic overall score is available for the combined set of manually reviewed academic responses, but a verified model-wise academic breakdown has not yet been incorporated into this table.
 
-- Final model comparison.
-- Accuracy and reasoning charts.
-- Inference performance charts.
-- Resource utilization comparison.
-- Model stability analysis.
-- Final benchmark report.
-- CSV and JSON exports.
-- Research methodology documentation.
-- Limitations and future improvements.
+Current observations:
 
-### Phase 5 — LocalMind AI Assistant Development
+- Gemma 2 9B leads in hybrid objective accuracy and human-reviewed reasoning.
+- Phi-3 Mini leads in measured inference speed and has the lowest system-wide GPU VRAM peak in the recorded tests.
+- Mistral 7B offers intermediate throughput but has lower objective and reasoning scores in this benchmark.
 
-**Status: Future development**
+These results do not establish a final winner. Model selection requires the completed Phase 4 analysis and, ultimately, application-specific retrieval evaluation.
 
-The next major objective is to turn the benchmarking platform into a practical local AI assistant.
+## 11. Current Project Structure
 
-Planned capabilities:
-
-- Local model selection.
-- Academic question answering.
-- Concept explanation.
-- Programming assistance.
-- Conversation interface.
-- Local document interaction.
-- Model performance monitoring.
-- Offline inference.
-- Configurable inference parameters.
-
-### Phase 6 — Integration, Optimization and Final Demonstration
-
-**Status: Future development**
-
-Final activities:
-
-- Integrate the assistant with the benchmark engine.
-- Build an interactive model comparison dashboard.
-- Optimize local inference.
-- Improve user experience.
-- Validate offline operation.
-- Test reliability and performance.
-- Prepare final project documentation and demonstration.
-
----
-
-## 9. Current Project Structure
-
-The following represents the main benchmark artifacts created so far.
+Main benchmark artifacts:
 
 ```text
 LocalMind/
 │
-├── .gitignore
+├── README.md
 │
 ├── backend/
 │   ├── benchmarking/
 │   │   ├── benchmark_engine.py
 │   │   ├── benchmark_runner.py
 │   │   ├── evaluator_v3_1.py
-│   │   └── reconcile_objective_audit.py
+│   │   ├── phase3_resource_monitor.py
+│   │   ├── phase2_objective_statistics.py
+│   │   ├── phase2_paired_comparison.py
+│   │   └── reconcile_objective_audit_v2.py
 │   │
 │   ├── datasets/
 │   │   ├── academic_benchmark_v2.json
@@ -355,47 +488,79 @@ LocalMind/
 │   │   └── reasoning_rubrics_v2.json
 │   │
 │   └── results/
+│       ├── multi_model/
+│       │   └── localmind_complete_450.jsonl
+│       │
 │       └── evaluations_v3_1_full/
 │           ├── 20261212_135111_evaluations_v3_1.json
-│           ├── human_review_*.csv
-│           ├── objective_reconciliation_306.csv
-│           ├── objective_reconciliation_summary.json
-│           └── objective_reconciliation_model_summary.csv
+│           ├── objective_reconciliation_306_v2.csv
+│           ├── objective_reconciliation_v2_summary.json
+│           ├── objective_reconciliation_v2_model_summary.csv
+│           └── human_review_*.csv
 │
-└── README.md
+└── results/
+    └── phase3_hardware/
+        └── consolidated/
+            ├── phase3_hardware_consolidated.json
+            ├── phase3_hardware_comparison.csv
+            └── PHASE3_REPORT.md
 ```
 
-Additional frontend and application components will be documented as they are implemented.
+This is a representative structure of the main benchmark artifacts; additional scripts, backups and intermediate reports are maintained separately.
 
-## 10. Research Integrity and Limitations
+## 12. Research Integrity and Limitations
 
-The current benchmark has several limitations that must be addressed before making final research claims.
+The current benchmark has several limitations:
 
-1. The 219 unflagged objective responses have not all been manually verified.
-2. Automated exact-answer and numeric extraction can produce false negatives or ambiguous matches.
-3. System-wide memory deltas are not equivalent to process-specific model memory consumption.
-4. Near-zero VRAM deltas may occur when model memory is already included in the measurement baseline.
-5. Cold-start and warm-start measurements require separate analysis.
-6. The benchmark contains 50 questions and should not be treated as a universal measure of LLM capability.
-7. The academic and reasoning scores are manually evaluated using the current rubric definitions and should be interpreted within that scope.
+1. The benchmark contains 50 questions and should not be treated as a universal measure of LLM capability.
+2. The 174 remaining objective decisions retain automated scores and have not all been manually verified.
+3. The 45-record sample audit does not prove that all remaining automated decisions are correct.
+4. Automated answer extraction can produce false negatives or ambiguous matches.
+5. Statistical confidence intervals are based on only 34 objective question clusters per model.
+6. Paired comparison intervals are exploratory and unadjusted for multiple testing.
+7. Phase 3 cold and warm hardware measurements are single-run observations.
+8. System-wide GPU measurements are not equivalent to process-specific model memory consumption.
+9. Generation throughput does not measure document retrieval performance.
+10. The current benchmark does not establish which model performs best on a complete retrieval-augmented generation (RAG) workload.
 
-The project will maintain separate accuracy, reasoning, speed, stability, and resource metrics instead of prematurely combining them into an arbitrary weighted score.
+The project will maintain separate accuracy, reasoning, speed, stability and resource metrics rather than prematurely combining them into an arbitrary weighted score.
 
-## 11. Final Project Objective
+## 13. Future Development — LocalMind AI Assistant
 
-The intended final product is a complete local AI ecosystem consisting of:
+The next major objective is to turn the benchmarking platform into a practical offline academic assistant.
+
+Planned capabilities:
+
+- Local model selection.
+- Academic question answering.
+- Concept explanation.
+- Programming assistance.
+- Local document ingestion and processing.
+- Semantic search across local documents.
+- Local embedding models.
+- Retrieval-augmented generation (RAG).
+- Source-grounded responses.
+- Conversation interface.
+- Configurable inference parameters.
+- Offline operation without cloud AI APIs.
+
+The retrieval system will require separate evaluation of embedding quality, retrieval accuracy, chunking, reranking, citation correctness and grounded answer generation.
+
+## 14. Final Project Objective
+
+The intended final product consists of four major components:
 
 **A. Local AI Assistant**
 
-A privacy-focused academic assistant that runs locally, supports learning and programming, and operates without requiring cloud AI APIs.
+A privacy-focused academic assistant that runs locally and supports learning, programming and document-based question answering.
 
 **B. Benchmarking Engine**
 
-A reproducible evaluation framework capable of testing multiple local LLMs using standardized datasets, multiple repetitions, automated scoring, and manual verification.
+A reproducible evaluation framework capable of testing local LLMs using standardized datasets, multiple repetitions, automated scoring and manual verification.
 
 **C. Performance Dashboard**
 
-An interactive interface that compares models across:
+An interactive interface comparing models across:
 
 - Accuracy.
 - Academic understanding.
@@ -409,32 +574,28 @@ An interactive interface that compares models across:
 
 **D. Model Selection System**
 
-A transparent model comparison mechanism that helps users choose the most appropriate local model based on their task and hardware constraints.
+A transparent comparison mechanism that identifies suitable local models based on task requirements and hardware constraints.
 
 ---
 
-## 12. Current Status Summary
+## 15. Current Project Status
 
-| Area | Status |
+| Phase / Component | Status |
 |---|---|
-| Local model setup | Completed |
-| Multi-model inference | Completed |
-| 450-response dataset | Completed |
-| Evaluator V3.1 | Completed |
-| Academic human review | Completed |
-| Reasoning human review | Completed |
-| Objective manual audit | Completed |
-| Objective reconciliation | Completed |
-| Statistical validation | Pending |
-| Hardware benchmarking | Pending |
-| Final benchmark report | Pending |
-| AI assistant implementation | Future development |
-| Dashboard and integration | Future development |
-| Final demonstration | Future development |
+| Phase 1 — Multi-model benchmarking | Completed |
+| Phase 2 — Statistical validation | Completed |
+| Phase 3 — Hardware benchmarking | Completed |
+| Phase 4.1 — Objective audit validation | Completed |
+| Phase 4.2 — Human-reviewed quality consolidation | Pending |
+| Phase 4.3 — Unified model comparison | Pending |
+| Phase 4.4 — Final model selection | Pending |
+| Phase 4.5 — Final benchmark report | Pending |
+| Phase 5 — Local AI assistant development | Planned |
+| Phase 6 — Integration and optimization | Planned |
 
-**Current milestone:** Phase 1 completed — 450-response multi-model evaluation and human-review reconciliation.
+**Current milestone:** Phase 4.1 completed — objective audit coverage verified across 306 decisions.
 
-**Next milestone:** Statistical validation, followed by hardware benchmarking.
+**Next milestone:** Phase 4.2 — consolidate human-reviewed academic and reasoning quality scores.
 
 **Long-term vision:** A fully local, privacy-preserving AI academic assistant combined with a reproducible multi-model benchmarking and performance analysis platform.
 
