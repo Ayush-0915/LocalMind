@@ -1,42 +1,44 @@
 # StudyBuddy
 
-**A private, locally run AI study assistant for learning with your own notes.**
+> **Study smarter, not harder.** Your personal AI study space, running locally on your computer.
 
-StudyBuddy is a Streamlit app that connects only to [Ollama](https://ollama.com/) running on your computer. Ask questions, explore concepts, work through problems, summarize notes, or generate a quiz using a locally installed language model. No hosted app or online model service is used.
+StudyBuddy is a Streamlit app for asking questions, working through problems, and revising with your own notes. It connects to a language model running locally through [Ollama](https://ollama.com/). No hosted app or online AI service is involved.
 
-## Features
+## What you can do
 
-- **Five study modes:** Ask a Doubt, Explain Concept, Summarize Notes, Solve Problem, and Generate Quiz.
-- **Chat with notes and photos:** Upload PDF, TXT, or Markdown notes for local text search, or attach JPG, PNG, and WebP photos to a prompt. Photo understanding requires a vision-capable Ollama model. Photos are sent only for that reply and are not saved in chat history; each photo can be up to 10 MB.
-- **Choose your local model:** Select from chat-capable Ollama models installed on your computer.
-- **Compare models:** Run the same five-question benchmark against selected models and review answer time, generation speed, memory use, and a simple keyword score.
-- **Chat history:** Reopen or delete saved conversations from the sidebar.
-- **Offline operation:** Model requests go only to Ollama on `127.0.0.1`; the app does not configure a cloud AI API.
+- **Pick a study mode:** Ask a Doubt, Explain Concept, Summarize Notes, Solve Problem, or Generate Quiz.
+- **Bring your own materials:** Search PDF, TXT, and Markdown notes, or attach photos to a prompt.
+- **Choose your model:** Switch between chat-capable Ollama models installed on your computer.
+- **Keep your chats organized:** Reopen or delete conversations from the sidebar. Each account has its own chat history.
+- **Compare models:** Run the built-in five-question benchmark and compare response time, speed, memory, and a basic keyword score.
+
+Photo uploads support JPG, JPEG, PNG, and WebP files up to 10 MB each. They require a vision-capable model, are sent only to your local Ollama service for that reply, and are not saved in chat history.
 
 ## Requirements
 
 - Python 3.10 or later
-- [Ollama](https://ollama.com/download) installed and running
-- At least one Ollama chat model downloaded (the examples below use `qwen3.5:4b`)
+- [Ollama](https://ollama.com/download)
+- A chat-capable Ollama model (the setup below uses `qwen3.5:4b`)
 
-Model storage and performance depend on the model you choose and your computer's available memory.
+Model speed and memory use depend on your computer and the model you choose.
 
-## Setup
+## Get started
 
-Clone the repository and open a terminal in the project directory:
+### 1. Get the project
 
-```bash
+```powershell
 git clone https://github.com/Ayush-0915/LocalMind.git
 cd LocalMind
 ```
 
-Create and activate a virtual environment:
+### 2. Create a Python environment
 
 **Windows PowerShell**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
 **macOS / Linux**
@@ -44,59 +46,71 @@ python -m venv .venv
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-On Windows, Ollama Desktop usually starts its local server automatically. If it is not already running, start it in a terminal and keep that terminal open:
+### 3. Start Ollama and download a model
 
-```powershell
+Ollama Desktop may already be running. If it is not, open a terminal and start the local Ollama server:
+
+```text
 ollama serve
 ```
 
-Install the Python dependencies and download the model:
+Keep it running. In another terminal, download the example model:
 
-```powershell
-python -m pip install -r requirements.txt
+```text
 ollama pull qwen3.5:4b
 ```
 
-If you want to compare multiple models, download additional models with `ollama pull <model-name>`.
+You can download other models with `ollama pull <model-name>`. The model must be installed locally before you can select it in StudyBuddy.
 
-## Start StudyBuddy
+### 4. Launch StudyBuddy
 
-With Ollama running, open a second terminal in the project folder, activate the virtual environment, and run StudyBuddy:
+Open a terminal in the project folder, activate the virtual environment if needed, and run:
+
+**Windows PowerShell**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select an installed model in the sidebar, choose a study mode, and ask a question. Upload notes or photos using the attachment button in the chat input.
+**macOS / Linux**
 
-To compare models, open **Compare**, choose installed models, and select **Run benchmark**. A run can take several minutes, depending on the models and hardware.
+```bash
+source .venv/bin/activate
+streamlit run app.py
+```
 
-## Login screen
+Open the local address Streamlit prints (usually [http://localhost:8501](http://localhost:8501)). Sign in or create an account, choose a model and study mode, then start chatting.
 
-On the first launch, choose **Create account** to register an email and password. Then sign in with those credentials. New accounts are saved locally, duplicate email addresses are rejected, and an incorrect email/password combination cannot open the app. Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, never as plaintext. Use a password at least 8 characters long.
+## Privacy and local data
 
-Each account gets a separate chat-history folder. Signing out clears the active account from the app session. Existing chats from before account support are copied to the first account created; other accounts cannot see them.
+- Model requests go to Ollama at `127.0.0.1`; StudyBuddy does not connect to a hosted AI API.
+- After setup, prompts and uploaded photos are processed by the local model on your computer.
+- Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, not plaintext.
+- Account data is stored in `data/accounts.sqlite3`; each account's conversations are stored under `chats/<account-id>/`.
+- Benchmark results are stored in `benchmark.json`.
+- These runtime files are excluded from Git. Back up `data/` and `chats/` if you want to keep them.
 
-This project is configured for local use on the same computer (`127.0.0.1`). The account system is not a substitute for production authentication or protection against other users with direct access to the computer and its files.
+Initial setup needs internet access to install Python packages and download Ollama models. Once those are installed, you can use the app and model locally.
 
-## Notes and limitations
+## A few things to know
 
-- PDF support extracts embedded text. Scanned or handwritten PDFs are not OCR-processed.
-- Notes are searched locally using keyword relevance. Search quality depends on the words used in your question and notes.
-- The benchmark's keyword score is a basic indicator, not a measure of answer correctness or overall quality. Review model responses yourself.
-- Local models can make mistakes. Verify important answers, calculations, and references against trusted sources.
-- First-time setup requires downloading Python packages and Ollama models. Once installed, the app's model requests are sent only to the local Ollama service.
-- There is no password-reset flow yet. Keep your account password safe.
+- Scanned or handwritten PDFs are not OCR-processed; PDF support extracts embedded text.
+- Notes are searched locally with keyword relevance, so search quality depends on the words in your question and notes.
+- The benchmark keyword score is only a basic comparison, not a measure of answer correctness.
+- Local AI models can make mistakes. Double-check important answers, calculations, and references.
+- Photo understanding requires a vision-capable Ollama model.
+- There is no password-reset flow yet. Keep your password safe.
+- This is a local-use project, not a production authentication system. Other people with access to your computer may also access its files.
 
-## Local data
+## Run the tests
 
-- Account credentials (salted password hashes) are stored in `data/accounts.sqlite3`.
-- Conversation history is stored under `chats/<account-id>/`.
-- Model benchmark results are stored in `benchmark.json`.
-- These runtime data files are excluded from Git by `.gitignore`. Back up `data/` and `chats/` if you need to preserve accounts and conversations.
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Built with
 
@@ -106,7 +120,7 @@ This project is configured for local use on the same computer (`127.0.0.1`). The
 - [Requests](https://requests.readthedocs.io/)
 - [pypdf](https://pypdf.readthedocs.io/)
 
-## Author
+## About the developer
 
 **Ayush Singh** — B.Tech AI & ML Engineering, Sage University, Indore
 
