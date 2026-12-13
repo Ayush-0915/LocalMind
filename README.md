@@ -7,7 +7,7 @@ StudyBuddy is a Streamlit app that connects to [Ollama](https://ollama.com/) run
 ## Features
 
 - **Five study modes:** Ask a Doubt, Explain Concept, Summarize Notes, Solve Problem, and Generate Quiz.
-- **Chat with your notes:** Upload PDF, TXT, or Markdown files. StudyBuddy extracts text and searches relevant passages with a lightweight BM25 index—no embedding model required. Answers can refer to the source passages.
+- **Chat with notes and photos:** Upload PDF, TXT, or Markdown notes for local text search, or attach JPG, PNG, and WebP photos to a prompt. Photo understanding requires a vision-capable Ollama model. Photos are sent only for that reply and are not saved in chat history; each photo can be up to 10 MB.
 - **Choose your local model:** Select from chat-capable Ollama models installed on your computer.
 - **Compare models:** Run the same five-question benchmark against selected models and review answer time, generation speed, memory use, and a simple keyword score.
 - **Chat history:** Reopen or delete saved conversations from the sidebar.
@@ -63,7 +63,7 @@ From the project directory, with your virtual environment activated:
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select a model in the sidebar, choose a study mode, and ask a question. Upload notes using the sidebar uploader or the chat input.
+Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select a model in the sidebar, choose a study mode, and ask a question. Upload notes or photos using the attachment button in the chat input.
 
 To compare models, open **Compare**, choose installed models, and select **Run benchmark**. A run can take several minutes, depending on the models and hardware.
 

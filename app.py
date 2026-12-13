@@ -28,6 +28,8 @@ PORTFOLIO = ""  # e.g. "https://your-site.com"
 OLLAMA = "http://127.0.0.1:11434"
 SCORES = Path(__file__).parent / "comparisons.json"
 CHATS_ROOT = Path(__file__).parent / "chats"
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
 BASE = ("You are StudyBuddy, a patient tutor for college students. Use simple language and "
         "reply in the language the student writes in. If you are not sure, say so. Never invent "
@@ -67,8 +69,10 @@ CSS = """
     radial-gradient(ellipse 90% 18% at 25% 68%, rgba(139,92,246,.28), transparent 70%),
     radial-gradient(ellipse 60% 40% at 100% 55%, rgba(139,92,246,.22), transparent 70%),
     #0E0A24; color: #EDEBFF;}
-[data-testid="stBottom"] > div, [data-testid="stHeader"] {background: transparent;}
-.block-container {max-width: 1150px; padding-top: 2.5rem;}
+[data-testid="stHeader"] {background: transparent;}
+[data-testid="stBottom"] {z-index: 1000; background: #0E0A24;}
+[data-testid="stBottom"] > div {background: #0E0A24; padding-bottom: .5rem;}
+.block-container {max-width: 1150px; padding-top: 2.5rem; padding-bottom: 7rem;}
 .stApp h1, .stApp h2, .stApp h3, .stMain p, .stMain li, .stMain label {color: #EDEBFF;}
 
 .hero {position: relative; overflow: hidden; border: 1px solid #5B3FA8; border-radius: 22px;
@@ -98,16 +102,21 @@ CSS = """
 
 [data-testid="stChatMessage"] {background: rgba(34,24,78,.72); border: 1px solid #44328E;
        border-radius: 16px; padding: 1rem 1.2rem;}
+[data-testid="stChatInput"] {position: relative; z-index: 1001; background: #0E0A24;}
 [data-testid="stChatInput"] > div {background: #1B1442; border: 1px solid #5B3FA8;
-       border-radius: 18px; min-height: 4.2rem;}
+       border-radius: 18px; min-height: 4.2rem; box-shadow: 0 -12px 24px rgba(14,10,36,.9);}
+[data-testid="stChatInput"] button[aria-label="Upload files"] {
+       color: #fff; background: #6D28D9; border: 1px solid #A855F7; border-radius: 12px;}
+[data-testid="stChatInput"] button[aria-label="Upload files"]:hover {background: #7C3AED;}
 [data-testid="stChatInput"] textarea {color: #EDEBFF;}
+[data-testid="stChatInput"] textarea::placeholder {color: #B7AFE0; opacity: 1;}
 [data-testid="stExpander"] details {background: rgba(30,21,70,.7); border: 1px solid #3A2C78;}
 .stApp a[data-testid^="stBaseLinkButton"] {background: linear-gradient(180deg, #9B4DFF, #6D28D9);
        border: 1px solid #9F6BFF; color: #fff;}
 .stApp a[data-testid^="stBaseLinkButton"] p {color: #fff;}
 .stApp a[data-testid^="stBaseLinkButton"]:hover {filter: brightness(1.15);}
 .stMain em {color: #C26BFF; font-style: normal;}
-.profile {display: flex; gap: 2.5rem; align-items: center; padding: 2rem; border-radius: 22px;
+.profile {display: flex; gap: 2.5rem; align-items: flex-start; padding: 2rem; border-radius: 22px;
        border: 1px solid #5B3FA8; background: rgba(34,24,78,.75); margin-bottom: 1.5rem;}
 .frame {box-sizing: border-box; flex: 0 0 230px; width: 230px; height: 230px;
        display: flex; align-items: center; justify-content: center; padding: 12px;
@@ -151,7 +160,11 @@ CSS = """
        padding: .4rem .7rem; align-self: flex-start;}
 .card h4 {margin: 0; padding: 0; color: #fff;}
 .stMain .card p {margin: .3rem 0 0; font-size: .9rem;}
-@media (max-width: 900px) {.profile {flex-direction: column;} .tag.right {float: none;}}
+@media (max-width: 900px) {
+    .profile {flex-direction: column; align-items: stretch;}
+    .frame {align-self: center;}
+    .tag.right {float: none;}
+}
 </style>
 """
 
@@ -557,8 +570,6 @@ with st.sidebar:
     st.button("New Chat", icon=":material/add:", on_click=lambda: open_chat(new_id()),
               type="primary", width="stretch")
     mode = st.radio("Study Modes", list(MODES), format_func=lambda m: f"{ICONS[m]} {m}")
-    files = st.file_uploader("My Resources: Upload Notes", type=["pdf", "txt", "md"],
-                             accept_multiple_files=True)
     saved = sorted((f.stem for f in account_chats().glob("*.json")), reverse=True)
     if saved:
         st.caption("Chat History")
@@ -577,16 +588,6 @@ with st.sidebar:
 about_button()
 
 index = None
-if files:
-    docs = []
-    for f in files:
-        f.seek(0)
-        docs += read_file(f.name, f)
-    index = NotesIndex(docs)
-    if index.chunks:
-        st.sidebar.success(f"{len(index.chunks)} note sections loaded")
-    else:
-        st.sidebar.warning("No text found. Scanned PDFs are not supported yet.")
 
 messages = st.session_state.messages
 AVATARS = {"user": ":material/person:", "assistant": ":material/neurology:"}
@@ -608,18 +609,34 @@ def stream(payload):
                 yield data.get("message", {}).get("content", "")
 
 
-sent = st.chat_input("Ask a doubt, upload notes, or type a topic...",
-                     accept_file="multiple", file_type=["pdf", "txt", "md"])
+sent = st.chat_input("Ask a doubt, attach notes or a photo...",
+                     accept_file="multiple",
+                     file_type=["pdf", "txt", "md", "jpg", "jpeg", "png", "webp"])
 typed = None
+uploaded_images = []
 if sent:
     attached = st.session_state.setdefault("attached", {})
     for f in sent.files:
-        attached[f.name] = read_file(f.name, f)
-    typed = sent.text or ("Summarise the attached notes" if sent.files else None)
+        if Path(f.name).suffix.lower() in IMAGE_EXTENSIONS:
+            image_data = f.getvalue()
+            if len(image_data) > MAX_IMAGE_SIZE:
+                st.error(f"{f.name} is too large. Images must be 10 MB or smaller.")
+                st.stop()
+            uploaded_images.append((f.name, image_data))
+        else:
+            f.seek(0)
+            attached[f.name] = read_file(f.name, f)
+    if sent.text:
+        typed = sent.text
+    elif uploaded_images and attached:
+        typed = "Summarise the attached notes and describe the attached photo(s)."
+    elif uploaded_images:
+        typed = "Describe the attached photo(s)."
+    elif sent.files:
+        typed = "Summarise the attached notes."
 attached_docs = [d for docs in st.session_state.get("attached", {}).values() for d in docs]
 if attached_docs:
-    extra = attached_docs + (docs if files else [])
-    index = NotesIndex(extra)
+    index = NotesIndex(attached_docs)
     st.caption("📎 Attached: " + ", ".join(st.session_state.attached))
 picked = None
 welcome = st.empty()
@@ -631,7 +648,16 @@ if not messages and not typed:
                 picked = text
 if question := typed or picked:
     welcome.empty()
-    st.chat_message("user", avatar=AVATARS["user"]).markdown(question)
+    display_question = question
+    if uploaded_images:
+        photo_names = ", ".join(name for name, _ in uploaded_images)
+        display_question += f"\n\n📷 Attached photo(s): {photo_names}"
+    with st.chat_message("user", avatar=AVATARS["user"]):
+        st.markdown(display_question)
+        for name, image_data in uploaded_images:
+            st.image(image_data, caption=name, width=220)
+        if uploaded_images:
+            st.caption("Photos are sent to your local model for this reply and are not saved in chat history.")
     system = f"{BASE}\n\nTask: {MODES[mode]}"
     hits = []
     if index and index.chunks:
@@ -643,10 +669,16 @@ if question := typed or picked:
         system += ("\n\nThe text below was extracted from the files the student uploaded, so you can "
                    "read them. Use these notes first and cite the [label]. If they do not cover the "
                    f"question, say so before using general knowledge.\n\n{notes}")
+    user_turn = {"role": "user", "content": question}
+    if uploaded_images:
+        user_turn["images"] = [
+            base64.b64encode(image_data).decode("ascii")
+            for _, image_data in uploaded_images
+        ]
     payload = {
         "model": model,
         "messages": [{"role": "system", "content": system}, *[{"role": m["role"], "content": m["content"]} for m in messages[-6:]],
-                     {"role": "user", "content": question}],
+                     user_turn],
         "stream": True,
         "think": False,
         "options": {"temperature": 0.3, "num_ctx": 8192},
@@ -656,8 +688,10 @@ if question := typed or picked:
             answer = st.write_stream(stream(payload))
         except (requests.RequestException, RuntimeError) as e:
             st.error(f"Model error: {e}")
+            if uploaded_images:
+                st.info("Photo understanding requires a vision-capable Ollama model.")
             st.stop()
-    messages += [{"role": "user", "content": question}, {"role": "assistant", "content": answer,
+    messages += [{"role": "user", "content": display_question}, {"role": "assistant", "content": answer,
                   "notes": "; ".join(dict.fromkeys(l for l, _ in hits))}]
     save_chat(st.session_state.chat_id, messages)
     st.rerun()  # refresh the saved-chats list
