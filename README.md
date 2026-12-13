@@ -1,25 +1,97 @@
-# StudyBuddy: offline study assistant
+# StudyBuddy
 
-## Setup (internet needed only once)
-1. Install Python 3.10+ and Ollama (https://ollama.com/download).
-2. Download a model:
-   - 8 GB RAM or more: `ollama pull qwen3.5:4b`
-   - Weaker laptop: `ollama pull qwen3.5:2b`
-3. In this folder: `pip install -r requirements.txt`
+**A private, locally run AI study assistant for learning with your own notes.**
 
-## Run (works without internet)
-    streamlit run app.py
+StudyBuddy is a Streamlit app that connects to [Ollama](https://ollama.com/) running on your computer. Ask questions, explore concepts, work through problems, summarize notes, or generate a quiz using a locally installed language model.
 
-Open http://localhost:8501, pick a mode, and upload your notes.
+## Features
 
-## Limits
-- Small models make mistakes, especially in maths. Check answers against your textbook.
-- Scanned or handwritten PDFs are not read (needs OCR).
-- Notes search matches keywords, so use the same terms as your notes.
+- **Five study modes:** Ask a Doubt, Explain Concept, Summarize Notes, Solve Problem, and Generate Quiz.
+- **Chat with your notes:** Upload PDF, TXT, or Markdown files. StudyBuddy extracts text and searches relevant passages with a lightweight BM25 index—no embedding model required. Answers can refer to the source passages.
+- **Choose your local model:** Select from chat-capable Ollama models installed on your computer.
+- **Compare models:** Run the same five-question benchmark against selected models and review answer time, generation speed, memory use, and a simple keyword score.
+- **Chat history:** Reopen or delete saved conversations from the sidebar.
+- **Local-first operation:** Model requests go to the Ollama service on `127.0.0.1`; the app does not configure a cloud AI API.
 
-## Roadmap
-1. Test with 30-50 real questions from your syllabus and note the wrong answers.
-2. Add OCR and semantic (embedding) search.
-3. Finance and healthcare modes, each with its own trusted documents. Healthcare should
-   give general information only, with no diagnosis or dosing, and point to a doctor.
-4. Fine-tune (LoRA) only if prompts and notes are not enough.
+## Requirements
+
+- Python 3.10 or later
+- [Ollama](https://ollama.com/download) installed and running
+- At least one Ollama chat model downloaded (the examples below use `qwen3.5:4b`)
+
+Model storage and performance depend on the model you choose and your computer's available memory.
+
+## Setup
+
+Clone the repository and open a terminal in the project directory:
+
+```bash
+git clone https://github.com/Ayush-0915/LocalMind.git
+cd LocalMind
+```
+
+Create and activate a virtual environment:
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the Python dependencies and download a model:
+
+```bash
+python -m pip install -r requirements.txt
+ollama pull qwen3.5:4b
+```
+
+Ollama must be running before you start the app. If you want to compare multiple models, download additional models with `ollama pull <model-name>`.
+
+## Run
+
+From the project directory, with your virtual environment activated:
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select a model in the sidebar, choose a study mode, and ask a question. Upload notes using the sidebar uploader or the chat input.
+
+To compare models, open **Compare**, choose installed models, and select **Run benchmark**. A run can take several minutes, depending on the models and hardware.
+
+## Notes and limitations
+
+- PDF support extracts embedded text. Scanned or handwritten PDFs are not OCR-processed.
+- Notes are searched locally using keyword relevance. Search quality depends on the words used in your question and notes.
+- The benchmark's keyword score is a basic indicator, not a measure of answer correctness or overall quality. Review model responses yourself.
+- Local models can make mistakes. Verify important answers, calculations, and references against trusted sources.
+- First-time setup requires downloading Python packages and Ollama models. Once installed, the app's model requests are sent to the local Ollama service.
+
+## Local data
+
+- Conversation history is stored in `chats/`.
+- Model benchmark results are stored in `benchmark.json`.
+- These runtime data files are excluded from Git by `.gitignore`.
+
+## Built with
+
+- [Python](https://www.python.org/)
+- [Streamlit](https://streamlit.io/)
+- [Ollama](https://ollama.com/)
+- [Requests](https://requests.readthedocs.io/)
+- [pypdf](https://pypdf.readthedocs.io/)
+
+## Author
+
+**Ayush Singh** — B.Tech AI & ML Engineering, Sage University, Indore
+
+- [GitHub](https://github.com/Ayush-0915)
+- [LinkedIn](https://www.linkedin.com/in/ayush-singh-0915ap/)

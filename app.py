@@ -1,4 +1,6 @@
 """StudyBuddy: offline study assistant (Streamlit + Ollama)."""
+import base64
+import html
 import json
 from datetime import datetime
 from pathlib import Path
@@ -8,10 +10,15 @@ import streamlit as st
 
 from rag import NotesIndex, read_file
 
-# ===== Change this one line to change the background colour =====
-BACKGROUND = "linear-gradient(160deg, #E8E4FF, #E3F2FF)"
+# ===== Your details: paste your links between the quotes =====
+MY_NAME = "Ayush Singh"
+MY_ROLE = "B.Tech AI & ML Engineering, Sage University, Indore"
+GITHUB = "https://github.com/Ayush-0915"
+LINKEDIN = "https://www.linkedin.com/in/ayush-singh-0915ap/"
+PORTFOLIO = ""  # e.g. "https://your-site.com"
 
 OLLAMA = "http://127.0.0.1:11434"
+SCORES = Path(__file__).parent / "comparisons.json"
 CHATS = Path(__file__).parent / "chats"  # saved only on this computer
 CHATS.mkdir(exist_ok=True)
 
@@ -20,57 +27,146 @@ BASE = ("You are StudyBuddy, a patient tutor for college students. Use simple la
         "facts, formulas or references.")
 
 MODES = {
-    "Ask a doubt": ("Answer in 3-5 short lines. No examples unless the student asks. "
-                    "If the topic has named parts, layers or types, list all of their names. "
-                    "If the student asks for marks or a longer answer, ignore the line limit: "
-                    "2 marks = 3-4 lines; 5 marks = definition, 5-7 points and a short "
-                    "conclusion; 10 marks = detailed answer with headings and a diagram."),
-    "Assignment help": ("Help the student do the assignment themselves: explain the approach, "
-                        "give an outline and work a similar example. Check their attempt if given."),
-    "Exam notes": ("Give revision notes: definition, key points, formulas, one example, "
-                   "and common mistakes."),
-    "Practice paper": ("Make a practice question paper on the topic with 2-mark, 5-mark and "
-                       "10-mark questions. Put a short answer key at the end."),
+    "Ask a Doubt": ("Answer in 3-5 short lines. If the topic has named parts, list all of them. "
+                    "If the student asks for marks or more detail, answer at that length."),
+    "Explain Concept": "Explain the concept step by step in simple words with one example.",
+    "Summarize Notes": "Summarise the notes or text into short headings and key points.",
+    "Solve Problem": ("Solve step by step, explaining why each step is done. For assignments, "
+                      "help the student understand so they can do it themselves."),
+    "Generate Quiz": "Make 5 multiple choice questions on the topic, with the answer key at the end.",
+}
+ICONS = {"Ask a Doubt": ":material/help:", "Explain Concept": ":material/menu_book:",
+         "Summarize Notes": ":material/description:", "Solve Problem": ":material/code:",
+         "Generate Quiz": ":material/trophy:"}
+STARTERS = {
+    "Ask a Doubt": ["What is the OSI model?", "What is overfitting?",
+                    "Stack vs queue?", "What is normalization in DBMS?"],
+    "Explain Concept": ["Explain recursion", "Explain TCP vs UDP",
+                        "Explain normalization", "Explain gradient descent"],
+    "Summarize Notes": ["Summarise my notes", "List the key points",
+                        "List the important definitions", "What should I revise first?"],
+    "Solve Problem": ["How do I approach binary search?", "Solve a recurrence relation",
+                      "Draw an ER diagram for a library", "Find the time complexity of bubble sort"],
+    "Generate Quiz": ["Quiz me on computer networks", "Quiz me on DBMS",
+                      "Quiz me on operating systems", "Quiz me on machine learning"],
 }
 
-ICONS = {"Ask a doubt": "💡", "Assignment help": "📝", "Exam notes": "📖", "Practice paper": "🎯"}
-STARTERS = {
-    "Ask a doubt": ["What is the OSI model?", "What is overfitting?",
-                    "Stack vs queue?", "What is normalization in DBMS?"],
-    "Assignment help": ["How do I approach a binary search program?",
-                        "Outline an assignment on cloud computing",
-                        "How do I draw an ER diagram for a library?",
-                        "Explain how to solve a recurrence relation"],
-    "Exam notes": ["Revision notes on the OSI model", "Revision notes on deadlock",
-                   "Revision notes on SQL joins", "Revision notes on linear regression"],
-    "Practice paper": ["Practice paper on computer networks", "Practice paper on DBMS",
-                       "Practice paper on operating systems", "Practice paper on machine learning"],
-}
+# Change this one line to change the background colour
+BACKGROUND = "radial-gradient(#D8CFBB 1.2px, #FFF7E8 1.2px)"
 
 CSS = """
 <style>
-.stApp, [data-testid="stBottom"] > div {background: __BG__; background-attachment: fixed;}
-[data-testid="stHeader"] {background: transparent;}
-.block-container {max-width: 850px; padding-top: 2.5rem;}
-.hero {background: linear-gradient(120deg, #6D5EF5, #9B5CF6 55%, #EC6EAD); color: #fff;
-       padding: 1.5rem 1.8rem; border-radius: 20px; margin-bottom: 1.2rem;
-       box-shadow: 0 12px 30px rgba(109, 94, 245, .25);}
-.hero h1 {color: #fff; font-size: 1.9rem; margin: 0; padding: 0;}
-.hero p {margin: .3rem 0 0; opacity: .92;}
-[data-testid="stChatMessage"] {background: #fff; border: 1px solid #E7E5F5; border-radius: 18px;
-       padding: 1rem 1.2rem; box-shadow: 0 2px 10px rgba(30, 27, 58, .05);}
-[data-testid="stChatMessage"] p {line-height: 1.7;}
-.stMain .stButton button {min-height: 4.2rem; background: #fff; border: 1px solid #E0DDF5;}
-.stMain .stButton button:hover {border-color: #6D5EF5; transform: translateY(-2px);
-       box-shadow: 0 6px 16px rgba(109, 94, 245, .18);}
+.stApp {background:
+    radial-gradient(ellipse 90% 18% at 25% 68%, rgba(139,92,246,.28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 55%, rgba(139,92,246,.22), transparent 70%),
+    #0E0A24; color: #EDEBFF;}
+[data-testid="stBottom"] > div, [data-testid="stHeader"] {background: transparent;}
+.block-container {max-width: 1150px; padding-top: 2.5rem;}
+.stApp h1, .stApp h2, .stApp h3, .stMain p, .stMain li, .stMain label {color: #EDEBFF;}
+
+.hero {position: relative; overflow: hidden; border: 1px solid #5B3FA8; border-radius: 22px;
+       padding: 1.6rem 2rem; margin-bottom: 1.2rem;
+       background: linear-gradient(110deg, #1A1240, #2A1A5E 70%, #3B2175);}
+.hero h1 {font-size: 2.5rem; margin: 0; padding: 0; color: #fff;}
+.hero h1 b {color: #A855F7;}
+.hero p {margin: .2rem 0 1rem;}
+.chip {display: inline-block; margin: 0 .5rem .3rem 0; padding: .35rem .9rem; border-radius: 99px;
+       border: 1px solid #4B3A8C; background: rgba(20,14,50,.6); font-size: .85rem;}
+.art {position: absolute; right: 1rem; bottom: 0; width: 210px; opacity: .95;}
+@media (max-width: 1100px) {.art {display: none;}}
+
+[data-testid="stSidebar"] {background: #100C28; border-right: 1px solid #2C2260;}
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span
+       {color: #EDEBFF;}
+.brand {font-size: 1.35rem; font-weight: 800; color: #fff;}
+.brand small {display: block; font-size: .8rem; font-weight: 400; color: #B7AFE0;}
+.stApp button[data-testid="stBaseButton-secondary"] {background: rgba(40,28,90,.55);
+       border: 1px solid #3A2C78; color: #EDEBFF;}
+.stApp button[data-testid="stBaseButton-primary"] {border: 1px solid #9F6BFF; color: #fff;
+       background: linear-gradient(180deg, #9B4DFF, #6D28D9);}
+.stApp button[data-testid="stBaseButton-tertiary"] {color: #EDEBFF;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {width: 100%; padding: .3rem .6rem;
+       border-radius: 10px;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background: #2E1B66;}
+
+[data-testid="stChatMessage"] {background: rgba(34,24,78,.72); border: 1px solid #44328E;
+       border-radius: 16px; padding: 1rem 1.2rem;}
+[data-testid="stChatInput"] > div {background: #1B1442; border: 1px solid #5B3FA8;
+       border-radius: 18px; min-height: 4.2rem;}
+[data-testid="stChatInput"] textarea {color: #EDEBFF;}
+[data-testid="stExpander"] details {background: rgba(30,21,70,.7); border: 1px solid #3A2C78;}
+.stApp a[data-testid^="stBaseLinkButton"] {background: linear-gradient(180deg, #9B4DFF, #6D28D9);
+       border: 1px solid #9F6BFF; color: #fff;}
+.stApp a[data-testid^="stBaseLinkButton"] p {color: #fff;}
+.stApp a[data-testid^="stBaseLinkButton"]:hover {filter: brightness(1.15);}
+.stMain em {color: #C26BFF; font-style: normal;}
+.profile {display: flex; gap: 2.5rem; align-items: center; padding: 2rem; border-radius: 22px;
+       border: 1px solid #5B3FA8; background: rgba(34,24,78,.75); margin-bottom: 1.5rem;}
+.frame {box-sizing: border-box; flex: 0 0 230px; width: 230px; height: 230px;
+       display: flex; align-items: center; justify-content: center; padding: 12px;
+       border-radius: 45% 55% 50% 50%;
+       background: linear-gradient(140deg, #A855F7, #5B21B6);}
+.face {box-sizing: border-box; display: block; width: 206px; height: 206px;
+       object-fit: cover; object-position: 50% 28%; border-radius: 30px;
+       border: 3px solid #fff; box-shadow: 0 0 25px #A855F7;}
+.initials {display: flex; align-items: center; justify-content: center; font-size: 4rem;
+       font-weight: 800; color: #fff; background: #2A1A5E;}
+.bio {flex: 1; min-width: 0;}
+.tag {display: inline-block; border: 1px solid #7C4DDB; border-radius: 99px; padding: .2rem .9rem;
+       font-size: .85rem; font-weight: 700;}
+.tag.right {float: right;}
+.name {font-size: 2.8rem; font-weight: 800; color: #fff; line-height: 1.3;}
+.role {margin-bottom: .8rem;}
+.links {display: flex; flex-wrap: wrap; gap: 1rem;}
+.stApp a.link {flex: 1; min-width: 170px; display: flex; gap: .8rem; align-items: center;
+       padding: .8rem 1.2rem; border-radius: 14px; border: 1px solid #8B5CF6; color: #fff;
+       text-decoration: none; font-weight: 700; background: rgba(76,46,143,.45);}
+.stApp a.link span {margin-left: auto;}
+.stApp a.link:hover {background: #6D28D9;}
+.section {font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;}
+.cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem;}
+.card {display: flex; gap: 1rem; padding: 1.2rem; border-radius: 18px; border: 1px solid #4B3A8C;
+       background: rgba(34,24,78,.75);}
+.card i {font-style: normal; font-size: 1.7rem; background: #35207A; border-radius: 14px;
+       padding: .4rem .7rem; align-self: flex-start;}
+.card h4 {margin: 0; padding: 0; color: #fff;}
+.stMain .card p {margin: .3rem 0 0; font-size: .9rem;}
+@media (max-width: 900px) {.profile {flex-direction: column;} .tag.right {float: none;}}
 </style>
 """
 
-st.set_page_config(page_title="StudyBuddy", page_icon="📚", layout="centered")
+st.set_page_config(page_title="StudyBuddy", page_icon="🧠", layout="wide")
 st.markdown(CSS.replace("__BG__", BACKGROUND), unsafe_allow_html=True)
-st.markdown('<div class="hero"><h1>📚 StudyBuddy</h1>'
-            '<p>Your private study partner. Runs offline on your laptop.</p></div>',
+ART = ('<svg class="art" viewBox="0 0 220 180" aria-hidden="true">'
+       '<path d="M190 170 V60 L150 28" stroke="#9D7BD8" stroke-width="5" fill="none"/>'
+       '<ellipse cx="190" cy="172" rx="24" ry="6" fill="#9D7BD8"/>'
+       '<path d="M118 44 L152 14 L172 40 Z" fill="#C4A1FF"/>'
+       '<ellipse cx="145" cy="44" rx="27" ry="9" transform="rotate(-24 145 44)" fill="#FFE3B8"/>'
+       '<rect x="60" y="148" width="110" height="24" rx="4" fill="#4C2E8F"/>'
+       '<rect x="70" y="124" width="96" height="24" rx="4" fill="#7C4DDB"/>'
+       '<rect x="64" y="100" width="100" height="24" rx="4" fill="#5B36A8"/>'
+       '<path d="M16 140 h34 l-5 32 h-24 Z" fill="#3A2670"/>'
+       '<path d="M33 140 C30 110 8 112 6 98 C28 96 36 116 33 140 C36 104 52 92 62 96 '
+       'C60 116 42 116 33 140" fill="#4F8F7A"/></svg>')
+st.markdown('<div class="hero">' + ART + '<h1>✨ Study<b>Buddy</b></h1>'
+            '<p>Your private, offline AI study partner.</p>'
+            '<span class="chip">💻 Runs Locally</span><span class="chip">🔒 100% Private</span>'
+            '<span class="chip">📡 Works Offline</span><span class="chip">⚡ Multi-Model</span></div>',
             unsafe_allow_html=True)
+
+
+def system_panel(name):
+    """Memory the model is using right now, as reported by Ollama."""
+    try:
+        loaded = requests.get(f"{OLLAMA}/api/ps", timeout=3).json().get("models", [])
+    except (requests.RequestException, ValueError):
+        loaded = []
+    for m in loaded:
+        if m["name"] == name:
+            vram = m.get("size_vram", 0)
+            st.caption(f"RAM {(m.get('size', 0) - vram) / 1e9:.1f} GB  |  VRAM {vram / 1e9:.1f} GB")
+            return
+    st.caption("Model loads on your first question")
 
 
 @st.cache_data(ttl=10)
@@ -78,9 +174,27 @@ def installed_models():
     try:
         r = requests.get(f"{OLLAMA}/api/tags", timeout=3)
         r.raise_for_status()
-        return [m["name"] for m in r.json()["models"]]
+        return [m["name"] for m in r.json()["models"]
+                if "embed" not in m["name"]]  # embedding models cannot chat
     except requests.RequestException:
         return None
+
+
+models = installed_models()
+if not models:
+    st.error("Ollama is not running or has no model. Start Ollama, run "
+             "`ollama pull qwen3.5:4b`, then refresh this page.")
+    st.stop()
+
+def load_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def save_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def load_chat(chat_id):
@@ -114,44 +228,192 @@ def delete_chat():
     open_chat(new_id())
 
 
-def stream(payload):
-    with requests.post(f"{OLLAMA}/api/chat", json=payload, stream=True, timeout=600) as r:
+BENCH = Path(__file__).parent / "benchmark.json"
+# (question, words a correct answer should contain)
+TESTS = [
+    ("Name the seven layers of the OSI model.",
+     ["physical", "data link", "network", "transport", "session", "presentation", "application"]),
+    ("What is 17 * 23? Give the result.", ["391"]),
+    ("Which follows LIFO and which follows FIFO: stack or queue?", ["stack", "queue", "lifo", "fifo"]),
+    ("What are the ACID properties in DBMS?", ["atomicity", "consistency", "isolation", "durability"]),
+    ("What is overfitting in machine learning? Answer in 3 lines.", ["training", "data"]),
+]
+
+
+def unload(name):
+    requests.post(f"{OLLAMA}/api/generate", json={"model": name, "keep_alive": 0}, timeout=60)
+
+
+def benchmark(name, info, progress):
+    unload(name)
+    runs, ram, load = [], 0.0, 0.0
+    for n, (question, words) in enumerate(TESTS):
+        progress.progress(n / len(TESTS), text=f"{name}: question {n + 1} of {len(TESTS)}")
+        r = requests.post(f"{OLLAMA}/api/chat", timeout=900, json={
+            "model": name, "stream": False, "think": False,
+            "messages": [{"role": "user", "content": question}],
+            "options": {"temperature": 0, "num_predict": 300}})
         r.raise_for_status()
-        for line in r.iter_lines():
-            if line:
-                data = json.loads(line)
-                if "error" in data:
-                    raise RuntimeError(data["error"])
-                yield data.get("message", {}).get("content", "")
+        d = r.json()
+        answer = d["message"]["content"]
+        if n == 0:
+            load = d.get("load_duration", 0) / 1e9
+            for m in requests.get(f"{OLLAMA}/api/ps", timeout=10).json().get("models", []):
+                if m["name"] == name:
+                    ram = m.get("size", 0) / 1e9
+        runs.append({"question": question, "answer": answer,
+                     "found": sum(w in answer.lower() for w in words) / len(words),
+                     "seconds": (d.get("total_duration", 0) - d.get("load_duration", 0)) / 1e9,
+                     "tokens": d.get("eval_count", 0),
+                     "gen": d.get("eval_duration", 0) / 1e9})
+    unload(name)  # free RAM before the next model
+    gen = sum(x["gen"] for x in runs)
+    details = info.get("details", {})
+    return {"row": {
+        "Model": name,
+        "Parameters": details.get("parameter_size", "?"),
+        "Quantization": details.get("quantization_level", "?"),
+        "Disk (GB)": round(info.get("size", 0) / 1e9, 1),
+        "RAM used (GB)": round(ram, 1),
+        "Load time (s)": round(load, 1),
+        "Avg answer time (s)": round(sum(x["seconds"] for x in runs) / len(runs), 1),
+        "Speed (tokens/s)": round(sum(x["tokens"] for x in runs) / gen, 1) if gen else 0,
+        "Keyword score (%)": round(100 * sum(x["found"] for x in runs) / len(runs)),
+    }, "answers": runs}
 
 
-models = installed_models()
-if not models:
-    st.error("Ollama is not running or has no model. Start Ollama, run "
-             "`ollama pull qwen3.5:4b`, then refresh this page.")
-    st.stop()
+def compare_page(models):
+    st.subheader("model face-off 🥊")
+    st.caption(f"Each model gets the same {len(TESTS)} questions. Everything is measured on this "
+               "laptop. Close heavy apps first; it can take several minutes.")
+    chosen = st.multiselect("Models to compare", models, default=models[:3])
+    if len(models) < 3:
+        st.info("To compare 3 models, run `ollama pull llama3.2:3b` and refresh.")
+    results = load_json(BENCH) or {}
+    if st.button("▶ Run benchmark", type="primary") and chosen:
+        tags = requests.get(f"{OLLAMA}/api/tags", timeout=10).json()["models"]
+        info = {m["name"]: m for m in tags}
+        progress = st.progress(0.0)
+        for name in chosen:
+            try:
+                results[name] = benchmark(name, info.get(name, {}), progress)
+                save_json(BENCH, results)
+            except (requests.RequestException, KeyError) as e:
+                st.error(f"{name}: {e}")
+        progress.empty()
+    table = [v["row"] for k, v in results.items() if k in models]
+    if not table:
+        st.info("No results yet. Click Run benchmark.")
+        return
+
+    st.dataframe(table, hide_index=True, width="stretch")
+    fastest = max(table, key=lambda r: r["Speed (tokens/s)"])["Model"]
+    accurate = max(table, key=lambda r: r["Keyword score (%)"])["Model"]
+    lightest = min(table, key=lambda r: r["RAM used (GB)"])["Model"]
+    for col, label, value in zip(st.columns(3), ["⚡ Fastest", "🎯 Top score", "🪶 Least RAM"],
+                                 [fastest, accurate, lightest]):
+        col.metric(label, value)
+    for field in ["Avg answer time (s)", "Speed (tokens/s)", "RAM used (GB)", "Keyword score (%)"]:
+        st.markdown(f"**{field}**")
+        st.bar_chart(table, x="Model", y=field, height=220)
+    st.caption("Keyword score only checks that expected words appear. Read the answers to "
+               "judge real quality.")
+    for name, result in results.items():
+        if name in models:
+            with st.expander(f"Answers from {name}"):
+                for run in result["answers"]:
+                    st.markdown(f"**{run['question']}** ({run['seconds']:.1f} s)")
+                    st.markdown(run["answer"])
+
+
+def about_page():
+    photo = next((f for f in (Path(__file__).parent / n for n in ("ayushhhh.jpeg", "photo.jpg", "photo.jpeg", "photo.png"))
+                  if f.exists()), None)
+    if photo:
+        kind = "png" if photo.suffix == ".png" else "jpeg"
+        data = base64.b64encode(photo.read_bytes()).decode()
+        face = f'<img class="face" src="data:image/{kind};base64,{data}" alt="{MY_NAME}">'
+    else:
+        face = '<div class="face initials">' + "".join(w[0] for w in MY_NAME.split()) + '</div>'
+    first, _, last = MY_NAME.partition(" ")
+    links = "".join(
+        f'<a class="link" href="{url}" target="_blank"><b>{mark}</b>{label}<span>↗</span></a>'
+        for mark, label, url in [("&lt;/&gt;", "GitHub", GITHUB), ("in", "LinkedIn", LINKEDIN),
+                                 ("🌐", "Portfolio", PORTFOLIO)] if url)
+    names = html.escape(", ".join(installed_models() or []))
+    cards = "".join(
+        f'<div class="card"><i>{icon}</i><div><h4>{title}</h4><p>{text}</p></div></div>'
+        for icon, title, text in [
+            ("💻", "Offline &amp; Local", "Runs completely on your laptop using Ollama."),
+            ("🛡️", "Privacy First", "Your data stays on your device. No cloud, no tracking."),
+            ("🧩", "Multiple Models", f"Installed now: {names}.")])
+    st.markdown(
+        f'<div class="profile"><div class="frame">{face}</div><div class="bio">'
+        '<span class="tag">👤 About Me</span><span class="tag right">&lt;/&gt; Developer &amp; Builder</span>'
+        f'<div class="name">{first} <em>{last}</em></div>'
+        f'<div class="role">🎓 {html.escape(MY_ROLE)}</div>'
+        '<p>I built <em>StudyBuddy</em>, an offline AI study assistant that runs open-source LLMs '
+        'locally using Ollama and Streamlit. It helps students learn concepts, summarise notes, '
+        'solve problems and prepare for exams, privately on a laptop without internet or paid '
+        f'APIs.</p><div class="links">{links}</div></div></div>'
+        '<div class="section">✨ Project <em>Highlights</em></div>'
+        f'<div class="cards">{cards}</div>', unsafe_allow_html=True)
+
 
 if "chat_id" not in st.session_state:
     saved = sorted((f.stem for f in CHATS.glob("*.json")), reverse=True)
     open_chat(saved[0] if saved else new_id())
 
+def go(name):
+    st.session_state.page = name
+
+
+page = st.session_state.setdefault("page", "chat")
 with st.sidebar:
-    st.button("➕ New chat", on_click=lambda: open_chat(new_id()), type="primary",
-              width="stretch")
-    mode = st.radio("Study mode", list(MODES), format_func=lambda m: f"{ICONS[m]}  {m}")
-    files = st.file_uploader("Your notes / syllabus / old papers",
-                             type=["pdf", "txt", "md"], accept_multiple_files=True)
+    st.markdown('<div class="brand">🧠 StudyBuddy<small>Offline study assistant • 🟢 Local</small></div>',
+                unsafe_allow_html=True)
+    for col, key, label, icon in zip(st.columns(2), ["chat", "compare"], ["Chat", "Compare"],
+                                     [":material/chat_bubble:", ":material/bar_chart:"]):
+        col.button(label, key=f"nav_{key}", icon=icon, on_click=go, args=(key,), width="stretch",
+                   type="primary" if page == key else "secondary")
+
+
+def about_button():
+    st.sidebar.button("About StudyBuddy", key="nav_about", icon=":material/info:",
+                      on_click=go, args=("about",), width="stretch")
+
+
+if page == "compare":
+    about_button()
+    compare_page(models)
+    st.stop()
+if page == "about":
+    about_button()
+    about_page()
+    st.stop()
+
+with st.sidebar:
+    st.button("New Chat", icon=":material/add:", on_click=lambda: open_chat(new_id()),
+              type="primary", width="stretch")
+    mode = st.radio("Study Modes", list(MODES), format_func=lambda m: f"{ICONS[m]} {m}")
+    files = st.file_uploader("My Resources: Upload Notes", type=["pdf", "txt", "md"],
+                             accept_multiple_files=True)
     saved = sorted((f.stem for f in CHATS.glob("*.json")), reverse=True)
     if saved:
-        st.caption("Saved chats")
-        for chat_id in saved:
+        st.caption("Chat History")
+        for chat_id in saved[:8]:
             current = chat_id == st.session_state.chat_id
-            st.button(chat_title(chat_id), key=chat_id, on_click=open_chat, args=(chat_id,),
-                      type="secondary" if current else "tertiary", width="stretch")
+            st.button(chat_title(chat_id), key=chat_id, icon=":material/forum:",
+                      on_click=open_chat, args=(chat_id,), width="stretch",
+                      type="secondary" if current else "tertiary")
         if st.session_state.chat_id in saved:
-            st.button("🗑️ Delete this chat", on_click=delete_chat, width="stretch")
-    with st.expander("⚙️ Settings"):
-        model = st.selectbox("Model", models)
+            st.button("Delete this chat", icon=":material/delete:", on_click=delete_chat,
+                      width="stretch")
+    with st.container(border=True):
+        st.caption("Model & System")
+        model = st.selectbox("Model", models, label_visibility="collapsed")
+        system_panel(model)
+about_button()
 
 index = None
 if files:
@@ -166,14 +428,38 @@ if files:
         st.sidebar.warning("No text found. Scanned PDFs are not supported yet.")
 
 messages = st.session_state.messages
-AVATARS = {"user": "🧑‍🎓", "assistant": "🤖"}
+AVATARS = {"user": ":material/person:", "assistant": ":material/neurology:"}
 for m in messages:
     with st.chat_message(m["role"], avatar=AVATARS[m["role"]]):
         st.markdown(m["content"])
         if m.get("notes"):
             st.caption("Notes searched: " + m["notes"])
 
-typed = st.chat_input(f"{ICONS[mode]} {mode}: type your question or topic")
+
+def stream(payload):
+    with requests.post(f"{OLLAMA}/api/chat", json=payload, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        for line in r.iter_lines():
+            if line:
+                data = json.loads(line)
+                if "error" in data:
+                    raise RuntimeError(data["error"])
+                yield data.get("message", {}).get("content", "")
+
+
+sent = st.chat_input("Ask a doubt, upload notes, or type a topic...",
+                     accept_file="multiple", file_type=["pdf", "txt", "md"])
+typed = None
+if sent:
+    attached = st.session_state.setdefault("attached", {})
+    for f in sent.files:
+        attached[f.name] = read_file(f.name, f)
+    typed = sent.text or ("Summarise the attached notes" if sent.files else None)
+attached_docs = [d for docs in st.session_state.get("attached", {}).values() for d in docs]
+if attached_docs:
+    extra = attached_docs + (docs if files else [])
+    index = NotesIndex(extra)
+    st.caption("📎 Attached: " + ", ".join(st.session_state.attached))
 picked = None
 welcome = st.empty()
 if not messages and not typed:
@@ -182,7 +468,6 @@ if not messages and not typed:
         for i, (col, text) in enumerate(zip(st.columns(2) * 2, STARTERS[mode])):
             if col.button(text, key=f"starter{i}", width="stretch"):
                 picked = text
-
 if question := typed or picked:
     welcome.empty()
     st.chat_message("user", avatar=AVATARS["user"]).markdown(question)
@@ -194,13 +479,12 @@ if question := typed or picked:
                 else index.search(question) or index.chunks[:4])
     if hits:
         notes = "\n\n".join(f"[{label}]\n{text}" for label, text in hits)
-        system += ("\n\nThe text below was extracted from the files the student uploaded, so you "
-                   "can read them. Use these notes first and cite the [label]. If they do not "
-                   f"cover the question, say so before using general knowledge.\n\n{notes}")
-    history = [{"role": m["role"], "content": m["content"]} for m in messages[-6:]]
+        system += ("\n\nThe text below was extracted from the files the student uploaded, so you can "
+                   "read them. Use these notes first and cite the [label]. If they do not cover the "
+                   f"question, say so before using general knowledge.\n\n{notes}")
     payload = {
         "model": model,
-        "messages": [{"role": "system", "content": system}, *history,
+        "messages": [{"role": "system", "content": system}, *[{"role": m["role"], "content": m["content"]} for m in messages[-6:]],
                      {"role": "user", "content": question}],
         "stream": True,
         "think": False,
@@ -212,8 +496,7 @@ if question := typed or picked:
         except (requests.RequestException, RuntimeError) as e:
             st.error(f"Model error: {e}")
             st.stop()
-    messages += [{"role": "user", "content": question},
-                 {"role": "assistant", "content": answer,
+    messages += [{"role": "user", "content": question}, {"role": "assistant", "content": answer,
                   "notes": "; ".join(dict.fromkeys(l for l, _ in hits))}]
     save_chat(st.session_state.chat_id, messages)
     st.rerun()  # refresh the saved-chats list

@@ -1,0 +1,16 @@
+chats/
+benchmark.json
+comparisons.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Logs and local editor state
+*.log
+.vscode/
+.streamlit/secrets.toml
