@@ -2,7 +2,7 @@
 
 **A private, locally run AI study assistant for learning with your own notes.**
 
-StudyBuddy is a Streamlit app that connects to [Ollama](https://ollama.com/) running on your computer. Ask questions, explore concepts, work through problems, summarize notes, or generate a quiz using a locally installed language model.
+StudyBuddy is a Streamlit app that connects only to [Ollama](https://ollama.com/) running on your computer. Ask questions, explore concepts, work through problems, summarize notes, or generate a quiz using a locally installed language model. No hosted app or online model service is used.
 
 ## Features
 
@@ -11,7 +11,7 @@ StudyBuddy is a Streamlit app that connects to [Ollama](https://ollama.com/) run
 - **Choose your local model:** Select from chat-capable Ollama models installed on your computer.
 - **Compare models:** Run the same five-question benchmark against selected models and review answer time, generation speed, memory use, and a simple keyword score.
 - **Chat history:** Reopen or delete saved conversations from the sidebar.
-- **Local-first operation:** Model requests go to the Ollama service on `127.0.0.1`; the app does not configure a cloud AI API.
+- **Offline operation:** Model requests go only to Ollama on `127.0.0.1`; the app does not configure a cloud AI API.
 
 ## Requirements
 
@@ -46,24 +46,31 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the Python dependencies and download a model:
+On Windows, Ollama Desktop usually starts its local server automatically. If it is not already running, start it in a terminal and keep that terminal open:
 
-```bash
+```powershell
+ollama serve
+```
+
+Install the Python dependencies and download the model:
+
+```powershell
 python -m pip install -r requirements.txt
 ollama pull qwen3.5:4b
 ```
 
-Ollama must be running before you start the app. If you want to compare multiple models, download additional models with `ollama pull <model-name>`.
+If you want to compare multiple models, download additional models with `ollama pull <model-name>`.
 
-## Run
+## Start StudyBuddy
 
-From the project directory, with your virtual environment activated:
+With Ollama running, open a second terminal in the project folder, activate the virtual environment, and run StudyBuddy:
 
-```bash
+```powershell
+.\.venv\Scripts\Activate.ps1
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select a model in the sidebar, choose a study mode, and ask a question. Upload notes or photos using the attachment button in the chat input.
+Open the local URL printed by Streamlit (typically `http://localhost:8501`). Select an installed model in the sidebar, choose a study mode, and ask a question. Upload notes or photos using the attachment button in the chat input.
 
 To compare models, open **Compare**, choose installed models, and select **Run benchmark**. A run can take several minutes, depending on the models and hardware.
 
@@ -81,7 +88,7 @@ This project is configured for local use on the same computer (`127.0.0.1`). The
 - Notes are searched locally using keyword relevance. Search quality depends on the words used in your question and notes.
 - The benchmark's keyword score is a basic indicator, not a measure of answer correctness or overall quality. Review model responses yourself.
 - Local models can make mistakes. Verify important answers, calculations, and references against trusted sources.
-- First-time setup requires downloading Python packages and Ollama models. Once installed, the app's model requests are sent to the local Ollama service.
+- First-time setup requires downloading Python packages and Ollama models. Once installed, the app's model requests are sent only to the local Ollama service.
 - There is no password-reset flow yet. Keep your account password safe.
 
 ## Local data
