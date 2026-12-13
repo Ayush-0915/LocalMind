@@ -1,4 +1,0 @@
-model,total_answers,average_automated_score,successful_answers,failed_answers,human_review_required
-gemma2:9b,50,74.67,50,0,15
-phi3:mini,50,74.83,50,0,15
-mistral:7b,50,75.5,50,0,15

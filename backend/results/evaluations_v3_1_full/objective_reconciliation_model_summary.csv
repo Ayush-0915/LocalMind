@@ -1,4 +1,0 @@
-﻿model,responses,correct,incorrect,accuracy_percent,human_reviewed,automated_unflagged
-gemma2:9b,102,98,4,96.08,16,86
-mistral:7b,102,88,14,86.27,38,64
-phi3:mini,102,94,8,92.16,33,69

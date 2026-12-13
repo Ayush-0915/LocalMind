@@ -1,7 +1,0 @@
-﻿model,condition,source_file,wall_time_seconds,ttft_ms,generated_tokens,tokens_per_second,model_load_duration_ms,evaluation_duration_ms,runner_ram_peak_mb,runner_ram_average_mb,runner_cpu_peak_percent,runner_cpu_average_percent,gpu_baseline_vram_mb,gpu_peak_vram_mb,gpu_peak_vram_increase_mb,gpu_peak_utilization_percent,gpu_average_utilization_percent,sample_count,sample_interval_seconds,gpu_measurement_scope,runner_measurement_scope
-gemma2:9b,cold,20261212_153238_gemma2_9b_phase3.json,15.724,6305.14,256,27.19,6031.48,9416.57,1894.11,1483.85,1738.0,1103.44,232.0,6338.62,6106.62,77,44.28,79,0.2,system_wide,llama-server_process
-gemma2:9b,warm,20261212_153322_gemma2_9b_phase3.json,9.522,505.45,256,28.41,22.77,9011.71,1992.47,1989.98,1744.2,1524.7,6338.62,6338.62,0.0,65,57.5,48,0.2,system_wide,llama-server_process
-mistral:7b,cold,20261212_153441_mistral_7b_phase3.json,11.833,6145.88,256,44.98,6011.17,5691.96,511.07,385.79,146.2,77.97,232.0,5066.62,4834.62,98,49.86,60,0.2,system_wide,llama-server_process
-mistral:7b,warm,20261212_153544_mistral_7b_phase3.json,5.364,396.48,256,51.57,24.6,4963.9,546.2,544.88,115.5,95.7,5066.62,5066.62,0.0,98,86.11,27,0.2,system_wide,llama-server_process
-phi3:mini,cold,20261212_153632_phi3_mini_phase3.json,7.984,4951.49,256,84.48,4845.47,3030.48,477.24,315.32,130.8,74.57,232.0,3966.62,3734.62,97,34.18,40,0.2,system_wide,llama-server_process
-phi3:mini,warm,20261212_153704_phi3_mini_phase3.json,3.293,384.16,256,88.15,21.76,2904.08,583.76,577.44,115.5,93.69,3966.62,3966.62,0.0,97,78.59,17,0.2,system_wide,llama-server_process

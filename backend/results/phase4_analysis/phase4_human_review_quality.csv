@@ -1,4 +1,0 @@
-﻿model,academic_responses,academic_score,reasoning_responses,reasoning_score,equal_domain_average,response_weighted_average
-gemma2:9b,30,95.6,18,91.9444,93.7722,94.2292
-mistral:7b,30,98.9,18,71.1111,85.0056,88.4792
-phi3:mini,30,90.0667,18,90.5556,90.3111,90.25

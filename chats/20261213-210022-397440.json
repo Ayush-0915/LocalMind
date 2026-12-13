@@ -1,0 +1,11 @@
+[
+  {
+    "role": "user",
+    "content": "what is osi model"
+  },
+  {
+    "role": "assistant",
+    "content": "The OSI model has seven distinct layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. Each layer handles specific functions to ensure data moves correctly between devices. This layered approach makes it easier for engineers to troubleshoot network issues by isolating problems to a specific level.",
+    "notes": ""
+  }
+]

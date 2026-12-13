@@ -1,9 +1,0 @@
-﻿model,approach,query_count,recall_at_5,mrr_at_10,ndcg_at_10
-bge-m3,direct,30,1.0,1.0,1.0
-bge-m3,translation_assisted,30,0.9667,0.9381,0.9532
-embeddinggemma,direct,30,1.0,1.0,1.0
-embeddinggemma,translation_assisted,30,1.0,0.9611,0.971
-nomic-embed-text-v2-moe,direct,30,1.0,1.0,1.0
-nomic-embed-text-v2-moe,translation_assisted,30,1.0,0.94,0.955
-qwen3-embedding:0.6b,direct,30,1.0,1.0,1.0
-qwen3-embedding:0.6b,translation_assisted,30,1.0,1.0,1.0
