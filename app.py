@@ -2,12 +2,20 @@
 import base64
 import html
 import json
+import shutil
 from datetime import datetime
 from pathlib import Path
 
 import requests
 import streamlit as st
 
+from auth import (
+    AccountAlreadyExistsError,
+    account_chats_directory,
+    authenticate_user,
+    create_account,
+    initialize_auth_db,
+)
 from rag import NotesIndex, read_file
 
 # ===== Your details: paste your links between the quotes =====
@@ -19,8 +27,7 @@ PORTFOLIO = ""  # e.g. "https://your-site.com"
 
 OLLAMA = "http://127.0.0.1:11434"
 SCORES = Path(__file__).parent / "comparisons.json"
-CHATS = Path(__file__).parent / "chats"  # saved only on this computer
-CHATS.mkdir(exist_ok=True)
+CHATS_ROOT = Path(__file__).parent / "chats"
 
 BASE = ("You are StudyBuddy, a patient tutor for college students. Use simple language and "
         "reply in the language the student writes in. If you are not sure, say so. Never invent "
@@ -124,6 +131,19 @@ CSS = """
 .stApp a.link span {margin-left: auto;}
 .stApp a.link:hover {background: #6D28D9;}
 .section {font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;}
+.login-brand {font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 2rem;}
+.login-brand span {color: #C26BFF;}
+.login-copy {padding: 2rem 0;}
+.login-copy h1 {font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.08; color: #fff;}
+.login-copy p {max-width: 32rem; color: #B7AFE0;}
+.login-points {margin-top: 1.8rem; color: #D8D2F2;}
+.login-points div {margin: .8rem 0;}
+.login-heading {font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: .3rem;}
+.login-subheading {color: #B7AFE0; margin-bottom: 1.2rem;}
+[data-testid="stForm"] {padding: 1.4rem; border: 1px solid #44328E; border-radius: 18px;
+       background: rgba(26,18,64,.78);}
+[data-testid="stForm"] label {color: #EDEBFF;}
+.login-disclaimer {font-size: .82rem; color: #B7AFE0; text-align: center; margin-top: .8rem;}
 .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem;}
 .card {display: flex; gap: 1rem; padding: 1.2rem; border-radius: 18px; border: 1px solid #4B3A8C;
        background: rgba(34,24,78,.75);}
@@ -135,8 +155,139 @@ CSS = """
 </style>
 """
 
+
+def clear_login_fields():
+    for key in ("demo_login_email", "demo_login_password", "login_email", "login_password",
+                "signup_email", "signup_password", "signup_password_confirm"):
+        if key in st.session_state:
+            st.session_state[key] = ""
+
+
+def submit_login():
+    email = st.session_state.get("login_email", "")
+    password = st.session_state.get("login_password", "")
+    account = authenticate_user(email, password)
+    if account is None:
+        st.session_state.login_error = "Email or password is incorrect."
+        st.session_state.login_password = ""
+        return
+
+    st.session_state.user_id = account.id
+    st.session_state.account_email = account.email
+    st.session_state.page = "chat"
+    st.session_state.pop("login_error", None)
+    st.session_state.pop("registration_error", None)
+    st.session_state.pop("registration_success", None)
+    for key in ("chat_id", "messages", "attached"):
+        st.session_state.pop(key, None)
+    clear_login_fields()
+
+
+def import_legacy_chats(user_id):
+    legacy_chats = list(CHATS_ROOT.glob("*.json"))
+    if not legacy_chats:
+        return 0
+    destination = account_chats_directory(CHATS_ROOT, user_id)
+    destination.mkdir(parents=True, exist_ok=True)
+    for chat in legacy_chats:
+        shutil.copy2(chat, destination / chat.name)
+    return len(legacy_chats)
+
+
+def submit_registration():
+    email = st.session_state.get("signup_email", "")
+    password = st.session_state.get("signup_password", "")
+    confirmation = st.session_state.get("signup_password_confirm", "")
+    st.session_state.pop("registration_success", None)
+
+    if password != confirmation:
+        st.session_state.registration_error = "The passwords do not match."
+    else:
+        try:
+            account = create_account(email, password)
+        except AccountAlreadyExistsError:
+            st.session_state.registration_error = (
+                "An account with this email already exists. Sign in instead."
+            )
+        except ValueError as error:
+            st.session_state.registration_error = str(error)
+        else:
+            migrated = import_legacy_chats(account.id) if account.is_first_account else 0
+            st.session_state.pop("registration_error", None)
+            st.session_state.registration_success = "Account created."
+            if migrated:
+                st.session_state.registration_success += (
+                    f" {migrated} existing chat(s) were assigned to this first account."
+                )
+            st.session_state.registration_success += " Sign in with your new credentials."
+    for key in ("signup_password", "signup_password_confirm"):
+        if key in st.session_state:
+            st.session_state[key] = ""
+
+
+def logout():
+    for key in ("user_id", "account_email", "chat_id", "messages", "attached",
+                "login_error", "registration_error", "registration_success"):
+        st.session_state.pop(key, None)
+    clear_login_fields()
+    st.session_state.page = "login"
+
+
+def login_page():
+    left, right = st.columns([1.1, 0.9], gap="large")
+    with left:
+        st.markdown('<div class="login-brand">🧠 Study<span>Buddy</span></div>',
+                    unsafe_allow_html=True)
+        st.markdown(
+            '<div class="login-copy"><h1>Your personal space to learn and grow.</h1>'
+            '<p>Pick up where you left off, explore a new topic, and make every study session count.</p>'
+            '<div class="login-points"><div>✦ Learn at your own pace</div>'
+            '<div>✦ Keep a private chat history for your account</div>'
+            '<div>✦ Study with your own notes</div></div></div>',
+            unsafe_allow_html=True)
+    with right:
+        st.markdown('<div class="login-heading">Welcome back</div>'
+                    '<div class="login-subheading">Sign in or create your StudyBuddy account.</div>',
+                    unsafe_allow_html=True)
+        sign_in, register = st.tabs(["Sign in", "Create account"])
+        with sign_in:
+            if st.session_state.get("login_error"):
+                st.error(st.session_state.login_error)
+            with st.form("sign_in_form"):
+                st.text_input("Email address", placeholder="you@example.com", key="login_email")
+                st.text_input("Password", type="password", placeholder="Enter your password",
+                              key="login_password")
+                st.form_submit_button("Sign in", type="primary", width="stretch",
+                                      on_click=submit_login)
+        with register:
+            if st.session_state.get("registration_error"):
+                st.error(st.session_state.registration_error)
+            if st.session_state.get("registration_success"):
+                st.success(st.session_state.registration_success)
+            with st.form("create_account_form"):
+                st.text_input("Email address", placeholder="you@example.com", key="signup_email")
+                st.text_input("Password", type="password", placeholder="At least 8 characters",
+                              key="signup_password")
+                st.text_input("Confirm password", type="password",
+                              placeholder="Re-enter your password",
+                              key="signup_password_confirm")
+                st.form_submit_button("Create account", type="primary", width="stretch",
+                                      on_click=submit_registration)
+        st.markdown(
+            '<div class="login-disclaimer">Passwords are stored as salted hashes. '
+            'Each account has a separate chat history on this computer.</div>',
+            unsafe_allow_html=True)
+
+
 st.set_page_config(page_title="StudyBuddy", page_icon="🧠", layout="wide")
+initialize_auth_db()
 st.markdown(CSS.replace("__BG__", BACKGROUND), unsafe_allow_html=True)
+if not st.session_state.get("user_id"):
+    st.session_state.page = "login"
+    login_page()
+    st.stop()
+page = st.session_state.setdefault("page", "chat")
+
 ART = ('<svg class="art" viewBox="0 0 220 180" aria-hidden="true">'
        '<path d="M190 170 V60 L150 28" stroke="#9D7BD8" stroke-width="5" fill="none"/>'
        '<ellipse cx="190" cy="172" rx="24" ry="6" fill="#9D7BD8"/>'
@@ -197,15 +348,24 @@ def save_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def account_chats():
+    user_id = st.session_state.get("user_id")
+    if not isinstance(user_id, str) or not user_id:
+        raise RuntimeError("You must sign in before accessing chat history.")
+    path = account_chats_directory(CHATS_ROOT, user_id)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def load_chat(chat_id):
     try:
-        return json.loads((CHATS / f"{chat_id}.json").read_text(encoding="utf-8"))
+        return json.loads((account_chats() / f"{chat_id}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
 
 
 def save_chat(chat_id, chat):
-    (CHATS / f"{chat_id}.json").write_text(
+    (account_chats() / f"{chat_id}.json").write_text(
         json.dumps(chat, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -224,7 +384,7 @@ def open_chat(chat_id):
 
 
 def delete_chat():
-    (CHATS / f"{st.session_state.chat_id}.json").unlink(missing_ok=True)
+    (account_chats() / f"{st.session_state.chat_id}.json").unlink(missing_ok=True)
     open_chat(new_id())
 
 
@@ -361,14 +521,13 @@ def about_page():
 
 
 if "chat_id" not in st.session_state:
-    saved = sorted((f.stem for f in CHATS.glob("*.json")), reverse=True)
+    saved = sorted((f.stem for f in account_chats().glob("*.json")), reverse=True)
     open_chat(saved[0] if saved else new_id())
 
 def go(name):
     st.session_state.page = name
 
 
-page = st.session_state.setdefault("page", "chat")
 with st.sidebar:
     st.markdown('<div class="brand">🧠 StudyBuddy<small>Offline study assistant • 🟢 Local</small></div>',
                 unsafe_allow_html=True)
@@ -376,6 +535,8 @@ with st.sidebar:
                                      [":material/chat_bubble:", ":material/bar_chart:"]):
         col.button(label, key=f"nav_{key}", icon=icon, on_click=go, args=(key,), width="stretch",
                    type="primary" if page == key else "secondary")
+    st.caption(f"Signed in as {html.escape(st.session_state.account_email)}")
+    st.button("Log out", key="logout", on_click=logout, width="stretch")
 
 
 def about_button():
@@ -398,7 +559,7 @@ with st.sidebar:
     mode = st.radio("Study Modes", list(MODES), format_func=lambda m: f"{ICONS[m]} {m}")
     files = st.file_uploader("My Resources: Upload Notes", type=["pdf", "txt", "md"],
                              accept_multiple_files=True)
-    saved = sorted((f.stem for f in CHATS.glob("*.json")), reverse=True)
+    saved = sorted((f.stem for f in account_chats().glob("*.json")), reverse=True)
     if saved:
         st.caption("Chat History")
         for chat_id in saved[:8]:

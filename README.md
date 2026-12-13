@@ -67,6 +67,14 @@ Open the local URL printed by Streamlit (typically `http://localhost:8501`). Sel
 
 To compare models, open **Compare**, choose installed models, and select **Run benchmark**. A run can take several minutes, depending on the models and hardware.
 
+## Login screen
+
+On the first launch, choose **Create account** to register an email and password. Then sign in with those credentials. New accounts are saved locally, duplicate email addresses are rejected, and an incorrect email/password combination cannot open the app. Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, never as plaintext. Use a password at least 8 characters long.
+
+Each account gets a separate chat-history folder. Signing out clears the active account from the app session. Existing chats from before account support are copied to the first account created; other accounts cannot see them.
+
+This project is configured for local use on the same computer (`127.0.0.1`). The account system is not a substitute for production authentication or protection against other users with direct access to the computer and its files.
+
 ## Notes and limitations
 
 - PDF support extracts embedded text. Scanned or handwritten PDFs are not OCR-processed.
@@ -74,12 +82,14 @@ To compare models, open **Compare**, choose installed models, and select **Run b
 - The benchmark's keyword score is a basic indicator, not a measure of answer correctness or overall quality. Review model responses yourself.
 - Local models can make mistakes. Verify important answers, calculations, and references against trusted sources.
 - First-time setup requires downloading Python packages and Ollama models. Once installed, the app's model requests are sent to the local Ollama service.
+- There is no password-reset flow yet. Keep your account password safe.
 
 ## Local data
 
-- Conversation history is stored in `chats/`.
+- Account credentials (salted password hashes) are stored in `data/accounts.sqlite3`.
+- Conversation history is stored under `chats/<account-id>/`.
 - Model benchmark results are stored in `benchmark.json`.
-- These runtime data files are excluded from Git by `.gitignore`.
+- These runtime data files are excluded from Git by `.gitignore`. Back up `data/` and `chats/` if you need to preserve accounts and conversations.
 
 ## Built with
 
