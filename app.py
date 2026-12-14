@@ -60,106 +60,210 @@ STARTERS = {
                       "Quiz me on operating systems", "Quiz me on machine learning"],
 }
 
-# Change this one line to change the background colour
+# Dotted cream paper background (change this one line to change the page background)
 BACKGROUND = "radial-gradient(#D8CFBB 1.2px, #FFF7E8 1.2px)"
 
+# Palette: ink #111, cream #FFF7E8, lime #C6FF3D, pink #FF5BA7, soft pink #FFD6EC, yellow #FFF176
 CSS = """
 <style>
-.stApp {background:
-    radial-gradient(ellipse 90% 18% at 25% 68%, rgba(139,92,246,.28), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 55%, rgba(139,92,246,.22), transparent 70%),
-    #0E0A24; color: #EDEBFF;}
-[data-testid="stHeader"] {background: transparent;}
-[data-testid="stBottom"] {z-index: 1000; background: #0E0A24;}
-[data-testid="stBottom"] > div {background: #0E0A24; padding-bottom: .5rem;}
-.block-container {max-width: 1150px; padding-top: 2.5rem; padding-bottom: 7rem;}
-.stApp h1, .stApp h2, .stApp h3, .stMain p, .stMain li, .stMain label {color: #EDEBFF;}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-.hero {position: relative; overflow: hidden; border: 1px solid #5B3FA8; border-radius: 22px;
-       padding: 1.6rem 2rem; margin-bottom: 1.2rem;
-       background: linear-gradient(110deg, #1A1240, #2A1A5E 70%, #3B2175);}
-.hero h1 {font-size: 2.5rem; margin: 0; padding: 0; color: #fff;}
-.hero h1 b {color: #A855F7;}
-.hero p {margin: .2rem 0 1rem;}
-.chip {display: inline-block; margin: 0 .5rem .3rem 0; padding: .35rem .9rem; border-radius: 99px;
-       border: 1px solid #4B3A8C; background: rgba(20,14,50,.6); font-size: .85rem;}
-.art {position: absolute; right: 1rem; bottom: 0; width: 210px; opacity: .95;}
+/* Inter is applied to text elements only. Never to span/[class*="st-"], because Streamlit's
+   icons are spans that need their own icon font. */
+html, body, .stApp, .stApp p, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp li,
+.stApp label, .stApp a, .stApp button, .stApp input, .stApp textarea,
+.stApp [data-baseweb="select"] div, .stApp [data-testid="stCaptionContainer"],
+.brand, .hero, .profile, .card, .tag, .name, .role, .section, .chip, .login-copy,
+.login-brand, .login-heading, .login-subheading, .login-disclaimer, .login-points {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;}
+.stApp {background: __BG__; background-size: 22px 22px; color: #111;}
+[data-testid="stHeader"] {background: transparent;}
+.block-container {max-width: 1150px; padding-top: 2.5rem; padding-bottom: 7rem;}
+.stApp h1, .stApp h2, .stApp h3, .stMain p, .stMain li, .stMain label, .stMain span {color: #111;}
+.stApp h1, .stApp h2, .stApp h3 {font-weight: 800; letter-spacing: -.02em;}
+.stMain em {color: #FF3D95; font-style: normal;}
+.stMain a {color: #111;}
+
+/* ---------- hero ---------- */
+.hero {position: relative; overflow: hidden; border: 3px solid #111; border-radius: 22px;
+       padding: 1.8rem 2.2rem; margin-bottom: 1.6rem; background: #C6FF3D;
+       box-shadow: 8px 8px 0 #111; transform: rotate(-.6deg);}
+.hero h1 {font-size: 3.4rem; font-weight: 900; letter-spacing: -.04em; margin: 0; padding: 0;
+       color: #111;}
+.hero h1 b {color: #111;}
+.hero p {margin: .4rem 0 1rem; font-weight: 600; font-size: 1.05rem; color: #111;}
+.chip {display: inline-block; margin: 0 .5rem .4rem 0; padding: .3rem .85rem; border-radius: 99px;
+       border: 2px solid #111; background: #fff; color: #111; font-size: .82rem; font-weight: 700;
+       box-shadow: 2px 2px 0 #111;}
+.art {position: absolute; right: 1.2rem; bottom: 0; width: 210px;}
 @media (max-width: 1100px) {.art {display: none;}}
 
-[data-testid="stSidebar"] {background: #100C28; border-right: 1px solid #2C2260;}
+/* ---------- sidebar ---------- */
+[data-testid="stSidebar"] {background: #FFF1CC; border-right: 3px solid #111;}
 [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span
-       {color: #EDEBFF;}
-.brand {font-size: 1.35rem; font-weight: 800; color: #fff;}
-.brand small {display: block; font-size: .8rem; font-weight: 400; color: #B7AFE0;}
-.stApp button[data-testid="stBaseButton-secondary"] {background: rgba(40,28,90,.55);
-       border: 1px solid #3A2C78; color: #EDEBFF;}
-.stApp button[data-testid="stBaseButton-primary"] {border: 1px solid #9F6BFF; color: #fff;
-       background: linear-gradient(180deg, #9B4DFF, #6D28D9);}
-.stApp button[data-testid="stBaseButton-tertiary"] {color: #EDEBFF;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {width: 100%; padding: .3rem .6rem;
-       border-radius: 10px;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background: #2E1B66;}
+       {color: #111;}
+.brand {font-size: 1.4rem; font-weight: 900; color: #111; letter-spacing: -.02em;}
+.brand small {display: block; font-size: .8rem; font-weight: 600; color: #444;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {width: 100%; padding: .35rem .6rem;
+       border-radius: 10px; border: 2px solid transparent; font-weight: 600;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+       background: #C6FF3D; border: 2px solid #111; box-shadow: 3px 3px 0 #111;}
 
-[data-testid="stChatMessage"] {background: rgba(34,24,78,.72); border: 1px solid #44328E;
-       border-radius: 16px; padding: 1rem 1.2rem;}
-[data-testid="stChatInput"] {position: relative; z-index: 1001; background: #0E0A24;}
-[data-testid="stChatInput"] > div {background: #1B1442; border: 1px solid #5B3FA8;
-       border-radius: 18px; min-height: 4.2rem; box-shadow: 0 -12px 24px rgba(14,10,36,.9);}
+/* ---------- buttons ---------- */
+.stApp button[data-testid="stBaseButton-secondary"] {background: #fff; color: #111;
+       border: 2px solid #111; border-radius: 12px; font-weight: 700; box-shadow: 3px 3px 0 #111;
+       transition: transform .08s, box-shadow .08s;}
+.stApp button[data-testid="stBaseButton-secondary"] p {color: #111; font-weight: 700;}
+.stApp button[data-testid="stBaseButton-primary"] {background: #FF5BA7; color: #111;
+       border: 2px solid #111; border-radius: 12px; font-weight: 800; box-shadow: 3px 3px 0 #111;
+       transition: transform .08s, box-shadow .08s;}
+.stApp button[data-testid="stBaseButton-primary"] p {color: #111; font-weight: 800;}
+.stApp button[data-testid="stBaseButton-secondary"]:hover,
+.stApp button[data-testid="stBaseButton-primary"]:hover {transform: translate(-1px, -1px);
+       box-shadow: 5px 5px 0 #111; border-color: #111; color: #111;}
+.stApp button[data-testid="stBaseButton-secondary"]:active,
+.stApp button[data-testid="stBaseButton-primary"]:active {transform: translate(3px, 3px);
+       box-shadow: 0 0 0 #111;}
+.stApp button[data-testid="stBaseButton-tertiary"] {color: #111; font-weight: 600;
+       border-radius: 10px;}
+.stApp button[data-testid="stBaseButton-tertiary"]:hover {background: #FFF176; color: #111;}
+.stApp a[data-testid^="stBaseLinkButton"] {background: #FF5BA7; border: 2px solid #111;
+       color: #111; border-radius: 12px; box-shadow: 3px 3px 0 #111; font-weight: 800;}
+.stApp a[data-testid^="stBaseLinkButton"] p {color: #111;}
+.stApp a[data-testid^="stBaseLinkButton"]:hover {transform: translate(-1px, -1px);
+       box-shadow: 5px 5px 0 #111;}
+
+/* ---------- chat ---------- */
+[data-testid="stChatMessage"] {background: #fff; border: 2px solid #111; border-radius: 16px;
+       padding: 1rem 1.2rem; box-shadow: 4px 4px 0 #111; margin-bottom: .6rem;}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {background: #FFF176;}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span {color: #111;}
+[data-testid="stChatMessage"] code {background: #FFD6EC; color: #111; border-radius: 6px;}
+[data-testid="stBottom"] {z-index: 1000; background: transparent;}
+[data-testid="stBottom"] > div {background: #FFF7E8; padding-bottom: .5rem;}
+[data-testid="stChatInput"] {position: relative; z-index: 1001; background: #FFF7E8;}
+[data-testid="stChatInput"] > div {background: #fff; border: 3px solid #111; border-radius: 16px;
+       min-height: 4.2rem; box-shadow: 5px 5px 0 #111;}
 [data-testid="stChatInput"] button[aria-label="Upload files"] {
-       color: #fff; background: #6D28D9; border: 1px solid #A855F7; border-radius: 12px;}
-[data-testid="stChatInput"] button[aria-label="Upload files"]:hover {background: #7C3AED;}
-[data-testid="stChatInput"] textarea {color: #EDEBFF;}
-[data-testid="stChatInput"] textarea::placeholder {color: #B7AFE0; opacity: 1;}
-[data-testid="stExpander"] details {background: rgba(30,21,70,.7); border: 1px solid #3A2C78;}
-.stApp a[data-testid^="stBaseLinkButton"] {background: linear-gradient(180deg, #9B4DFF, #6D28D9);
-       border: 1px solid #9F6BFF; color: #fff;}
-.stApp a[data-testid^="stBaseLinkButton"] p {color: #fff;}
-.stApp a[data-testid^="stBaseLinkButton"]:hover {filter: brightness(1.15);}
-.stMain em {color: #C26BFF; font-style: normal;}
+       color: #111; background: #C6FF3D; border: 2px solid #111; border-radius: 10px;}
+[data-testid="stChatInput"] button[aria-label="Upload files"]:hover {background: #FFF176;}
+[data-testid="stChatInput"] textarea {color: #111; font-weight: 500;}
+[data-testid="stChatInput"] textarea::placeholder {color: #666; opacity: 1;}
+
+/* ---------- misc widgets ---------- */
+[data-testid="stExpander"] details {background: #fff; border: 2px solid #111; border-radius: 14px;
+       box-shadow: 3px 3px 0 #111;}
+[data-testid="stExpander"] summary {font-weight: 700;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-color: #111;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {background: #fff;
+       border: 2px solid #111; border-radius: 14px; box-shadow: 3px 3px 0 #111;}
+[data-baseweb="select"] > div {background: #fff; border: 2px solid #111; border-radius: 10px;
+       color: #111;}
+[data-baseweb="select"] * {color: #111;}
+[data-testid="stMetric"] {background: #FFD6EC; border: 2px solid #111; border-radius: 14px;
+       padding: .8rem 1rem; box-shadow: 4px 4px 0 #111;}
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {color: #111;}
+[data-testid="stDataFrame"] {border: 2px solid #111; border-radius: 12px;}
+[data-testid="stTabs"] button[role="tab"] {font-weight: 700; color: #111;}
+[data-testid="stAlert"] {border: 2px solid #111; border-radius: 14px; color: #111;}
+.stProgress > div > div {background: #fff; border: 2px solid #111;}
+
+/* ---------- fixes: sidebar spacing, dropdowns, avatars, send button ---------- */
+[data-testid="stSidebarHeader"] {padding: .5rem 1rem 0; height: auto; min-height: 0;}
+[data-testid="stSidebarUserContent"] {padding-top: .5rem;}
+[data-testid="stSidebar"] a {color: #111;}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {background: #fff !important;
+       border: 2px solid #111 !important; border-radius: 10px !important;}
+[data-testid="stSelectbox"] [data-baseweb="select"] * {color: #111 !important;}
+[data-testid="stSelectbox"] svg, [data-testid="stMultiSelect"] svg {fill: #111 !important;}
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {background: #fff !important;
+       border: 2px solid #111 !important; border-radius: 10px !important;}
+[data-baseweb="tag"] {background: #C6FF3D !important; border: 2px solid #111;
+       border-radius: 8px !important;}
+[data-baseweb="tag"] * {color: #111 !important;}
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li {background: #fff; color: #111;}
+[data-baseweb="popover"] li:hover {background: #FFF176;}
+[data-testid^="stChatMessageAvatar"] {background: #C6FF3D !important; border: 2px solid #111;
+       border-radius: 10px !important;}
+[data-testid^="stChatMessageAvatar"] * {color: #111 !important;}
+[data-testid="stChatMessage"]:has([aria-label*="user" i]) {background: #FFF176;}
+[data-testid="stChatMessage"]:has([data-testid*="User"]) {background: #FFF176;}
+[data-testid="stChatInputSubmitButton"] {background: #FF5BA7 !important; border: 2px solid #111;
+       border-radius: 10px; color: #111 !important;}
+[data-testid="stChatInputSubmitButton"] svg {fill: #111 !important;}
+
+/* ---------- about page ---------- */
 .profile {display: flex; gap: 2.5rem; align-items: flex-start; padding: 2rem; border-radius: 22px;
-       border: 1px solid #5B3FA8; background: rgba(34,24,78,.75); margin-bottom: 1.5rem;}
+       border: 3px solid #111; background: #FFD6EC; box-shadow: 8px 8px 0 #111;
+       margin-bottom: 1.8rem;}
 .frame {box-sizing: border-box; flex: 0 0 230px; width: 230px; height: 230px;
        display: flex; align-items: center; justify-content: center; padding: 12px;
-       border-radius: 45% 55% 50% 50%;
-       background: linear-gradient(140deg, #A855F7, #5B21B6);}
-.face {box-sizing: border-box; display: block; width: 206px; height: 206px;
-       object-fit: cover; object-position: 50% 28%; border-radius: 30px;
-       border: 3px solid #fff; box-shadow: 0 0 25px #A855F7;}
+       border-radius: 24px; border: 3px solid #111; background: #C6FF3D;
+       box-shadow: 5px 5px 0 #111;}
+.face {box-sizing: border-box; display: block; width: 200px; height: 200px;
+       object-fit: cover; object-position: 50% 28%; border-radius: 16px;
+       border: 3px solid #111;}
 .initials {display: flex; align-items: center; justify-content: center; font-size: 4rem;
-       font-weight: 800; color: #fff; background: #2A1A5E;}
+       font-weight: 900; color: #111; background: #FFF176;}
 .bio {flex: 1; min-width: 0;}
-.tag {display: inline-block; border: 1px solid #7C4DDB; border-radius: 99px; padding: .2rem .9rem;
-       font-size: .85rem; font-weight: 700;}
-.tag.right {float: right;}
-.name {font-size: 2.8rem; font-weight: 800; color: #fff; line-height: 1.3;}
-.role {margin-bottom: .8rem;}
+.tag {display: inline-block; border: 2px solid #111; border-radius: 99px; padding: .2rem .9rem;
+       font-size: .85rem; font-weight: 800; background: #fff; box-shadow: 2px 2px 0 #111;}
+.tag.right {float: right; background: #FFF176;}
+.name {font-size: 2.8rem; font-weight: 900; color: #111; line-height: 1.3; letter-spacing: -.03em;}
+.role {margin-bottom: .8rem; font-weight: 600;}
 .links {display: flex; flex-wrap: wrap; gap: 1rem;}
 .stApp a.link {flex: 1; min-width: 170px; display: flex; gap: .8rem; align-items: center;
-       padding: .8rem 1.2rem; border-radius: 14px; border: 1px solid #8B5CF6; color: #fff;
-       text-decoration: none; font-weight: 700; background: rgba(76,46,143,.45);}
+       padding: .8rem 1.2rem; border-radius: 14px; border: 2px solid #111; color: #111;
+       text-decoration: none; font-weight: 800; background: #fff; box-shadow: 4px 4px 0 #111;
+       transition: transform .08s, box-shadow .08s;}
 .stApp a.link span {margin-left: auto;}
-.stApp a.link:hover {background: #6D28D9;}
-.section {font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;}
-.login-brand {font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 2rem;}
-.login-brand span {color: #C26BFF;}
-.login-copy {padding: 2rem 0;}
-.login-copy h1 {font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.08; color: #fff;}
-.login-copy p {max-width: 32rem; color: #B7AFE0;}
-.login-points {margin-top: 1.8rem; color: #D8D2F2;}
-.login-points div {margin: .8rem 0;}
-.login-heading {font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: .3rem;}
-.login-subheading {color: #B7AFE0; margin-bottom: 1.2rem;}
-[data-testid="stForm"] {padding: 1.4rem; border: 1px solid #44328E; border-radius: 18px;
-       background: rgba(26,18,64,.78);}
-[data-testid="stForm"] label {color: #EDEBFF;}
-.login-disclaimer {font-size: .82rem; color: #B7AFE0; text-align: center; margin-top: .8rem;}
+.stApp a.link:hover {background: #C6FF3D; transform: translate(-1px, -1px);
+       box-shadow: 6px 6px 0 #111;}
+.section {font-size: 1.7rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: 1rem;}
 .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem;}
-.card {display: flex; gap: 1rem; padding: 1.2rem; border-radius: 18px; border: 1px solid #4B3A8C;
-       background: rgba(34,24,78,.75);}
-.card i {font-style: normal; font-size: 1.7rem; background: #35207A; border-radius: 14px;
-       padding: .4rem .7rem; align-self: flex-start;}
-.card h4 {margin: 0; padding: 0; color: #fff;}
-.stMain .card p {margin: .3rem 0 0; font-size: .9rem;}
+.card {display: flex; gap: 1rem; padding: 1.2rem; border-radius: 18px; border: 3px solid #111;
+       background: #fff; box-shadow: 5px 5px 0 #111;}
+.card:nth-child(1) {background: #FFF176;}
+.card:nth-child(2) {background: #FFD6EC;}
+.card:nth-child(3) {background: #C6FF3D;}
+.card i {font-style: normal; font-size: 1.7rem; background: #fff; border: 2px solid #111;
+       border-radius: 14px; padding: .4rem .7rem; align-self: flex-start;}
+.card h4 {margin: 0; padding: 0; color: #111; font-weight: 800;}
+.stMain .card p {margin: .3rem 0 0; font-size: .9rem; font-weight: 500;}
+
+/* ---------- login ---------- */
+.login-brand {font-size: 1.3rem; font-weight: 900; color: #111; margin-bottom: 2rem;}
+.login-brand span {color: #FF3D95;}
+.login-copy {padding: 2rem 0;}
+.login-copy h1 {font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; line-height: 1.05;
+       letter-spacing: -.04em; color: #111;}
+.login-copy p {max-width: 32rem; color: #333; font-weight: 500;}
+.login-points {margin-top: 1.8rem; color: #111; font-weight: 700;}
+.login-points div {margin: .8rem 0;}
+.login-heading {font-size: 1.8rem; font-weight: 900; color: #111; margin-bottom: .3rem;}
+.login-subheading {color: #444; font-weight: 500; margin-bottom: 1.2rem;}
+[data-testid="stForm"] {padding: 1.4rem; border: 3px solid #111; border-radius: 18px;
+       background: #FFF176; box-shadow: 6px 6px 0 #111;}
+[data-testid="stForm"] label {color: #111; font-weight: 700;}
+[data-testid="stForm"] input {background: #fff; color: #111; border-radius: 8px;}
+[data-testid="stTextInput"] [data-baseweb="input"] {border: 2px solid #111; border-radius: 10px;
+       background: #fff;}
+[data-testid="stTextInput"] [data-baseweb="base-input"] {background: #fff; border-radius: 8px;}
+[data-testid="stTextInput"] [data-baseweb="input"]:focus-within {border-color: #FF5BA7;
+       box-shadow: 3px 3px 0 #111;}
+[data-testid="stTextInput"] button {background: transparent; border: none; box-shadow: none;
+       color: #111;}
+/* hide the "Press Enter to submit form" hint */
+[data-testid="InputInstructions"] {display: none;}
+/* form submit buttons use their own test ids */
+.stApp button[data-testid="stBaseButton-primaryFormSubmit"] {background: #FF5BA7; color: #111;
+       border: 2px solid #111; border-radius: 12px; font-weight: 800; box-shadow: 3px 3px 0 #111;}
+.stApp button[data-testid="stBaseButton-primaryFormSubmit"] p {color: #111; font-weight: 800;}
+.stApp button[data-testid="stBaseButton-primaryFormSubmit"]:hover {transform: translate(-1px, -1px);
+       box-shadow: 5px 5px 0 #111; border-color: #111; color: #111;}
+.login-disclaimer {font-size: .82rem; color: #444; text-align: center; margin-top: .8rem;}
+
 @media (max-width: 900px) {
     .profile {flex-direction: column; align-items: stretch;}
     .frame {align-self: center;}
@@ -249,7 +353,7 @@ def logout():
 def login_page():
     left, right = st.columns([1.1, 0.9], gap="large")
     with left:
-        st.markdown('<div class="login-brand">🧠 Study<span>Buddy</span></div>',
+        st.markdown('<div class="login-brand">🧠 Study<span>Buddy</span> ⚡</div>',
                     unsafe_allow_html=True)
         st.markdown(
             '<div class="login-copy"><h1>Your personal space to learn and grow.</h1>'
@@ -302,17 +406,18 @@ if not st.session_state.get("user_id"):
 page = st.session_state.setdefault("page", "chat")
 
 ART = ('<svg class="art" viewBox="0 0 220 180" aria-hidden="true">'
-       '<path d="M190 170 V60 L150 28" stroke="#9D7BD8" stroke-width="5" fill="none"/>'
-       '<ellipse cx="190" cy="172" rx="24" ry="6" fill="#9D7BD8"/>'
-       '<path d="M118 44 L152 14 L172 40 Z" fill="#C4A1FF"/>'
-       '<ellipse cx="145" cy="44" rx="27" ry="9" transform="rotate(-24 145 44)" fill="#FFE3B8"/>'
-       '<rect x="60" y="148" width="110" height="24" rx="4" fill="#4C2E8F"/>'
-       '<rect x="70" y="124" width="96" height="24" rx="4" fill="#7C4DDB"/>'
-       '<rect x="64" y="100" width="100" height="24" rx="4" fill="#5B36A8"/>'
-       '<path d="M16 140 h34 l-5 32 h-24 Z" fill="#3A2670"/>'
+       '<path d="M190 170 V60 L150 28" stroke="#111" stroke-width="5" fill="none"/>'
+       '<ellipse cx="190" cy="172" rx="24" ry="6" fill="#111"/>'
+       '<path d="M118 44 L152 14 L172 40 Z" fill="#FF5BA7" stroke="#111" stroke-width="3"/>'
+       '<ellipse cx="145" cy="44" rx="27" ry="9" transform="rotate(-24 145 44)" fill="#FFF176" '
+       'stroke="#111" stroke-width="3"/>'
+       '<rect x="60" y="148" width="110" height="24" rx="4" fill="#FF5BA7" stroke="#111" stroke-width="3"/>'
+       '<rect x="70" y="124" width="96" height="24" rx="4" fill="#fff" stroke="#111" stroke-width="3"/>'
+       '<rect x="64" y="100" width="100" height="24" rx="4" fill="#FFF176" stroke="#111" stroke-width="3"/>'
+       '<path d="M16 140 h34 l-5 32 h-24 Z" fill="#fff" stroke="#111" stroke-width="3"/>'
        '<path d="M33 140 C30 110 8 112 6 98 C28 96 36 116 33 140 C36 104 52 92 62 96 '
-       'C60 116 42 116 33 140" fill="#4F8F7A"/></svg>')
-st.markdown('<div class="hero">' + ART + '<h1>✨ Study<b>Buddy</b></h1>'
+       'C60 116 42 116 33 140" fill="#7BD93A" stroke="#111" stroke-width="3"/></svg>')
+st.markdown('<div class="hero">' + ART + '<h1>Study<b>Buddy</b> ⚡</h1>'
             '<p>Your private, offline AI study partner.</p>'
             '<span class="chip">💻 Runs Locally</span><span class="chip">🔒 100% Private</span>'
             '<span class="chip">📡 Works Offline</span><span class="chip">⚡ Multi-Model</span></div>',
@@ -488,7 +593,7 @@ def compare_page(models):
         col.metric(label, value)
     for field in ["Avg answer time (s)", "Speed (tokens/s)", "RAM used (GB)", "Keyword score (%)"]:
         st.markdown(f"**{field}**")
-        st.bar_chart(table, x="Model", y=field, height=220)
+        st.bar_chart(table, x="Model", y=field, height=220, color="#FF5BA7")
     st.caption("Keyword score only checks that expected words appear. Read the answers to "
                "judge real quality.")
     for name, result in results.items():
