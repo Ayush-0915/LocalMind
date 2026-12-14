@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyBuddy | Local AI study companion</title>
+<meta name="description" content="Meet StudyBuddy, a local-first AI study companion. Explore how it works, browse the source, and follow the installation guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* single bright look, matching the app: banner, idea, features, steps, help, maker */
+:root{color-scheme:light;--cream:#FFF7E8;--dot:#D8CFBB;--ink:#111;--lime:#C6FF3D;--yellow:#FFF27A;--pink:#FF5CA8;--lilac:#D9CCFF;--white:#fff;
+--head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(var(--dot) 1.2px,var(--cream) 1.2px);background-size:22px 22px;color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:980px;margin:auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);margin:64px 0 20px}
+a{color:var(--ink)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.box{background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:20px;min-width:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-weight:800}
+nav div{display:flex;flex-wrap:wrap;gap:16px}
+.hero{background:var(--lime);margin-top:24px;padding:clamp(24px,6vw,56px);transform:rotate(-.6deg)}
+.hero h1{font-size:clamp(2.8rem,11vw,6rem);letter-spacing:-.03em}
+.hero p{font-size:1.15rem;font-weight:600;max-width:34em}
+.tag{display:inline-block;background:var(--ink);color:var(--lime);border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:800}
+.btn{display:inline-block;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);background:var(--pink);color:var(--ink);padding:10px 20px;font:800 1rem var(--body);text-decoration:none;cursor:pointer;margin:6px 10px 0 0}
+.btn.alt{background:var(--white)}.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.grid p{margin:8px 0 0}.y{background:var(--yellow)}.p{background:#FFD6EC}.l{background:var(--lilac)}
+.flow{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:20px}.stats .box{flex:1 1 180px}.stats b{display:block;font:700 2.4rem var(--head);font-variant-numeric:tabular-nums}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:24px;counter-reset:s}
+ol>li{counter-increment:s}ol h3::before{content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;margin-right:12px;border-radius:50%;background:var(--ink);color:var(--lime)}
+.code{position:relative;background:var(--ink);color:var(--lime);border-radius:12px;margin-top:12px}
+pre{margin:0;padding:16px 84px 16px 16px;overflow-x:auto;font:13.5px/1.7 var(--mono)}
+.copy{position:absolute;top:8px;right:8px;background:var(--yellow);border:0;border-radius:8px;font:800 .8rem var(--body);padding:6px 12px;cursor:pointer}
+details{margin-bottom:16px}summary{font-weight:800;cursor:pointer}
+footer{margin-top:64px;background:var(--yellow)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span>StudyBuddy ⚡</span><div><a href="#idea">Idea</a><a href="#setup">Setup</a><a href="#help">Fixes</a><a href="#maker">Maker</a><a href="https://github.com/Ayush-0915/Study-Buddy/tree/main" target="_blank" rel="noopener noreferrer">Source ↗</a></div></nav>
+<header class="box hero">
+  <span class="tag">LOCAL AI • YOUR STUDY SPACE</span>
+  <h1>StudyBuddy ⚡</h1>
+  <p>Your study companion, running on your computer. Ask questions, work through problems, revise with your notes, and keep your conversations close to home.</p>
+  <a class="btn" href="#setup">Install StudyBuddy</a><a class="btn alt" href="https://github.com/Ayush-0915/Study-Buddy/tree/main" target="_blank" rel="noopener noreferrer">Browse the source</a>
+</header>
+
+<h2 id="idea">The idea 💡</h2>
+<div class="grid">
+  <div class="box p"><h3>The problem</h3><p>Studying with online AI can depend on an internet connection and a hosted service. Sharing notes with a remote service may also be a concern.</p></div>
+  <div class="box y"><h3>Our approach</h3><p>Use Ollama to run a model on your own computer, and build the study interface with Streamlit. No hosted AI API key is needed; setup downloads still need internet.</p></div>
+</div>
+<h2>How it works ⚙️</h2>
+<div class="flow">
+  <div class="box">📄 Choose a study mode and ask a question, optionally with your notes</div>
+  <div class="box">🔎 StudyBuddy searches PDF, TXT, and Markdown text locally</div>
+  <div class="box">🧠 Your selected Ollama model generates a response on your computer</div>
+  <div class="box">💬 Revisit conversations saved in your local project data</div>
+</div>
+<h2>How we shaped the project 🧭</h2>
+<div class="grid">
+  <div class="box l"><h3>1. Start with a real study workflow</h3><p>Organize common tasks into modes: ask a doubt, explain a concept, summarize notes, solve a problem, or generate a quiz.</p></div>
+  <div class="box y"><h3>2. Keep the model local</h3><p>Choose Ollama so students can run supported models on their own machine, without sending prompts to a hosted AI API.</p></div>
+  <div class="box p"><h3>3. Keep setup approachable</h3><p>Use Python and Streamlit for the app, and a simple local notes search so there is no separate embedding service to configure.</p></div>
+  <div class="box"><h3>4. Make it useful beyond chat</h3><p>Add accounts and saved conversations, file-based study context, model selection, and a small benchmark for comparing installed models.</p></div>
+</div>
+
+<h2>What you get ✨</h2>
+<div class="grid">
+  <div class="box"><h3>💡 Ask a doubt</h3><p>Short answers, or longer ones when you ask for 2, 5 or 10 marks.</p></div>
+  <div class="box"><h3>📝 Assignment help</h3><p>Explains the approach so you can do the work yourself.</p></div>
+  <div class="box"><h3>📖 Exam notes and papers</h3><p>Revision notes and practice question papers with an answer key.</p></div>
+  <div class="box"><h3>📎 Your own notes</h3><p>Reads typed PDF, TXT and MD files.</p></div>
+  <div class="box"><h3>💾 Saved chats</h3><p>Stored as files on your computer.</p></div>
+  <div class="box"><h3>🥊 Model face-off</h3><p>Compares speed, memory and a keyword score across your models.</p></div>
+</div>
+
+<h2>Measured, not guessed 📊</h2>
+<p>Example results from qwen3.5:4b on the developer's laptop. Performance varies with hardware, model settings, and workload.</p>
+<div class="stats">
+  <div class="box l"><b>73</b>tokens per second</div>
+  <div class="box p"><b>3 s</b>average answer</div>
+  <div class="box y"><b>3.1 GB</b>RAM used</div>
+</div>
+
+<h2 id="setup">Install and run 🚀</h2>
+<p>Use Python 3.10 or later, Git, and Ollama. You need internet to clone the code, install Python packages, and download a model. After setup, the app uses Ollama on your computer. Model size and speed depend on your hardware.</p>
+<p><a class="btn alt" href="https://github.com/Ayush-0915/Study-Buddy/tree/main" target="_blank" rel="noopener noreferrer">Browse StudyBuddy on GitHub ↗</a><a class="btn alt" href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Install Ollama ↗</a></p>
+<ol>
+  <li class="box"><h3>Install the prerequisites</h3><p>Install <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3.10+</a>, <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git</a>, and <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama</a>. On Windows, enable “Add python.exe to PATH” in the Python installer.</p></li>
+  <li class="box"><h3>Clone the repository</h3><p>Open PowerShell, Terminal, or Git Bash and run:</p><div class="code"><pre>git clone https://github.com/Ayush-0915/Study-Buddy.git
+cd Study-Buddy</pre></div><p>You can also use GitHub’s “Code → Download ZIP” and extract the project.</p></li>
+  <li class="box"><h3>Create an environment and install packages</h3><p>Keeping dependencies in a virtual environment helps avoid conflicts with other Python projects.</p><p><strong>Windows PowerShell</strong></p><div class="code"><pre>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt</pre></div><p><strong>macOS / Linux</strong></p><div class="code"><pre>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</pre></div><p>If PowerShell blocks activation, use Command Prompt and run <code>.venv\Scripts\activate.bat</code>. You can also skip activation and run commands with <code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code> and <code>.\.venv\Scripts\python.exe -m streamlit run app.py</code>.</p></li>
+  <li class="box"><h3>Start Ollama and download a model</h3><p>Install and open Ollama. If its local service is not already running, start it in a separate terminal and leave that terminal open:</p><div class="code"><pre>ollama serve</pre></div><p>In another terminal, download the example model. This can take a while and uses disk space.</p><div class="code"><pre>ollama pull qwen3.5:4b</pre></div><p>Other chat-capable Ollama models can be installed with <code>ollama pull &lt;model-name&gt;</code>.</p></li>
+  <li class="box"><h3>Launch StudyBuddy</h3><p>From the project directory, with the virtual environment active, run:</p><div class="code"><pre>streamlit run app.py</pre></div><p>Open the local address Streamlit prints, usually <a href="http://localhost:8501">http://localhost:8501</a>. Create an account, choose an installed model and study mode, and start studying.</p></li>
+  <li class="box"><h3>Optional: compare models</h3><p>Install additional models if you want to compare them in the built-in benchmark. Model downloads may require substantial disk space.</p><div class="code"><pre>ollama pull llama3.2:3b</pre></div></li>
+</ol>
+
+<h2 id="help">Quick fixes 🛠️</h2>
+<details class="box"><summary>"Ollama is not running or has no model"</summary><p>Start the Ollama app, pull a model and refresh the page.</p></details>
+<details class="box"><summary><code>streamlit</code> is not recognised</summary><p>Activate <code>.venv</code> and run <code>python -m streamlit run app.py</code>.</p></details>
+<details class="box"><summary>Python or pip is not recognised</summary><p>Reinstall Python with PATH enabled, then open a fresh terminal. On macOS, use <code>python3</code> instead of <code>python</code>.</p></details>
+<details class="box"><summary>The first answer is slow</summary><p>The model may be loading for the first time. Model response speed depends on your computer and the model you selected.</p></details>
+<details class="box"><summary>My PDF shows no text</summary><p>StudyBuddy extracts embedded PDF text; scanned and handwritten pages are not OCR-processed.</p></details>
+
+<h2>Next up 🔭</h2>
+<div class="box">Possible next steps include scanned-PDF support and smarter notes search. Small local models can make mistakes, so check important answers against your textbook.</div>
+
+<footer class="box" id="maker"><h3>Made by Ayush Singh</h3><p>B.Tech AI &amp; ML Engineering, Sage University, Indore</p>
+<a class="btn alt" href="https://github.com/Ayush-0915">GitHub</a><a class="btn alt" href="https://www.linkedin.com/in/ayush-singh-0915ap/">LinkedIn</a></footer>
+</div>
+<script>
+document.querySelectorAll(".code").forEach(box => {
+  const pre = box.querySelector("pre"), b = document.createElement("button");
+  b.className = "copy"; b.textContent = "Copy";
+  b.onclick = () => {
+    const select = () => { getSelection().selectAllChildren(pre); b.textContent = "Selected"; };
+    navigator.clipboard ? navigator.clipboard.writeText(pre.textContent).then(() => b.textContent = "Copied", select) : select();
+    setTimeout(() => b.textContent = "Copy", 2000);
+  };
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
