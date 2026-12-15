@@ -123,6 +123,3 @@ python -m unittest discover -s tests -v
 ## About the developer
 
 **Ayush Singh** — B.Tech AI & ML Engineering, Sage University, Indore
-
-- [GitHub](https://github.com/Ayush-0915)
-- [LinkedIn](https://www.linkedin.com/in/ayush-singh-0915ap/)
